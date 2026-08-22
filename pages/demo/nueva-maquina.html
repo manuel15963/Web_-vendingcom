@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario demostrativo de registro de máquinas de VENDINGCOM.">
+    <title>Nueva máquina · Demostración | VENDINGCOM</title>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=2">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto.html">Contacto</a></li></ul></nav>
+        <a class="button button-small button-secondary" href="maquinas.html">Volver a máquinas</a>
+      </div>
+    </header>
+
+    <main id="contenido" class="demo-app-page">
+      <section class="container demo-context compact-context" aria-labelledby="titulo-registro">
+        <div>
+          <a class="back-link" href="maquinas.html">← Volver al estado de máquinas</a>
+          <p class="eyebrow"><span></span> Réplica del aplicativo original</p>
+          <h1 id="titulo-registro">Crear una máquina</h1>
+          <p>En VENDINGCOM este formulario se abre sobre el listado como una ventana modal. Aquí conserva esa misma estructura sin almacenar información.</p>
+        </div>
+        <span class="demo-notice">Simulación HTML + CSS</span>
+      </section>
+
+      <section class="container vc-modal-stage" aria-label="Réplica del formulario modal de nueva máquina">
+        <div class="vc-modal-scene" aria-hidden="true">
+          <div class="vc-app-toolbar"><span>‹ Menú</span><strong>Máquinas</strong><span>+ Nueva</span></div>
+          <div class="vc-scene-content"><div class="vc-scene-search"></div><div class="vc-scene-card"></div><div class="vc-scene-card"></div><div class="vc-scene-card"></div></div>
+        </div>
+        <div class="vc-modal-backdrop"></div>
+
+        <div class="vc-machine-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="vc-modal-top"><h2 id="modal-title">Nueva máquina</h2><a href="maquinas.html" aria-label="Cerrar formulario">✕</a></div>
+          <form action="#registro-confirmado" method="get">
+            <div class="vc-modal-body">
+              <p>Asigna la máquina a un cliente y una ubicación. El código y el QR se generan solos.</p>
+
+              <div class="vc-modal-form-grid">
+                <label class="vc-field full-field" for="cliente"><span>Cliente *</span><span class="vc-control"><i aria-hidden="true">◇</i><select id="cliente" name="cliente" required><option value="">Seleccione el cliente</option><option>Grupo Corporativo Andino</option><option>Clínica San Gabriel</option><option>Instituto Tecnológico Sur</option></select></span></label>
+                <label class="vc-field full-field" for="ubicacion"><span>Ubicación *</span><span class="vc-control"><i aria-hidden="true">⌖</i><select id="ubicacion" name="ubicacion" required><option value="">Seleccione la ubicación</option><option>Torre Central · Piso 1</option><option>Clínica Norte · Sala principal</option><option>Instituto Sur · Pabellón B</option></select></span></label>
+                <label class="vc-field full-field" for="tipo"><span>Tipo de máquina</span><span class="vc-control"><i aria-hidden="true">□</i><select id="tipo" name="tipo"><option value="">Elige la categoría de la máquina</option><option>Snacks</option><option>Bebidas frías</option><option>Café</option><option>Combinada</option></select></span></label>
+                <p class="vc-field-hint full-field">Es la <strong>categoría del equipo</strong> (su hardware), no los productos que carga. El stock se gestiona aparte, en inventario.</p>
+                <label class="vc-field" for="modelo"><span>Modelo</span><span class="vc-control"><i aria-hidden="true">⌘</i><input id="modelo" name="modelo" type="text" placeholder="Ej. Snack Master 3000" maxlength="100"></span></label>
+                <label class="vc-field" for="marca"><span>Marca</span><span class="vc-control"><i aria-hidden="true">◇</i><input id="marca" name="marca" type="text" placeholder="Ej. Vendo" maxlength="100"></span></label>
+                <label class="vc-field full-field" for="serie"><span>Número de serie</span><span class="vc-control"><i aria-hidden="true">▥</i><input id="serie" name="serie" type="text" placeholder="N° de serie de fábrica" maxlength="100"></span></label>
+                <label class="vc-field" for="instalacion"><span>Fecha de instalación</span><span class="vc-control"><i aria-hidden="true">□</i><input id="instalacion" name="instalacion" type="date"></span></label>
+                <label class="vc-field" for="mantenimiento"><span>Último mantenimiento</span><span class="vc-control"><i aria-hidden="true">□</i><input id="mantenimiento" name="mantenimiento" type="date"></span></label>
+                <p class="vc-field-hint full-field">El <strong>último mantenimiento</strong> se actualiza al registrar un evento; edítalo aquí solo para la carga inicial o una corrección.</p>
+                <label class="vc-field full-field" for="intervalo"><span>Mantenimiento: cada cuántos días</span><span class="vc-control"><i aria-hidden="true">⌁</i><input id="intervalo" name="intervalo" type="number" min="1" max="3650" placeholder="Ej. 30 (opcional)"></span></label>
+                <p class="vc-field-hint full-field">El próximo mantenimiento se calcula desde el último mantenimiento o la instalación más estos días.</p>
+                <label class="vc-field full-field" for="notas"><span>Notas</span><span class="vc-control"><i aria-hidden="true">≡</i><input id="notas" name="notas" type="text" maxlength="255" placeholder="Observaciones (opcional)"></span></label>
+              </div>
+
+              <p class="vc-modal-confirmation" id="registro-confirmado">Validación completada. Esta maqueta no almacena datos reales.</p>
+            </div>
+            <div class="vc-modal-footer"><button type="submit">Crear máquina</button></div>
+          </form>
+        </div>
+      </section>
+      <section class="container access-gate"><div><span class="mini-label">Demostración limitada</span><h2>¿Deseas probar el sistema completo?</h2><p>Solicita acceso para trabajar con los demás módulos del aplicativo en un entorno autorizado.</p></div><a class="button button-light" href="../contacto.html#formulario">Solicitar acceso</a></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="index.html">Panel general</a></li><li><a href="maquinas.html">Máquinas</a></li><li><a href="nueva-maquina.html">Registrar máquina</a></li><li><a href="../acceso.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+  </body>
+</html>

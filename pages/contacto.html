@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM.">
+    <title>Contacto | VENDINGCOM</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../index.html" aria-label="VENDINGCOM, página principal"><img src="../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../index.html">Inicio</a></li><li><a class="nav-link" href="soluciones.html">Soluciones</a></li><li><a class="nav-link" href="demo/index.html">Demostración</a></li><li><a class="nav-link active" href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
+        <a class="button button-small" href="#formulario">Escribir mensaje</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="contact-section section">
+        <div class="container contact-grid">
+          <div class="contact-copy">
+            <p class="eyebrow"><span></span> Hablemos del proyecto</p>
+            <h1>Conoce una forma más clara de gestionar el vending.</h1>
+            <p>Completa el formulario para solicitar información sobre la propuesta, sus módulos o la demostración académica.</p>
+            <dl class="contact-details">
+              <div><dt>Proyecto</dt><dd>Sistema web interactivo para la gestión de máquinas expendedoras</dd></div>
+              <div><dt>Responsable</dt><dd>Adolfo Berrocal Sánchez</dd></div>
+              <div><dt>Etapa actual</dt><dd>APF1 · Maquetación estructural</dd></div>
+            </dl>
+          </div>
+
+          <div class="form-card" id="formulario">
+            <div class="form-heading"><span class="mini-label">Formulario de contacto</span><h2>Cuéntanos qué necesitas</h2><p>Los campos marcados con * son obligatorios.</p></div>
+            <form action="#confirmacion" method="get">
+              <div class="form-group">
+                <label for="nombre">Nombre completo *</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Ej. María Torres" autocomplete="name" minlength="3" required>
+              </div>
+              <div class="form-group">
+                <label for="correo">Correo electrónico *</label>
+                <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label for="asunto">Motivo de contacto</label>
+                <select id="asunto" name="asunto">
+                  <option value="demostracion" selected>Solicitar demostración</option>
+                  <option value="informacion">Solicitar información</option>
+                  <option value="proyecto">Consultar sobre el proyecto</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mensaje">Mensaje *</label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu consulta..." minlength="10" required></textarea>
+              </div>
+              <label class="consent"><input type="checkbox" name="acepta" required><span>Acepto que mis datos sean utilizados para responder esta consulta. *</span></label>
+              <button class="button button-full" type="submit">Enviar solicitud <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="form-access-option">
+              <span>¿El administrador ya te entregó un usuario y contraseña?</span>
+              <a class="button button-secondary button-full" href="acceso.html#ya-tengo-acceso">Ya tengo credenciales <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="form-confirmation" id="confirmacion"><span>Solicitud preparada. Cuando recibas tus credenciales, utiliza el botón “Ya tengo credenciales”.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted"><div class="container contact-support"><div><span class="mini-label">Respuesta organizada</span><h2>Una consulta, un siguiente paso claro.</h2></div><ul class="plain-list"><li><strong>01</strong> Recibimos tu solicitud</li><li><strong>02</strong> Revisamos la necesidad</li><li><strong>03</strong> Coordinamos la demostración</li></ul></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../index.html"><img src="../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Navegación</strong><ul><li><a href="../index.html">Inicio</a></li><li><a href="soluciones.html">Soluciones</a></li><li><a href="demo/index.html">Vista previa</a></li><li><a href="acceso.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+  </body>
+</html>

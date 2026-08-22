@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demostración visual del panel de VENDINGCOM con datos ficticios.">
+    <title>Demostración | VENDINGCOM</title>
+    <link rel="stylesheet" href="../../assets/css/main.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto.html">Contacto</a></li></ul></nav>
+        <a class="button button-small" href="../contacto.html#formulario">Solicitar acceso</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="page-hero section demo-intro">
+        <div class="container page-hero-grid">
+          <div><p class="eyebrow"><span></span> Entorno demostrativo</p><h1>Una lectura clara de toda la operación.</h1></div>
+          <div><p>Esta vista utiliza información ficticia para representar cómo se supervisa una red de máquinas expendedoras.</p><span class="demo-notice">Datos de demostración · No corresponden a una operación real</span></div>
+        </div>
+      </section>
+
+      <section class="section section-muted">
+        <div class="container dashboard-frame">
+          <div class="dashboard-topbar"><div><span class="mini-label">Panel general</span><h2>Resumen operativo</h2></div><div class="period-chip">Agosto 2026</div></div>
+          <div class="dashboard-metrics">
+            <article><span>Ventas del mes</span><strong>S/ 18,450</strong><small class="positive">↑ 12.4% frente a julio</small></article>
+            <article><span>Máquinas activas</span><strong>24 / 25</strong><small>Una requiere revisión</small></article>
+            <article><span>Alertas de stock</span><strong>05</strong><small class="warning">Reposición recomendada</small></article>
+            <article><span>Rutas de hoy</span><strong>08</strong><small>6 completadas</small></article>
+          </div>
+
+          <div class="dashboard-content">
+            <section class="table-card" aria-labelledby="tabla-maquinas">
+              <div class="card-heading"><div><span class="mini-label">Supervisión</span><h3 id="tabla-maquinas">Estado de máquinas</h3></div><a href="maquinas.html">Abrir módulo →</a></div>
+              <div class="table-wrap">
+                <table>
+                  <caption>Estado operativo de las máquinas de demostración</caption>
+                  <thead><tr><th scope="col">Código</th><th scope="col">Ubicación</th><th scope="col">Stock</th><th scope="col">Venta diaria</th><th scope="col">Estado</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>VM-001</strong></td><td>Torre Central</td><td>82%</td><td>S/ 428</td><td><span class="table-status good">Operativa</span></td></tr>
+                    <tr><td><strong>VM-008</strong></td><td>Clínica Norte</td><td>31%</td><td>S/ 276</td><td><span class="table-status attention">Stock bajo</span></td></tr>
+                    <tr><td><strong>VM-014</strong></td><td>Instituto Sur</td><td>68%</td><td>S/ 351</td><td><span class="table-status good">Operativa</span></td></tr>
+                    <tr><td><strong>VM-021</strong></td><td>Centro Logístico</td><td>14%</td><td>S/ 194</td><td><span class="table-status critical">Crítica</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="activity-card" id="detalle">
+              <span class="mini-label">Actividad reciente</span><h3>Últimos movimientos</h3>
+              <ol class="activity-list">
+                <li><i></i><div><strong>Ruta completada</strong><span>Zona Centro · hace 18 min</span></div></li>
+                <li><i></i><div><strong>Stock actualizado</strong><span>VM-008 · hace 42 min</span></div></li>
+                <li><i></i><div><strong>Recaudación registrada</strong><span>S/ 1,280 · hace 1 h</span></div></li>
+                <li><i></i><div><strong>Ticket atendido</strong><span>VM-014 · hace 2 h</span></div></li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section"><div class="container module-preview"><div><p class="eyebrow"><span></span> Módulo disponible</p><h2>Explora la gestión de máquinas.</h2><p>Consulta estados, niveles de llenado y mantenimiento. También puedes revisar el formulario utilizado para registrar una nueva máquina.</p></div><a class="button" href="maquinas.html">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="container access-gate"><div><span class="mini-label">Acceso ampliado</span><h2>¿Quieres probar más módulos?</h2><p>La vista pública muestra una parte del sistema. Solicita acceso para conocer inventario, rutas, recaudaciones y reportes.</p></div><a class="button button-light" href="../contacto.html#formulario">Solicitar acceso</a></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Navegación</strong><ul><li><a href="../../index.html">Inicio</a></li><li><a href="../soluciones.html">Soluciones</a></li><li><a href="../contacto.html">Contacto</a></li><li><a href="../acceso.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+  </body>
+</html>

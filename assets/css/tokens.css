@@ -1,0 +1,35 @@
+/* ================================================================
+   VENDINGCOM — Design tokens
+   Fuente: src/theme/variables.scss del aplicativo original.
+   Esta capa centraliza marca, superficies, estados y medidas.
+   ================================================================ */
+
+:root {
+  --navy-950: #06162d;
+  --navy-900: #08244a;
+  --navy-800: #16305c;
+
+  --blue-700: #126fff;
+  --cyan-500: #1f86ff;
+  --cyan-100: #eaf3ff;
+  --green-500: #8cc63f;
+
+  --amber-500: #f59e0b;
+  --red-500: #dc2626;
+
+  --ink: #0b1736;
+  --muted: #64748b;
+  --line: #dfe7f1;
+  --surface: #ffffff;
+  --surface-soft: #f6f9fe;
+
+  --brand-gradient: linear-gradient(160deg, #1a8cf0 0%, #0d6fe4 100%);
+  --brand-gradient-header: linear-gradient(105deg, #0d6fe4 0%, #1a8cf0 46%, #8cc63f 116%);
+  --brand-gradient-soft: linear-gradient(135deg, #eef5ff 0%, #f7faee 100%);
+  --shadow: 0 20px 50px rgba(11, 23, 51, 0.1);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --container: 1180px;
+}
