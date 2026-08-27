@@ -1,9 +1,12 @@
 /* Header */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid rgba(220, 229, 234, 0.85);
+  box-shadow: 0 8px 30px rgba(11, 23, 51, 0.04);
+  backdrop-filter: blur(16px);
 }
 
 .site-header::before {
@@ -47,6 +50,13 @@
 .nav-link:hover,
 .nav-link.active {
   color: var(--navy-950);
+}
+
+.nav-link:focus-visible {
+  color: var(--navy-950);
+  outline: 3px solid rgba(18, 111, 255, 0.2);
+  outline-offset: 7px;
+  border-radius: 4px;
 }
 
 .nav-link.active::after {

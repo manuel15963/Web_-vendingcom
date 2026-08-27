@@ -1,4 +1,23 @@
 /* Demo */
+.demo-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 20px;
+  color: #664609;
+  background: #fff4d7;
+  border-bottom: 1px solid #efd795;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.demo-ribbon strong {
+  color: #704a00;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .demo-intro .demo-notice {
   display: inline-block;
   margin-top: 18px;
@@ -51,6 +70,10 @@
   border-radius: var(--radius-md);
 }
 
+.table-card {
+  min-width: 0;
+}
+
 .card-heading {
   margin-bottom: 20px;
 }
@@ -65,7 +88,9 @@
 }
 
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 
 table {

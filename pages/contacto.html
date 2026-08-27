@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM.">
     <title>Contacto | VENDINGCOM</title>
+    <link rel="icon" type="image/png" href="../assets/images/vendingcom-logo.png">
     <link rel="stylesheet" href="../assets/css/main.css">
   </head>
   <body>
@@ -13,7 +14,7 @@
       <div class="container nav-shell">
         <a class="brand" href="../index.html" aria-label="VENDINGCOM, página principal"><img src="../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a>
         <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../index.html">Inicio</a></li><li><a class="nav-link" href="soluciones.html">Soluciones</a></li><li><a class="nav-link" href="demo/index.html">Demostración</a></li><li><a class="nav-link active" href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
-        <a class="button button-small" href="#formulario">Escribir mensaje</a>
+        <a class="button button-small" href="#formulario">Solicitar demostración</a>
       </div>
     </header>
 
@@ -32,7 +33,8 @@
           </div>
 
           <div class="form-card" id="formulario">
-            <div class="form-heading"><span class="mini-label">Formulario de contacto</span><h2>Cuéntanos qué necesitas</h2><p>Los campos marcados con * son obligatorios.</p></div>
+            <div class="form-heading"><span class="mini-label">Formulario demostrativo</span><h2>Cuéntanos qué necesitas</h2><p>Los campos marcados con * son obligatorios.</p></div>
+            <div class="form-demo-alert" role="note"><strong>Entrega académica APF1</strong><span>Este formulario demuestra estructura y validación HTML. Todavía no transmite ni almacena información.</span></div>
             <form action="#confirmacion" method="get">
               <div class="form-group">
                 <label for="nombre">Nombre completo *</label>
@@ -55,13 +57,13 @@
                 <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu consulta..." minlength="10" required></textarea>
               </div>
               <label class="consent"><input type="checkbox" name="acepta" required><span>Acepto que mis datos sean utilizados para responder esta consulta. *</span></label>
-              <button class="button button-full" type="submit">Enviar solicitud <span aria-hidden="true">→</span></button>
+              <button class="button button-full" type="submit">Validar formulario <span aria-hidden="true">→</span></button>
             </form>
             <div class="form-access-option">
               <span>¿El administrador ya te entregó un usuario y contraseña?</span>
               <a class="button button-secondary button-full" href="acceso.html#ya-tengo-acceso">Ya tengo credenciales <span aria-hidden="true">→</span></a>
             </div>
-            <div class="form-confirmation" id="confirmacion"><span>Solicitud preparada. Cuando recibas tus credenciales, utiliza el botón “Ya tengo credenciales”.</span></div>
+            <div class="form-confirmation" id="confirmacion"><strong>Validación completada.</strong><span>Esta es una simulación académica: no se envió información. La integración del envío corresponde a una siguiente etapa.</span></div>
           </div>
         </div>
       </section>

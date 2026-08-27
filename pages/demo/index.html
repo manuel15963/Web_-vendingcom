@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Demostración visual del panel de VENDINGCOM con datos ficticios.">
     <title>Demostración | VENDINGCOM</title>
+    <link rel="icon" type="image/png" href="../../assets/images/vendingcom-logo.png">
     <link rel="stylesheet" href="../../assets/css/main.css">
   </head>
   <body>
@@ -17,6 +18,8 @@
       </div>
     </header>
 
+    <div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
+
     <main id="contenido">
       <section class="page-hero section demo-intro">
         <div class="container page-hero-grid">
@@ -27,12 +30,12 @@
 
       <section class="section section-muted">
         <div class="container dashboard-frame">
-          <div class="dashboard-topbar"><div><span class="mini-label">Panel general</span><h2>Resumen operativo</h2></div><div class="period-chip">Agosto 2026</div></div>
+          <div class="dashboard-topbar"><div><span class="mini-label">Panel principal</span><h2>Resumen de la operación</h2></div><div class="period-chip">Datos ficticios</div></div>
           <div class="dashboard-metrics">
-            <article><span>Ventas del mes</span><strong>S/ 18,450</strong><small class="positive">↑ 12.4% frente a julio</small></article>
-            <article><span>Máquinas activas</span><strong>24 / 25</strong><small>Una requiere revisión</small></article>
-            <article><span>Alertas de stock</span><strong>05</strong><small class="warning">Reposición recomendada</small></article>
-            <article><span>Rutas de hoy</span><strong>08</strong><small>6 completadas</small></article>
+            <article><span>Máquinas activas</span><strong>24</strong><small>Indicador ACTIVE_MACHINES</small></article>
+            <article><span>Clientes activos</span><strong>08</strong><small>Indicador ACTIVE_CUSTOMERS</small></article>
+            <article><span>Rutas activas</span><strong>05</strong><small>Indicador ROUTES_ACTIVE</small></article>
+            <article><span>Recaudación de hoy</span><strong>S/ 1,280</strong><small>Indicador TOTAL_COLLECTION_TODAY</small></article>
           </div>
 
           <div class="dashboard-content">
@@ -41,24 +44,24 @@
               <div class="table-wrap">
                 <table>
                   <caption>Estado operativo de las máquinas de demostración</caption>
-                  <thead><tr><th scope="col">Código</th><th scope="col">Ubicación</th><th scope="col">Stock</th><th scope="col">Venta diaria</th><th scope="col">Estado</th></tr></thead>
+                  <thead><tr><th scope="col">Modelo</th><th scope="col">Código · tipo</th><th scope="col">Estado</th><th scope="col">Llenado</th><th scope="col">Mantenimiento</th></tr></thead>
                   <tbody>
-                    <tr><td><strong>VM-001</strong></td><td>Torre Central</td><td>82%</td><td>S/ 428</td><td><span class="table-status good">Operativa</span></td></tr>
-                    <tr><td><strong>VM-008</strong></td><td>Clínica Norte</td><td>31%</td><td>S/ 276</td><td><span class="table-status attention">Stock bajo</span></td></tr>
-                    <tr><td><strong>VM-014</strong></td><td>Instituto Sur</td><td>68%</td><td>S/ 351</td><td><span class="table-status good">Operativa</span></td></tr>
-                    <tr><td><strong>VM-021</strong></td><td>Centro Logístico</td><td>14%</td><td>S/ 194</td><td><span class="table-status critical">Crítica</span></td></tr>
+                    <tr><td><strong>Snack Master 3000</strong></td><td>VM-001 · Snacks</td><td><span class="table-status good">Activa</span></td><td>82% llena</td><td>Al día</td></tr>
+                    <tr><td><strong>Combo Vend Pro</strong></td><td>VM-008 · Combinada</td><td><span class="table-status attention">Mantenimiento</span></td><td>31% llena</td><td>Vencido</td></tr>
+                    <tr><td><strong>Fresh Select 24</strong></td><td>VM-014 · Bebidas</td><td><span class="table-status good">Activa</span></td><td>68% llena</td><td>Próximo</td></tr>
+                    <tr><td><strong>Maxi Coffee Touch</strong></td><td>VM-021 · Café</td><td><span class="table-status critical">Fuera de servicio</span></td><td>14% llena</td><td>Pendiente</td></tr>
                   </tbody>
                 </table>
               </div>
             </section>
 
             <aside class="activity-card" id="detalle">
-              <span class="mini-label">Actividad reciente</span><h3>Últimos movimientos</h3>
+              <span class="mini-label">Auditoría</span><h3>Actividad reciente</h3>
               <ol class="activity-list">
-                <li><i></i><div><strong>Ruta completada</strong><span>Zona Centro · hace 18 min</span></div></li>
-                <li><i></i><div><strong>Stock actualizado</strong><span>VM-008 · hace 42 min</span></div></li>
-                <li><i></i><div><strong>Recaudación registrada</strong><span>S/ 1,280 · hace 1 h</span></div></li>
-                <li><i></i><div><strong>Ticket atendido</strong><span>VM-014 · hace 2 h</span></div></li>
+                <li><i></i><div><strong>Inicio de sesión</strong><span>LOGIN_SUCCESS · hace 18 min</span></div></li>
+                <li><i></i><div><strong>Usuario actualizado</strong><span>USER_UPDATED · hace 42 min</span></div></li>
+                <li><i></i><div><strong>Rol actualizado</strong><span>ROLE_UPDATED · hace 1 h</span></div></li>
+                <li><i></i><div><strong>Contraseña cambiada</strong><span>PASSWORD_CHANGED · hace 2 h</span></div></li>
               </ol>
             </aside>
           </div>

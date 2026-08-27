@@ -71,6 +71,22 @@
   font-size: 0.8rem;
 }
 
+.form-demo-alert {
+  display: grid;
+  gap: 3px;
+  margin: -8px 0 24px;
+  padding: 14px 16px;
+  color: #6f4c0f;
+  background: #fff7df;
+  border: 1px solid #f0d995;
+  border-radius: 10px;
+  font-size: 0.78rem;
+}
+
+.form-demo-alert span {
+  color: #7e6a42;
+}
+
 .form-group {
   margin-bottom: 19px;
 }
@@ -149,6 +165,11 @@
 
 .form-confirmation span {
   display: block;
+}
+
+.form-confirmation strong {
+  display: block;
+  margin-bottom: 3px;
 }
 
 .contact-support {

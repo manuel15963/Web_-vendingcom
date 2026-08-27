@@ -130,6 +130,14 @@
   min-width: 235px;
 }
 
+.access-security-note {
+  display: block;
+  max-width: 330px;
+  margin-top: 16px;
+  color: #9eb0c0;
+  font-size: 0.72rem;
+}
+
 .access-policy {
   display: grid;
   grid-template-columns: 100px 1fr auto;
