@@ -102,7 +102,7 @@ El azul se utiliza para acciones principales. El verde se reserva para estados p
 - No se utiliza JavaScript.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=3` (una sola versión de caché para todo el sitio).
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=4`, y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
@@ -137,6 +137,23 @@ La demostración sigue una organización por funcionalidad (`pages/demo/`). El p
 La réplica está aislada en `assets/css/pages/app-replica.css` (todos sus selectores usan el prefijo `.vc-`) para no mezclar los estilos del aplicativo con los de la landing. Su referencia técnica corresponde a los componentes originales `machines-list` y `machine-form-modal` del proyecto VENDINGCOM.
 
 Los datos son ficticios y la página lo informa de manera visible. Ningún formulario modifica el sistema original.
+
+## Fidelidad de la réplica
+
+La réplica del módulo de Máquinas (`pages/demo/maquinas.html`) se contrastó contra `features/machines` del aplicativo y reproduce su comportamiento real:
+
+| Elemento | Fuente en el aplicativo |
+| --- | --- |
+| Subtítulo `VM-001 · Snacks` | `subtitle()` = `code · machineTypeName` |
+| Tipos de máquina | catálogo `MACHINE_TYPE`: Snacks, Bebidas frías, Café, Combinada |
+| Umbrales de llenado | `.fill-badge`: `low` < 40 %, `mid` 40–69 %, `high` ≥ 70 % |
+| Colores de llenado | `#eafaf0/#0f7a37`, `#fef6e0/#b45309`, `#fdeaea/#c0392b` |
+| Aviso de mantenimiento | `.maint-dot`: `overdue` `#b42318/#fdecec`, `soon` `#9a6a00/#fff4d6` |
+| Estados de mantenimiento | `none` (Sin programar) · `ok` · `soon` (≤ 7 días) · `overdue` |
+| Paginación | `size = 10` por página |
+| Estados de máquina | Activa, Inactiva, Mantenimiento, Fuera de servicio |
+
+Los datos son ficticios pero internamente coherentes: el mantenimiento de cada máquina en el panel corresponde al aviso que muestra su tarjeta en la lista, y las fechas producen el estado que se exhibe.
 
 ## Flujo de acceso
 
