@@ -283,12 +283,15 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  color: #b42318;
-  background: #fdecec;
   border-radius: 50%;
   font-size: 0.75rem;
   font-weight: 900;
+  flex-shrink: 0;
 }
+
+/* Mismos colores que .maint-dot del componente real machines-list. */
+.vc-maint-alert.overdue { color: #b42318; background: #fdecec; }
+.vc-maint-alert.soon { color: #9a6a00; background: #fff4d6; }
 
 .vc-row-actions {
   display: flex;

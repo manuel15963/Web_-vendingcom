@@ -1,14 +1,15 @@
 /* Punto de entrada del sistema visual VENDINGCOM (manifiesto, espejo de app.routes.ts).
+   Cada @import lleva ?v= porque la version del <link> NO invalida los importados.
    Cascada: core (tokens + base) → components (= shared/ui) → pages (= features) → core/responsive. */
 
-@import url("core/tokens.css");
-@import url("core/base.css");
-@import url("components/header.css");
-@import url("components/footer.css");
-@import url("pages/home.css");
-@import url("pages/solutions.css");
-@import url("pages/demo.css");
-@import url("pages/app-replica.css");
-@import url("pages/contact.css");
-@import url("pages/access.css");
-@import url("core/responsive.css");
+@import url("core/tokens.css?v=4");
+@import url("core/base.css?v=4");
+@import url("components/header.css?v=4");
+@import url("components/footer.css?v=4");
+@import url("pages/home.css?v=4");
+@import url("pages/solutions.css?v=4");
+@import url("pages/demo.css?v=4");
+@import url("pages/app-replica.css?v=4");
+@import url("pages/contact.css?v=4");
+@import url("pages/access.css?v=4");
+@import url("core/responsive.css?v=4");
