@@ -19,6 +19,10 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 - `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
 - `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real y reglas del proyecto.
 
+## Flujo de ramas
+
+`feature/<nombre>` → (PR) → `develop` → (PR) → `main`. Ningún cambio entra directo a `main`; el detalle y las reglas están en `docs/ARQUITECTURA.md`.
+
 ## Ejecución local
 
 Abre `index.html` en el navegador o inicia un servidor estático en esta carpeta.

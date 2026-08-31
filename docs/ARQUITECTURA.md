@@ -53,6 +53,43 @@ Web_-vendingcom/
     └── legacy/                   # Archivo inicial conservado por trazabilidad
 ```
 
+## Flujo de ramas
+
+El repositorio usa tres niveles. **Ningún cambio entra directo a `main`.**
+
+```text
+feature/<nombre>  ──PR 1──▶  develop  ──PR 2──▶  main
+   (trabajo)                (integración)      (estable)
+```
+
+| Rama | Para qué sirve | Quién escribe en ella |
+| --- | --- | --- |
+| `feature/<nombre>` | Una rama por cambio. Aquí se trabaja y se commitea. | Push directo del autor del cambio. |
+| `develop` | Integración: aquí se acumulan y se prueban las features juntas. | **Solo por Pull Request** desde una rama `feature/*`. |
+| `main` | Versión estable, la que se publica. | **Solo por Pull Request** desde `develop`. |
+
+### Reglas
+
+1. Toda rama de trabajo nace de `develop` y se llama `feature/<algo-descriptivo>`.
+2. **PR 1** — `feature/<nombre>` → `develop`. Se revisa el cambio en sí.
+3. **PR 2** — `develop` → `main`. Se publica lo ya integrado y probado.
+4. Nunca se hace `push` directo a `develop` ni a `main`.
+5. Cada integrante trabaja en su propia rama `feature/*` para no pisarse: las ramas se integran en `develop`, no entre ellas.
+
+### Comandos habituales
+
+```bash
+# empezar una rama nueva a partir de develop
+git checkout develop && git pull
+git checkout -b feature/mi-cambio
+
+# subir el trabajo
+git push -u origin feature/mi-cambio
+
+# abrir el PR hacia develop (nunca hacia main)
+gh pr create --base develop --head feature/mi-cambio
+```
+
 ## Patrón aplicado
 
 Se usa el patrón **core–shared–features** (separación de responsabilidades feature-first), el mismo del aplicativo real:
