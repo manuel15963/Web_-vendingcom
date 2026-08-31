@@ -25,9 +25,10 @@
 
 .vc-app-toolbar {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 18px;
   min-height: 62px;
   padding: 0 20px;
   color: #fff;
@@ -35,10 +36,23 @@
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
 }
 
-.vc-app-toolbar > strong {
-  font-size: 1.05rem;
+.vc-toolbar-lead {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-width: 0;
+}
+
+.vc-app-toolbar strong {
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.2px;
+}
+
+.vc-toolbar-back {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .vc-toolbar-back,
@@ -56,7 +70,7 @@
 }
 
 .vc-toolbar-new {
-  justify-self: end;
+  white-space: nowrap;
 }
 
 .vc-app-content {

@@ -34,7 +34,8 @@ Web_-vendingcom/
 │   │       ├── home.css
 │   │       ├── solutions.css
 │   │       ├── demo.css
-│   │       ├── app-replica.css   # Réplica aislada de las pantallas reales (prefijo .vc-)
+│   │       ├── app-replica.css   # Réplica del módulo Máquinas (prefijo .vc-)
+│       ├── app-dashboard.css # Réplica del Panel principal (prefijo .vd-)
 │   │       ├── contact.css
 │   │       └── access.css
 │   ├── js/
@@ -144,16 +145,32 @@ La réplica del módulo de Máquinas (`pages/demo/maquinas.html`) se contrastó 
 
 | Elemento | Fuente en el aplicativo |
 | --- | --- |
-| Subtítulo `VM-001 · Snacks` | `subtitle()` = `code · machineTypeName` |
+| Subtítulo `VEND-000001 · Snacks` | `subtitle()` = `code · machineTypeName`; código de 6 dígitos |
 | Tipos de máquina | catálogo `MACHINE_TYPE`: Snacks, Bebidas frías, Café, Combinada |
 | Umbrales de llenado | `.fill-badge`: `low` < 40 %, `mid` 40–69 %, `high` ≥ 70 % |
 | Colores de llenado | `#eafaf0/#0f7a37`, `#fef6e0/#b45309`, `#fdeaea/#c0392b` |
 | Aviso de mantenimiento | `.maint-dot`: `overdue` `#b42318/#fdecec`, `soon` `#9a6a00/#fff4d6` |
 | Estados de mantenimiento | `none` (Sin programar) · `ok` · `soon` (≤ 7 días) · `overdue` |
 | Paginación | `size = 10` por página |
-| Estados de máquina | Activa, Inactiva, Mantenimiento, Fuera de servicio |
+| Estados de máquina | catálogo `MACHINE_STATUS`: Activa, Inactiva, En mantenimiento, Fuera de servicio |
 
 Los datos son ficticios pero internamente coherentes: el mantenimiento de cada máquina en el panel corresponde al aviso que muestra su tarjeta en la lista, y las fechas producen el estado que se exhibe.
+
+### Panel principal (`pages/demo/index.html`)
+
+La réplica del panel se contrastó contra `features/dashboard` y reproduce su estructura y valores:
+
+| Elemento | Fuente en el aplicativo |
+| --- | --- |
+| Barra superior | `--brand-grad-header`: `linear-gradient(105deg, #0d6fe4, #1a8cf0 46%, #63b62d 116%)` |
+| Avatar | `--brand-grad-avatar`: `linear-gradient(140deg, #1f86ff, #7dc832)` |
+| Menú lateral | 248 px, secciones Operacion y Administracion, activo `#eaf3ff` / `#0b6fff` |
+| Indicadores | los 4 `cardDefs` reales con sus tonos: verde, azul, morado, naranja |
+| Tonos | `#13b65a`/`#e8faef`, `#1674ff`/`#e8f2ff`, `#7c4dff`/`#f0eaff`, `#ff8a00`/`#fff4df` |
+| Rendimiento del mes | las 4 tarjetas de `dashboard-rankings` con sus textos vacíos reales |
+| Cortes responsive | 1180 px (el menú pasa a hamburguesa) y 720 px, como `dashboard.page.scss` |
+
+Los iconos e ilustración provienen del propio aplicativo (`assets/dashboard/`), copiados a `assets/images/app-icons/` e `illustrations/`, para que la iconografía sea la misma y no una imitación.
 
 ## Flujo de acceso
 
