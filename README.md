@@ -1,6 +1,6 @@
 # VENDINGCOM · Taller de Programación
 
-Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el APF1. Su arquitectura de carpetas espeja el patrón empresarial `core / shared / features` del aplicativo real (Angular + Ionic).
+Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el APF1. Su arquitectura de carpetas espeja la organización `core / shared / features` del aplicativo real (Angular + Ionic).
 
 ## Páginas
 

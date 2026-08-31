@@ -2,7 +2,7 @@
 
 ## Enfoque
 
-El sitio utiliza una arquitectura estática por capas, proporcional al alcance del APF1, y **espeja el patrón empresarial del aplicativo real VENDINGCOM** (Angular + Ionic), que organiza su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el estándar más usado en front-ends empresariales: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
+El sitio utiliza una arquitectura estática por capas, proporcional al alcance del APF1, y **espeja la organización del aplicativo real VENDINGCOM** (Angular + Ionic), que estructura su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el más extendido en front-ends modernos: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
 
 ## Estructura
 
