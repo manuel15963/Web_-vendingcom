@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Demostración del módulo de gestión y estado de máquinas de VENDINGCOM.">
     <title>Máquinas · Demostración | VENDINGCOM</title>
-    <link rel="icon" type="image/png" href="../../assets/images/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=2">
+    <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=4">
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="site-header">
       <div class="container nav-shell">
-        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a>
-        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto.html">Contacto</a></li></ul></nav>
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li></ul></nav>
         <a class="button button-small" href="nueva-maquina.html">Nueva máquina</a>
       </div>
     </header>
@@ -34,8 +34,7 @@
 
       <section class="container vc-app-replica" aria-label="Réplica visual del módulo original de máquinas">
         <header class="vc-app-toolbar">
-          <a class="vc-toolbar-back" href="index.html"><span aria-hidden="true">‹</span> Menú</a>
-          <strong>Máquinas</strong>
+          <span class="vc-toolbar-lead"><a class="vc-toolbar-back" href="index.html"><span aria-hidden="true">←</span> MENÚ</a><strong>Máquinas</strong></span>
           <a class="vc-toolbar-new" href="nueva-maquina.html">+ Nueva</a>
         </header>
 
@@ -54,7 +53,7 @@
                 <span class="vc-filter-choice"><input id="estado-todos" name="estado" type="radio" value="" checked><label for="estado-todos">Todos</label></span>
                 <span class="vc-filter-choice"><input id="estado-activa" name="estado" type="radio" value="activa"><label for="estado-activa">Activa</label></span>
                 <span class="vc-filter-choice"><input id="estado-inactiva" name="estado" type="radio" value="inactiva"><label for="estado-inactiva">Inactiva</label></span>
-                <span class="vc-filter-choice"><input id="estado-mantenimiento" name="estado" type="radio" value="mantenimiento"><label for="estado-mantenimiento">Mantenimiento</label></span>
+                <span class="vc-filter-choice"><input id="estado-mantenimiento" name="estado" type="radio" value="mantenimiento"><label for="estado-mantenimiento">En mantenimiento</label></span>
                 <span class="vc-filter-choice"><input id="estado-fuera" name="estado" type="radio" value="fuera-servicio"><label for="estado-fuera">Fuera de servicio</label></span>
               </fieldset>
             </form>
@@ -62,38 +61,38 @@
             <div class="vc-machine-cards" aria-label="Máquinas de demostración">
               <article class="vc-machine-card">
                 <span class="vc-avatar">SM</span>
-                <div class="vc-machine-info"><strong>Snack Master 3000</strong><div><small>VM-001 · Snacks</small><span class="vc-status active">Activa</span><span class="vc-fill high">82% llena</span></div></div>
-                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vm-001" aria-label="Ver ficha de Snack Master 3000"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Snack Master 3000">✎</a></div>
+                <div class="vc-machine-info"><strong>Snack Master 3000</strong><div><small>VEND-000001 · Snacks</small><span class="vc-status active">Activa</span><span class="vc-fill high">82% llena</span></div></div>
+                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Snack Master 3000"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Snack Master 3000">✎</a></div>
               </article>
               <article class="vc-machine-card">
                 <span class="vc-avatar">CV</span>
-                <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small>VM-008 · Combinada</small><span class="vc-status">Mantenimiento</span><span class="vc-fill low">31% llena · 2 agotadas</span><span class="vc-maint-alert" title="Mantenimiento vencido" aria-label="Mantenimiento vencido">!</span></div></div>
-                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vm-001" aria-label="Ver ficha de Combo Vend Pro"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Combo Vend Pro">✎</a></div>
+                <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small>VEND-000008 · Combinada</small><span class="vc-status">En mantenimiento</span><span class="vc-fill low">31% llena · 2 agotadas</span><span class="vc-maint-alert overdue" title="Mantenimiento vencido" aria-label="Mantenimiento vencido">!</span></div></div>
+                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Combo Vend Pro"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Combo Vend Pro">✎</a></div>
               </article>
               <article class="vc-machine-card">
                 <span class="vc-avatar">FS</span>
-                <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small>VM-014 · Bebidas frías</small><span class="vc-status active">Activa</span><span class="vc-fill mid">68% llena</span></div></div>
-                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vm-001" aria-label="Ver ficha de Fresh Select 24"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Fresh Select 24">✎</a></div>
+                <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small>VEND-000014 · Bebidas frías</small><span class="vc-status active">Activa</span><span class="vc-fill mid">68% llena</span><span class="vc-maint-alert soon" title="Mantenimiento próximo" aria-label="Mantenimiento próximo">◷</span></div></div>
+                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Fresh Select 24"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Fresh Select 24">✎</a></div>
               </article>
               <article class="vc-machine-card">
                 <span class="vc-avatar">MC</span>
-                <div class="vc-machine-info"><strong>Maxi Coffee Touch</strong><div><small>VM-021 · Café</small><span class="vc-status">Fuera de servicio</span><span class="vc-fill low">14% llena · 4 agotadas</span></div></div>
-                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vm-001" aria-label="Ver ficha de Maxi Coffee Touch"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Maxi Coffee Touch">✎</a></div>
+                <div class="vc-machine-info"><strong>Maxi Coffee Touch</strong><div><small>VEND-000021 · Café</small><span class="vc-status">Fuera de servicio</span><span class="vc-fill low">14% llena · 4 agotadas</span></div></div>
+                <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Maxi Coffee Touch"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Maxi Coffee Touch">✎</a></div>
               </article>
             </div>
 
-            <nav class="vc-pager" aria-label="Paginación de máquinas"><a class="disabled" href="#" aria-disabled="true">‹</a><span>Página 1 de 7 · 25 máquinas</span><a href="#" aria-label="Página siguiente">›</a></nav>
+            <nav class="vc-pager" aria-label="Paginación de máquinas"><a class="disabled" href="#" aria-disabled="true">‹</a><span>Página 1 de 3 · 25 máquinas</span><a href="#" aria-label="Página siguiente">›</a></nav>
           </div>
         </div>
       </section>
 
-      <section class="container machine-detail-note" id="vm-001">
-        <div><span class="mini-label">Vista de ficha</span><h2>VM-001 · Snack Master 3000</h2></div>
-        <dl><div><dt>Marca</dt><dd>Vendo</dd></div><div><dt>Instalación</dt><dd>15 enero 2026</dd></div><div><dt>Último mantenimiento</dt><dd>28 julio 2026</dd></div><div><dt>Intervalo</dt><dd>Cada 30 días</dd></div></dl>
+      <section class="container machine-detail-note" id="vend-000001">
+        <div><span class="mini-label">Vista de ficha</span><h2>VEND-000001 · Snack Master 3000</h2></div>
+        <dl><div><dt>Marca</dt><dd>Vendo</dd></div><div><dt>Instalación</dt><dd>15 enero 2026</dd></div><div><dt>Último mantenimiento</dt><dd>12 agosto 2026</dd></div><div><dt>Intervalo</dt><dd>Cada 30 días · próximo 11 septiembre 2026</dd></div></dl>
       </section>
-      <section class="container access-gate"><div><span class="mini-label">Fin de la vista pública</span><h2>Continúa con acceso autorizado.</h2><p>Solicita una demostración completa para explorar inventario, mantenimiento, rutas y reportes.</p></div><a class="button button-light" href="../contacto.html#formulario">Solicitar acceso</a></section>
+      <section class="container access-gate"><div><span class="mini-label">Fin de la vista pública</span><h2>Continúa con acceso autorizado.</h2><p>Solicita una demostración completa para explorar inventario, mantenimiento, rutas y reportes.</p></div><a class="button button-light" href="../contacto/index.html#formulario">Solicitar acceso</a></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="index.html">Panel general</a></li><li><a href="maquinas.html">Máquinas</a></li><li><a href="nueva-maquina.html">Registrar máquina</a></li><li><a href="../acceso.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="index.html">Panel general</a></li><li><a href="maquinas.html">Máquinas</a></li><li><a href="nueva-maquina.html">Registrar máquina</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
   </body>
 </html>

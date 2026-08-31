@@ -32,4 +32,15 @@
   --radius-md: 20px;
   --radius-lg: 30px;
   --container: 1180px;
+
+  /* Estados e interaccion (colores repetidos que antes iban a mano) */
+  --blue-hover: #0059d8;
+  --line-soft: #e4ebf5;
+  --green-300: #a9d56d;
+  --green-200: #b9dc89;
+  --muted-on-dark: #9eb0c0;
+  --demo-amber-bg: #fff4d7;
+  --demo-amber-ink: #86590a;
+  --success-ink: #087651;
+  --success-bg: #e5f8f0;
 }

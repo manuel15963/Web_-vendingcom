@@ -5,72 +5,125 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Demostración visual del panel de VENDINGCOM con datos ficticios.">
     <title>Demostración | VENDINGCOM</title>
-    <link rel="icon" type="image/png" href="../../assets/images/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=4">
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="container nav-shell">
-        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a>
-        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto.html">Contacto</a></li></ul></nav>
-        <a class="button button-small" href="../contacto.html#formulario">Solicitar acceso</a>
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li></ul></nav>
+        <a class="button button-small" href="../contacto/index.html#formulario">Solicitar acceso</a>
       </div>
     </header>
 
     <div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
 
     <main id="contenido">
-      <section class="page-hero section demo-intro">
-        <div class="container page-hero-grid">
-          <div><p class="eyebrow"><span></span> Entorno demostrativo</p><h1>Una lectura clara de toda la operación.</h1></div>
-          <div><p>Esta vista utiliza información ficticia para representar cómo se supervisa una red de máquinas expendedoras.</p><span class="demo-notice">Datos de demostración · No corresponden a una operación real</span></div>
+      <section class="container demo-context" aria-labelledby="titulo-panel">
+        <div>
+          <p class="eyebrow"><span></span> Réplica del aplicativo original</p>
+          <h1 id="titulo-panel">Panel principal</h1>
+          <p>Esta maqueta reproduce el panel real de VENDINGCOM —barra superior, menú lateral, indicadores y actividad— usando únicamente HTML y CSS.</p>
         </div>
+        <span class="demo-notice">Datos ficticios · Sin conexión al sistema</span>
       </section>
 
-      <section class="section section-muted">
-        <div class="container dashboard-frame">
-          <div class="dashboard-topbar"><div><span class="mini-label">Panel principal</span><h2>Resumen de la operación</h2></div><div class="period-chip">Datos ficticios</div></div>
-          <div class="dashboard-metrics">
-            <article><span>Máquinas activas</span><strong>24</strong><small>Indicador ACTIVE_MACHINES</small></article>
-            <article><span>Clientes activos</span><strong>08</strong><small>Indicador ACTIVE_CUSTOMERS</small></article>
-            <article><span>Rutas activas</span><strong>05</strong><small>Indicador ROUTES_ACTIVE</small></article>
-            <article><span>Recaudación de hoy</span><strong>S/ 1,280</strong><small>Indicador TOTAL_COLLECTION_TODAY</small></article>
-          </div>
+      <section class="container" aria-label="Réplica visual del panel principal">
+        <div class="vd-replica">
+          <header class="vd-topbar">
+            <span class="vd-brand"><img src="../../assets/images/app-icons/dashboard.svg" alt=""><strong>VendingCom</strong></span>
+            <span class="vd-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="vd-user">
+              <span class="vd-bell"><img src="../../assets/images/app-icons/notification.svg" alt="" aria-hidden="true"></span>
+              <span class="vd-avatar">AB</span>
+              <strong>Adolfo Berrocal Sanchez</strong>
+            </span>
+          </header>
 
-          <div class="dashboard-content">
-            <section class="table-card" aria-labelledby="tabla-maquinas">
-              <div class="card-heading"><div><span class="mini-label">Supervisión</span><h3 id="tabla-maquinas">Estado de máquinas</h3></div><a href="maquinas.html">Abrir módulo →</a></div>
-              <div class="table-wrap">
-                <table>
-                  <caption>Estado operativo de las máquinas de demostración</caption>
-                  <thead><tr><th scope="col">Modelo</th><th scope="col">Código · tipo</th><th scope="col">Estado</th><th scope="col">Llenado</th><th scope="col">Mantenimiento</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>Snack Master 3000</strong></td><td>VM-001 · Snacks</td><td><span class="table-status good">Activa</span></td><td>82% llena</td><td>Al día</td></tr>
-                    <tr><td><strong>Combo Vend Pro</strong></td><td>VM-008 · Combinada</td><td><span class="table-status attention">Mantenimiento</span></td><td>31% llena</td><td>Vencido</td></tr>
-                    <tr><td><strong>Fresh Select 24</strong></td><td>VM-014 · Bebidas</td><td><span class="table-status good">Activa</span></td><td>68% llena</td><td>Próximo</td></tr>
-                    <tr><td><strong>Maxi Coffee Touch</strong></td><td>VM-021 · Café</td><td><span class="table-status critical">Fuera de servicio</span></td><td>14% llena</td><td>Pendiente</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <aside class="activity-card" id="detalle">
-              <span class="mini-label">Auditoría</span><h3>Actividad reciente</h3>
-              <ol class="activity-list">
-                <li><i></i><div><strong>Inicio de sesión</strong><span>LOGIN_SUCCESS · hace 18 min</span></div></li>
-                <li><i></i><div><strong>Usuario actualizado</strong><span>USER_UPDATED · hace 42 min</span></div></li>
-                <li><i></i><div><strong>Rol actualizado</strong><span>ROLE_UPDATED · hace 1 h</span></div></li>
-                <li><i></i><div><strong>Contraseña cambiada</strong><span>PASSWORD_CHANGED · hace 2 h</span></div></li>
-              </ol>
+          <div class="vd-body">
+            <aside class="vd-side">
+              <nav class="vd-nav" aria-label="Navegación del aplicativo (demostrativa)">
+          <a class="active" href="#"><img src="../../assets/images/app-icons/dashboard.svg" alt="">Panel principal</a>
+                <span>Operacion</span>
+          <a href="#"><img src="../../assets/images/app-icons/location.svg" alt="">Rutas</a>
+          <a href="#"><img src="../../assets/images/app-icons/activity.svg" alt="">Visitas</a>
+          <a href="#"><img src="../../assets/images/app-icons/calendar.svg" alt="">Calendario</a>
+          <a href="#"><img src="../../assets/images/app-icons/ticket.svg" alt="">Tickets</a>
+          <a href="#"><img src="../../assets/images/app-icons/audit.svg" alt="">Recaudaciones</a>
+          <a href="#"><img src="../../assets/images/app-icons/dashboard.svg" alt="">Reportes</a>
+          <a href="#"><img src="../../assets/images/app-icons/activity.svg" alt="">Asistente IA ✨</a>
+                <span>Administracion</span>
+          <a href="#"><img src="../../assets/images/app-icons/activity.svg" alt="">Centro de operaciones</a>
+          <a href="#"><img src="../../assets/images/app-icons/audit.svg" alt="">Cierre de viajes</a>
+          <a href="#"><img src="../../assets/images/app-icons/activity.svg" alt="">Kilometraje</a>
+          <a href="#"><img src="../../assets/images/app-icons/vending.svg" alt="">Maquinas</a>
+          <a href="#"><img src="../../assets/images/app-icons/inventory.svg" alt="">Inventario</a>
+              </nav>
             </aside>
+
+            <div class="vd-main">
+              <section class="vd-welcome">
+                <h2>Bienvenido, Adolfo</h2>
+                <p>Este es el resumen de tu operacion de hoy.</p>
+                <div class="vd-hero-actions">
+                  <a href="maquinas.html"><img src="../../assets/images/app-icons/vending.svg" alt="">Maquinas</a>
+                  <a href="#"><img src="../../assets/images/app-icons/location.svg" alt="">Rutas</a>
+                  <a href="#"><img src="../../assets/images/app-icons/audit.svg" alt="">Recaudaciones</a>
+                </div>
+                <img class="vd-hero-illustration" src="../../assets/images/illustrations/dashboard-hero-vending.png" alt="">
+              </section>
+
+              <div class="vd-customize"><span><img src="../../assets/images/app-icons/dashboard.svg" alt="">Personalizar</span></div>
+
+              <section class="vd-metrics" aria-label="Indicadores principales">
+                <article class="vd-metric vd-tone-green">
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/vending.svg" alt=""></span><div><p>Maquinas activas</p><strong>24</strong><small>en operacion</small></div></div>
+                </article>
+                <article class="vd-metric vd-tone-blue">
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/users.svg" alt=""></span><div><p>Clientes activos</p><strong>8</strong><small>registrados</small></div></div>
+                </article>
+                <article class="vd-metric vd-tone-purple">
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/location.svg" alt=""></span><div><p>Rutas activas</p><strong>5</strong><small>en servicio</small></div></div>
+                </article>
+                <article class="vd-metric vd-tone-orange">
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/audit.svg" alt=""></span><div><p>Recaudacion de hoy</p><strong>S/ 1,280</strong><small>acumulado del dia</small></div></div>
+                </article>
+              </section>
+
+              <section aria-label="Rendimiento del mes">
+                <div class="vd-section-title"><h3>Rendimiento del mes</h3><a href="#">Ver reportes</a></div>
+                <div class="vd-ranks">
+                  <article class="vd-rank"><header><img src="../../assets/images/app-icons/products.svg" alt="">Top productos del mes</header><p>Sin ventas este mes.</p></article>
+                  <article class="vd-rank"><header><img src="../../assets/images/app-icons/vending.svg" alt="">Top máquinas del mes</header><p>Sin ventas este mes.</p></article>
+                  <article class="vd-rank"><header><img src="../../assets/images/app-icons/location.svg" alt="">Top ubicaciones del mes</header><p>Sin ventas este mes.</p></article>
+                  <article class="vd-rank"><header><img src="../../assets/images/app-icons/alert.svg" alt="">Productos a reordenar</header><p class="ok">Nada por debajo del punto de reorden. 👍</p></article>
+                </div>
+              </section>
+
+              <section aria-label="Actividad reciente">
+                <div class="vd-section-title"><h3>Actividad reciente</h3><a href="#">Ver todos</a></div>
+                <article class="vd-panel">
+                  <div class="vd-activity">
+                    <div class="vd-activity-item vd-tone-green"><span><img src="../../assets/images/app-icons/profile.svg" alt=""></span><div><strong>Inicio de sesion</strong><p>LOGIN_SUCCESS</p></div><small>hace 18 min</small></div>
+                    <div class="vd-activity-item vd-tone-blue"><span><img src="../../assets/images/app-icons/users.svg" alt=""></span><div><strong>Usuario actualizado</strong><p>USER_UPDATED</p></div><small>hace 42 min</small></div>
+                    <div class="vd-activity-item vd-tone-purple"><span><img src="../../assets/images/app-icons/roles.svg" alt=""></span><div><strong>Rol actualizado</strong><p>ROLE_UPDATED</p></div><small>hace 1 h</small></div>
+                    <div class="vd-activity-item vd-tone-orange"><span><img src="../../assets/images/app-icons/password.svg" alt=""></span><div><strong>Contrasena cambiada</strong><p>PASSWORD_CHANGED</p></div><small>hace 2 h</small></div>
+                  </div>
+                </article>
+              </section>
+
+              <p class="vd-footer">2026 VendingCom. Todos los derechos reservados.</p>
+            </div>
           </div>
+          <span class="vd-fab" aria-hidden="true">✨</span>
         </div>
       </section>
 
-      <section class="section"><div class="container module-preview"><div><p class="eyebrow"><span></span> Módulo disponible</p><h2>Explora la gestión de máquinas.</h2><p>Consulta estados, niveles de llenado y mantenimiento. También puedes revisar el formulario utilizado para registrar una nueva máquina.</p></div><a class="button" href="maquinas.html">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="container access-gate"><div><span class="mini-label">Acceso ampliado</span><h2>¿Quieres probar más módulos?</h2><p>La vista pública muestra una parte del sistema. Solicita acceso para conocer inventario, rutas, recaudaciones y reportes.</p></div><a class="button button-light" href="../contacto.html#formulario">Solicitar acceso</a></div></section>
+      <section class="section"><div class="container module-preview"><div><p class="eyebrow"><span></span> Módulo disponible</p><h2>Explora la gestión de máquinas.</h2><p>Consulta estados, niveles de llenado y mantenimiento. También puedes revisar el formulario utilizado para registrar una nueva máquina.</p></div><a class="button" href="maquinas.html">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="container access-gate"><div><span class="mini-label">Acceso ampliado</span><h2>¿Quieres probar más módulos?</h2><p>La vista pública muestra una parte del sistema. Solicita acceso para conocer inventario, rutas, recaudaciones y reportes.</p></div><a class="button button-light" href="../contacto/index.html#formulario">Solicitar acceso</a></div></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Navegación</strong><ul><li><a href="../../index.html">Inicio</a></li><li><a href="../soluciones.html">Soluciones</a></li><li><a href="../contacto.html">Contacto</a></li><li><a href="../acceso.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Navegación</strong><ul><li><a href="../../index.html">Inicio</a></li><li><a href="../soluciones/index.html">Soluciones</a></li><li><a href="../contacto/index.html">Contacto</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
   </body>
 </html>
