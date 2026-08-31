@@ -71,22 +71,6 @@
   font-size: 0.8rem;
 }
 
-.form-demo-alert {
-  display: grid;
-  gap: 3px;
-  margin: -8px 0 24px;
-  padding: 14px 16px;
-  color: #6f4c0f;
-  background: #fff7df;
-  border: 1px solid #f0d995;
-  border-radius: 10px;
-  font-size: 0.78rem;
-}
-
-.form-demo-alert span {
-  color: #7e6a42;
-}
-
 .form-group {
   margin-bottom: 19px;
 }
@@ -153,8 +137,8 @@
   display: none;
   margin: 18px 0 0;
   padding: 12px;
-  color: #087651;
-  background: #e5f8f0;
+  color: var(--success-ink);
+  background: var(--success-bg);
   border-radius: 8px;
   font-size: 0.8rem;
 }
