@@ -129,7 +129,7 @@ p {
 }
 
 .eyebrow.light {
-  color: #b9dc89;
+  color: var(--green-200);
 }
 
 .button {
@@ -150,8 +150,8 @@ p {
 
 .button:hover {
   color: #fff;
-  background: #0059d8;
-  border-color: #0059d8;
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
   transform: translateY(-2px);
 }
 

@@ -2,7 +2,7 @@
 .site-footer {
   padding: 70px 0 24px;
   color: #dce6ed;
-  background: #06162d;
+  background: var(--navy-950);
 }
 
 .footer-grid {
@@ -49,7 +49,7 @@
 }
 
 .footer-grid a:not(.brand):hover {
-  color: #a9d56d;
+  color: var(--green-300);
 }
 
 .footer-bottom {

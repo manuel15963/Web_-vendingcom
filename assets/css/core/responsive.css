@@ -65,60 +65,62 @@
 
 @media (max-width: 760px) {
   .section {
-    padding: 76px 0;
+      padding: 76px 0;
   }
 
   .nav-shell {
-    flex-direction: column;
-    gap: 13px;
-    padding: 16px 0 14px;
+      flex-direction: column;
+      gap: 13px;
+      padding: 16px 0 14px;
   }
 
   .site-header {
-    position: relative;
+      position: relative;
   }
 
   .brand img {
-    width: 154px;
+      width: 154px;
   }
 
   .nav-list {
-    overflow-x: auto;
-    gap: 17px;
-    padding: 4px 2px 10px;
-    scrollbar-width: none;
+      overflow-x: auto;
+      gap: 17px;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
   }
 
-  .nav-list::-webkit-scrollbar { display: none; }
+  .nav-list::-webkit-scrollbar { display: none;
+  }
 
-  .nav-list li { flex: 0 0 auto; }
+  .nav-list li { flex: 0 0 auto;
+  }
 
   .nav-link {
-    font-size: 0.78rem;
+      font-size: 0.78rem;
   }
 
   .nav-link.active::after {
-    bottom: -8px;
+      bottom: -8px;
   }
 
   .hero {
-    padding-top: 70px;
+      padding-top: 70px;
   }
 
   .proof-strip {
-    width: min(calc(100% - 28px), var(--container));
-    padding: 18px 24px;
+      width: min(calc(100% - 28px), var(--container));
+      padding: 18px 24px;
   }
 
   .hero-grid {
-    gap: 48px;
+      gap: 48px;
   }
 
   .button-row,
   .cta-panel,
   .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+      align-items: flex-start;
+      flex-direction: column;
   }
 
   .stat-row,
@@ -129,237 +131,178 @@
   .footer-grid,
   .contact-support,
   .access-flow {
-    grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
   }
 
   .request-step {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
   }
 
   .stat-row {
-    gap: 0;
+      gap: 0;
   }
 
   .stat-row div,
   .stat-row div:first-child {
-    padding: 18px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
   }
 
   .section-heading {
-    grid-template-columns: 1fr;
-    gap: 25px;
+      grid-template-columns: 1fr;
+      gap: 25px;
   }
 
   .feature-card.featured {
-    transform: none;
+      transform: none;
   }
 
   .challenge-card,
   .getting-started-panel {
-    padding: 36px 28px;
+      padding: 36px 28px;
   }
 
   .preview-copy h3,
   .preview-copy p {
-    min-height: auto;
+      min-height: auto;
   }
 
   .solution-row {
-    grid-template-columns: 42px 1fr;
+      grid-template-columns: 42px 1fr;
   }
 
   .solution-row > div:last-child {
-    grid-column: 2;
+      grid-column: 2;
   }
 
   .cta-panel {
-    padding: 34px 28px;
+      padding: 34px 28px;
   }
 
   .footer-grid {
-    gap: 35px;
+      gap: 35px;
   }
 
   .module-preview,
   .demo-context,
   .machine-detail-note,
   .access-gate {
-    align-items: flex-start;
-    grid-template-columns: 1fr;
-    flex-direction: column;
-  }
-
-  .machine-search {
-    grid-template-columns: 1fr;
-  }
-
-  .machine-row {
-    grid-template-columns: 42px 1fr auto;
-    gap: 12px;
-  }
-
-  .machine-row .machine-location,
-  .machine-row .fill-level {
-    display: none;
-  }
-
-  .machine-row .table-status {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .machine-row .row-link {
-    grid-column: 3;
-    grid-row: 1 / 3;
-    align-self: center;
-  }
-
-  .machine-form-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .form-guide {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+      align-items: flex-start;
+      grid-template-columns: 1fr;
+      flex-direction: column;
   }
 }
 
 @media (max-width: 520px) {
   .container {
-    width: min(calc(100% - 28px), var(--container));
+      width: min(calc(100% - 28px), var(--container));
   }
 
   .nav-list {
-    width: 100%;
-    max-width: 390px;
-    justify-content: space-between;
-    gap: 8px;
+      width: 100%;
+      max-width: 390px;
+      justify-content: space-between;
+      gap: 8px;
   }
 
   .metric-grid,
   .dashboard-metrics {
-    grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
   }
 
   .hero-visual,
   .dashboard-frame,
   .form-card {
-    padding: 20px;
-    border-radius: var(--radius-md);
+      padding: 20px;
+      border-radius: var(--radius-md);
   }
 
   .hero-visual {
-    padding: 0 20px 20px;
+      padding: 0 20px 20px;
   }
 
   .app-preview-bar,
   .app-preview-nav {
-    margin-right: -20px;
-    margin-left: -20px;
+      margin-right: -20px;
+      margin-left: -20px;
   }
 
   .status-badge {
-    display: none;
+      display: none;
   }
 
   .visual-heading {
-    align-items: flex-start;
+      align-items: flex-start;
   }
 
   .visual-demo-label {
-    white-space: nowrap;
+      white-space: nowrap;
   }
 
   .response-list article,
   .role-home-grid article {
-    grid-template-columns: 44px 1fr;
-    padding: 24px 20px;
+      grid-template-columns: 44px 1fr;
+      padding: 24px 20px;
   }
 
   .role-code {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    font-size: 0.62rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 0.62rem;
   }
 
   .demo-ribbon {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-    text-align: left;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
   }
 
   .solution-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 12px;
   }
 
   .solution-row > div:last-child {
-    grid-column: auto;
+      grid-column: auto;
   }
 
   .contact-details div {
-    grid-template-columns: 1fr;
-    gap: 5px;
+      grid-template-columns: 1fr;
+      gap: 5px;
   }
 
   .access-step {
-    min-height: auto;
-    padding: 34px 24px;
+      min-height: auto;
+      padding: 34px 24px;
   }
 
   .step-number {
-    margin-bottom: 38px;
+      margin-bottom: 38px;
   }
 
   .access-policy {
-    grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
   }
 
-  .app-topbar,
-  .machine-pager,
-  .form-section-heading,
-  .form-actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .app-demo {
-    border-radius: var(--radius-md);
-  }
-
-  .app-topbar,
-  .machine-workspace,
-  .machine-create-form,
-  .form-guide {
-    padding: 22px 18px;
-  }
-
-  .app-tabs {
-    gap: 20px;
-    padding-inline: 18px;
-  }
-
-  .enterprise-form-grid,
   .machine-detail-note dl {
-    grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
   }
 
   .full-field {
-    grid-column: auto;
+      grid-column: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+      scroll-behavior: auto;
   }
 
   .button {
-    transition: none;
+      transition: none;
   }
 }
