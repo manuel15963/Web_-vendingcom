@@ -1,14 +1,23 @@
 # VENDINGCOM · Taller de Programación
 
-Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el APF1.
+Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el APF1. Su arquitectura de carpetas espeja el patrón empresarial `core / shared / features` del aplicativo real (Angular + Ionic).
 
 ## Páginas
 
-- `index.html`: presentación principal.
-- `pages/soluciones.html`: módulos y capacidades.
-- `pages/demo/`: demostración con datos ficticios.
-- `pages/contacto.html`: formulario demostrativo con validación HTML.
-- `pages/acceso.html`: enlace al login oficial del aplicativo.
+- `index.html`: presentación principal (shell de entrada, espejo de `home/`).
+- `pages/soluciones/index.html`: módulos y capacidades.
+- `pages/demo/`: demostración con datos ficticios (espejo de `features/dashboard` y `features/machines`).
+- `pages/contacto/index.html`: formulario demostrativo con validación HTML.
+- `pages/acceso/index.html`: punto único de acceso al login oficial del aplicativo (espejo de `features/auth`).
+
+## Estructura
+
+- `pages/<feature>/` — una carpeta por página/feature, con `index.html` (= `features/<x>/pages/` de la app).
+- `assets/css/core/` — tokens, base y responsive: la capa transversal (= `core/` de la app).
+- `assets/css/components/` — header y footer reutilizables (= `shared/ui`).
+- `assets/css/pages/` — una hoja por página/feature (= el `.scss` de cada feature).
+- `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
+- `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real y reglas del proyecto.
 
 ## Ejecución local
 

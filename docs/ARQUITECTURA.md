@@ -2,54 +2,91 @@
 
 ## Enfoque
 
-El sitio utiliza una arquitectura estática por capas, proporcional al alcance del APF1. Se separan las páginas, los recursos visuales, el sistema de estilos y la documentación para evitar archivos mezclados en la raíz.
+El sitio utiliza una arquitectura estática por capas, proporcional al alcance del APF1, y **espeja el patrón empresarial del aplicativo real VENDINGCOM** (Angular + Ionic), que organiza su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el estándar más usado en front-ends empresariales: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
 
 ## Estructura
 
 ```text
-taller de programacion/
-├── index.html                  # Punto de entrada público
-├── pages/                      # Vistas internas
-│   ├── soluciones.html
-│   ├── contacto.html
-│   ├── acceso.html             # Punto único de autorización e ingreso
-│   └── demo/                   # Feature de demostración
-│       ├── index.html          # Panel general
-│       ├── maquinas.html       # Estado de máquinas
-│       └── nueva-maquina.html  # Registro demostrativo
-├── assets/                     # Recursos presentacionales
+Web_-vendingcom/
+├── index.html                    # Shell de entrada (espejo de home/ en la app)
+├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
+│   ├── soluciones/
+│   │   └── index.html            # Catálogo de módulos y capacidades
+│   ├── contacto/
+│   │   └── index.html            # Formulario demostrativo con validación HTML
+│   ├── acceso/
+│   │   └── index.html            # Punto único de autorización e ingreso (espejo de features/auth)
+│   └── demo/                     # Feature de demostración
+│       ├── index.html            # Panel general (espejo de features/dashboard)
+│       ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
+│       └── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+├── assets/                       # Recursos presentacionales
 │   ├── css/
-│   │   ├── main.css            # Único punto de entrada de estilos
-│   │   ├── tokens.css          # Colores y medidas del design system
-│   │   ├── base.css            # Normalización, tipografía y controles base
-│   │   ├── components/         # Header y footer reutilizables
-│   │   ├── pages/              # Estilos separados por página/feature
-│   │   │   └── app-replica.css # Réplica aislada de las pantallas reales
-│   │   └── responsive.css      # Adaptaciones de pantalla
+│   │   ├── main.css              # Único punto de entrada: manifiesto de capas (espejo de app.routes.ts)
+│   │   ├── core/                 # Capa transversal (espejo de core/ en la app)
+│   │   │   ├── tokens.css        # Design system: colores y medidas de VENDINGCOM
+│   │   │   ├── base.css          # Normalización, tipografía y controles base
+│   │   │   └── responsive.css    # Adaptaciones de pantalla globales
+│   │   ├── components/           # Reutilizables entre páginas (espejo de shared/ui)
+│   │   │   ├── header.css
+│   │   │   └── footer.css
+│   │   └── pages/                # Una hoja por página/feature (espejo del .scss de cada feature)
+│   │       ├── home.css
+│   │       ├── solutions.css
+│   │       ├── demo.css
+│   │       ├── app-replica.css   # Réplica aislada de las pantallas reales (prefijo .vc-)
+│   │       ├── contact.css
+│   │       └── access.css
 │   ├── js/
-│   │   └── animacion.js        # Reservado para el siguiente avance; vacío en APF1
+│   │   └── shared/
+│   │       └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
 │   └── images/
-│       └── vendingcom-logo.png
+│       ├── brand/
+│       │   └── vendingcom-logo.png   # Identidad de marca (header, footer y favicon)
+│       └── icons/
+│           ├── vending.svg           # Iconografía reutilizable de las feature-cards
+│           ├── inventory.svg
+│           └── activity.svg
 └── docs/
-    ├── ARQUITECTURA.md         # Decisiones y reglas del proyecto
-    └── legacy/                 # Archivo inicial conservado por trazabilidad
+    ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
+    └── legacy/                   # Archivo inicial conservado por trazabilidad
 ```
 
 ## Patrón aplicado
 
-Se usa el patrón **separación de responsabilidades**:
+Se usa el patrón **core–shared–features** (separación de responsabilidades feature-first), el mismo del aplicativo real:
 
-- `index.html` y `pages/` contienen estructura y contenido semántico.
-- `assets/css/main.css` carga las capas visuales en un orden controlado.
-- `assets/css/tokens.css` actúa como design system y concentra la identidad de VENDINGCOM.
-- `assets/css/components/` contiene elementos compartidos como header y footer.
-- `assets/css/pages/` evita mezclar las reglas de inicio, soluciones, demo y contacto.
-- `assets/images/` contiene solamente recursos gráficos.
-- `docs/` registra las decisiones técnicas para facilitar mantenimiento y exposición.
+| Capa del sitio | Equivalente en la app real | Rol |
+| --- | --- | --- |
+| `index.html` | `home/` | Shell de entrada y presentación. |
+| `pages/<feature>/index.html` | `features/<x>/pages/` | Cada página es un dominio vertical con carpeta propia. |
+| `assets/css/main.css` | `app.routes.ts` | Manifiesto único: declara las capas y su orden de carga. |
+| `assets/css/core/` | `core/` | Infraestructura transversal: tokens (design system), base y responsive. |
+| `assets/css/components/` | `shared/ui` | Componentes visuales compartidos (header, footer). |
+| `assets/css/pages/` | `.scss` de cada feature | Estilos aislados por página; ninguna hoja importa estilos de otra. |
+| `assets/images/brand/` · `icons/` | branding vs iconos compartidos | Identidad de marca separada de la iconografía reutilizable. |
+| `assets/js/shared/` | `shared/directives/` | Reservado para comportamiento reutilizable del siguiente avance. |
+
+**Regla del espejo:** toda página nueva del sitio declara primero en la tabla de abajo a qué feature real corresponde, y trae su propia hoja en `assets/css/pages/` sin mezclar estilos de otra página — igual que un feature de la app no importa componentes de otro feature.
+
+## Mapa página web ↔ feature del aplicativo
+
+| Página del sitio | Feature real (src/app) | Quién la ve en el aplicativo |
+| --- | --- | --- |
+| `index.html` | `home/` (shell) | Público (marketing) |
+| `pages/soluciones/` | catálogo de los 28 features | Público |
+| `pages/acceso/` | `features/auth` + `features/password` (guestGuard) | Público → login |
+| `pages/contacto/` | flujo de solicitud de acceso | Público |
+| `pages/demo/` | `features/dashboard` | ADM · SUP |
+| `pages/demo/maquinas.html` | `features/machines` (machines-list) | ADM · SUP |
+| `pages/demo/nueva-maquina.html` | `features/machines` (machine-form-modal) | ADM |
+| *(roadmap)* `pages/demo/ops-center/` | `features/ops-center` | ADM · SUP |
+| *(roadmap)* `pages/demo/crecimiento/` | `features/growth` | ADM |
+| *(roadmap)* `pages/demo/rutas/` | `features/route-visits` | ADM · SUP · OPE |
 
 ## Identidad visual
 
-Los colores provienen del aplicativo VENDINGCOM:
+Los colores provienen del aplicativo VENDINGCOM y viven únicamente en `assets/css/core/tokens.css`:
 
 - Azul marino: `#06162D`
 - Azul principal: `#126FFF`
@@ -63,11 +100,13 @@ El azul se utiliza para acciones principales. El verde se reserva para estados p
 ## Reglas del APF1
 
 - No se utiliza JavaScript.
-- `assets/js/animacion.js` se conserva vacío y no está enlazado en ninguna página.
-- La navegación es mediante enlaces HTML relativos.
+- `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
+- La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=3` (una sola versión de caché para todo el sitio).
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
-- La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto.
+- La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
+- Los selectores `.faq-section`, `.preview-dashboard`, `.preview-machines` y `.preview-workflow` de `index.html` son anclas semánticas sin estilos propios (variantes previstas para un avance posterior).
 
 ## Matriz de cumplimiento APF1
 
@@ -81,8 +120,8 @@ El azul se utiliza para acciones principales. El verde se reserva para estados p
 | Textos, listas y enlaces | Distribuidos en inicio, soluciones, demostración, contacto y acceso. |
 | Tabla de datos | Tabla de estado operativo en `pages/demo/index.html`. |
 | Imágenes o multimedia | Logo oficial VENDINGCOM en header y footer, con texto alternativo. |
-| Formulario sin JavaScript | `pages/contacto.html`, con nombre, correo, mensaje y validación nativa HTML. |
-| CSS básico | Colores en `tokens.css`, tipografía y controles en `base.css`, espaciado y adaptación en las capas de página y `responsive.css`. |
+| Formulario sin JavaScript | `pages/contacto/index.html`, con nombre, correo, mensaje y validación nativa HTML. |
+| CSS básico | Colores en `core/tokens.css`, tipografía y controles en `core/base.css`, espaciado y adaptación en las capas de página y `core/responsive.css`. |
 
 ## Demostración del aplicativo
 
@@ -95,7 +134,7 @@ La demostración sigue una organización por funcionalidad (`pages/demo/`). El p
 - Ficha resumida de una máquina.
 - Formulario de registro presentado como ventana modal, con los campos y la jerarquía del aplicativo original.
 
-La réplica está aislada en `assets/css/pages/app-replica.css` para no mezclar los estilos del aplicativo con los de la landing. Su referencia técnica corresponde a los componentes originales `machines-list` y `machine-form-modal` del proyecto VENDINGCOM.
+La réplica está aislada en `assets/css/pages/app-replica.css` (todos sus selectores usan el prefijo `.vc-`) para no mezclar los estilos del aplicativo con los de la landing. Su referencia técnica corresponde a los componentes originales `machines-list` y `machine-form-modal` del proyecto VENDINGCOM.
 
 Los datos son ficticios y la página lo informa de manera visible. Ningún formulario modifica el sistema original.
 
@@ -106,4 +145,4 @@ Los datos son ficticios y la página lo informa de manera visible. Ningún formu
 - **Ya tengo acceso:** lleva directamente al bloque para usuarios que ya recibieron credenciales.
 - **Acceso al sistema:** explica los dos pasos y contiene el único enlace externo al aplicativo público. El login real valida si las credenciales son correctas.
 
-La URL `https://vendingcom-app.onrender.com/` aparece una sola vez en los HTML, dentro de `pages/acceso.html`. Así se evita que una persona intente entrar sin comprender que primero necesita autorización.
+La URL `https://vendingcom-app.onrender.com/` aparece una sola vez en los HTML, dentro de `pages/acceso/index.html`. Así se evita que una persona intente entrar sin comprender que primero necesita autorización.

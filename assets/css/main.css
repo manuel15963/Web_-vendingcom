@@ -1,8 +1,8 @@
-/* Punto de entrada del sistema visual VENDINGCOM.
-   El orden representa la cascada: tokens → base → componentes → páginas → responsive. */
+/* Punto de entrada del sistema visual VENDINGCOM (manifiesto, espejo de app.routes.ts).
+   Cascada: core (tokens + base) → components (= shared/ui) → pages (= features) → core/responsive. */
 
-@import url("tokens.css");
-@import url("base.css");
+@import url("core/tokens.css");
+@import url("core/base.css");
 @import url("components/header.css");
 @import url("components/footer.css");
 @import url("pages/home.css");
@@ -11,4 +11,4 @@
 @import url("pages/app-replica.css");
 @import url("pages/contact.css");
 @import url("pages/access.css");
-@import url("responsive.css");
+@import url("core/responsive.css");
