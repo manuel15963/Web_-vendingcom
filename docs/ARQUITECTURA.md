@@ -137,7 +137,8 @@ El azul se utiliza para acciones principales. El verde se reserva para estados p
 
 ## Reglas del APF1
 
-- No se utiliza JavaScript.
+- El HTML y el CSS sostienen todo el sitio por sí solos. El único JavaScript es `assets/js/shared/access-request-form.js`, que envía la solicitud de acceso al aplicativo.
+- Ese script es una **mejora progresiva**: el formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
 - Todas las páginas enlazan la hoja de estilos como `main.css?v=4`, y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
@@ -158,7 +159,7 @@ El azul se utiliza para acciones principales. El verde se reserva para estados p
 | Textos, listas y enlaces | Distribuidos en inicio, soluciones, demostración, contacto y acceso. |
 | Tabla de datos | Tabla de estado operativo en `pages/demo/index.html`. |
 | Imágenes o multimedia | Logo oficial VENDINGCOM en header y footer, con texto alternativo. |
-| Formulario sin JavaScript | `pages/contacto/index.html`, con nombre, correo, mensaje y validación nativa HTML. |
+| Formulario sin JavaScript | `pages/contacto/index.html`, con nombre, correo, mensaje y validación nativa HTML. El envío al aplicativo se añadió después como mejora progresiva, sin quitar esa validación. |
 | CSS básico | Colores en `core/tokens.css`, tipografía y controles en `core/base.css`, espaciado y adaptación en las capas de página y `core/responsive.css`. |
 
 ## Demostración del aplicativo
@@ -208,6 +209,24 @@ La réplica del panel se contrastó contra `features/dashboard` y reproduce su e
 | Cortes responsive | 1180 px (el menú pasa a hamburguesa) y 720 px, como `dashboard.page.scss` |
 
 Los iconos e ilustración provienen del propio aplicativo (`assets/dashboard/`), copiados a `assets/images/app-icons/` e `illustrations/`, para que la iconografía sea la misma y no una imitación.
+
+## Solicitud de acceso
+
+El formulario de `pages/contacto/index.html` envía la solicitud al aplicativo:
+
+```text
+formulario  ──POST──▶  /api/v1/auth/access-requests  (auth-service, Cloud Run)
+                              │
+                              ├──▶ correo al solicitante: "en revisión"
+                              └──▶ bandeja del administrador en el aplicativo
+                                        │
+                                        └──▶ aprobar → crear usuario → correo con
+                                             el código para definir su contraseña
+```
+
+Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `correo` → `email`, y el motivo junto al mensaje forman `reason`.
+
+**Requisito de despliegue:** el origen donde se publique este sitio debe estar en la variable `CORS_ALLOWED_ORIGINS` del auth-service. Sin eso el navegador bloquea el envío, aunque el formulario esté bien.
 
 ## Flujo de acceso
 
