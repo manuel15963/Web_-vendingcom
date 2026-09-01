@@ -33,7 +33,7 @@
           </div>
 
           <div class="form-card" id="formulario">
-            <div class="form-heading"><span class="mini-label">Formulario demostrativo</span><h2>Cuéntanos qué necesitas</h2><p>Los campos marcados con * son obligatorios.</p></div>
+            <div class="form-heading"><span class="mini-label">Solicitud de acceso</span><h2>Cuéntanos qué necesitas</h2><p>Tu solicitud llega directamente al equipo. Los campos marcados con * son obligatorios.</p></div>
             <form action="#confirmacion" method="get">
               <div class="form-group">
                 <label for="nombre">Nombre completo *</label>
@@ -56,13 +56,16 @@
                 <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu consulta..." minlength="10" required></textarea>
               </div>
               <label class="consent"><input type="checkbox" name="acepta" required><span>Acepto que mis datos sean utilizados para responder esta consulta. *</span></label>
-              <button class="button button-full" type="submit">Validar formulario <span aria-hidden="true">→</span></button>
+              <button class="button button-full" type="submit">Enviar solicitud <span aria-hidden="true">→</span></button>
+              <p class="form-status" id="estado-envio" role="status" aria-live="polite" hidden></p>
             </form>
             <div class="form-access-option">
+              <span>¿Quieres pedir acceso al sistema? Esa solicitud se envía desde el aplicativo y llega directamente al equipo.</span>
+              <a class="button button-full" href="https://vendingcom-app.onrender.com/solicitar-acceso" target="_blank" rel="noopener">Solicitar acceso al sistema <span aria-hidden="true">↗</span></a>
               <span>¿El administrador ya te entregó un usuario y contraseña?</span>
               <a class="button button-secondary button-full" href="../acceso/index.html#ya-tengo-acceso">Ya tengo credenciales <span aria-hidden="true">→</span></a>
             </div>
-            <div class="form-confirmation" id="confirmacion"><strong>Validación completada.</strong><span>Esta es una simulación académica: no se envió información. La integración del envío corresponde a una siguiente etapa.</span></div>
+            <div class="form-confirmation" id="confirmacion"><strong>¿Qué pasa después?</strong><span>Recibirás un correo confirmando que tu solicitud está en revisión. Cuando un administrador la apruebe, te llegarán tus datos para entrar al sistema.</span></div>
           </div>
         </div>
       </section>
@@ -71,5 +74,6 @@
     </main>
 
     <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Navegación</strong><ul><li><a href="../../index.html">Inicio</a></li><li><a href="../soluciones/index.html">Soluciones</a></li><li><a href="../demo/index.html">Vista previa</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+    <script src="../../assets/js/shared/access-request-form.js"></script>
   </body>
 </html>

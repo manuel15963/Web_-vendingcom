@@ -187,3 +187,24 @@
   color: var(--cyan-500);
   font-size: 0.76rem;
 }
+
+/* Resultado del envío de la solicitud (lo rellena access-request-form.js). */
+.form-status {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.form-status.ok {
+  color: var(--success-ink);
+  background: var(--success-bg);
+  border: 1px solid #a7f3d0;
+}
+
+.form-status.error {
+  color: #b42318;
+  background: #fdecec;
+  border: 1px solid #fecaca;
+}
