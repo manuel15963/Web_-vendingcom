@@ -323,3 +323,20 @@ th {
   margin-bottom: 0;
   color: #b8c6d3;
 }
+
+/* Los botones de este bloque van sobre fondo oscuro: el enlace secundario hereda
+   el azul marino del resto de la web y ahi resulta invisible. */
+.access-gate .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.access-gate .text-link {
+  color: var(--green-300);
+}
+
+.access-gate .text-link:hover {
+  color: #fff;
+}
