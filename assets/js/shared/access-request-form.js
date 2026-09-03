@@ -87,6 +87,10 @@
     return {
       fullName: value('nombre'),
       email: value('correo'),
+      // La organización que escribe aquí es la que se creará en el sistema si se
+      // aprueba la solicitud: el administrador no la teclea, sale de este campo.
+      company: value('empresa'),
+      phoneNumber: value('telefono'),
       reason: mensaje ? motivoLegible + ': ' + mensaje : motivoLegible
     };
   }
