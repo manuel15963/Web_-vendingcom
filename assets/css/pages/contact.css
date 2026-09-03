@@ -99,6 +99,15 @@
   resize: vertical;
 }
 
+/* Nota bajo un campo: explica para que sirve sin competir con la etiqueta. */
+.form-group .field-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--slate-500, #5b6b73);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
