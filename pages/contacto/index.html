@@ -7,7 +7,7 @@
     <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM.">
     <title>Contacto | VENDINGCOM</title>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=5">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=6">
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -36,6 +36,14 @@
           <div class="form-card" id="formulario">
             <div class="form-heading"><span class="mini-label">Solicitud de acceso</span><h2>Cuéntanos qué necesitas</h2><p>Tu solicitud llega directamente al equipo. Los campos marcados con * son obligatorios.</p></div>
             <form action="#confirmacion" method="get">
+              <div class="form-group form-group-full">
+                <label for="asunto">¿Qué necesitas? *</label>
+                <select id="asunto" name="asunto" required>
+                  <option value="contratacion">Quiero usar VENDING.COM en mi negocio</option>
+                  <option value="consulta" selected>Tengo una consulta</option>
+                </select>
+                <small class="field-hint">¿Solo quieres verlo funcionar? No hace falta este formulario: <a href="https://vendingcom-app.onrender.com/demo" target="_blank" rel="noopener">entra a la demostración</a>.</small>
+              </div>
               <div class="form-group">
                 <label for="nombre">Nombre completo *</label>
                 <input id="nombre" name="nombre" type="text" placeholder="Ej. María Torres" autocomplete="name" minlength="3" required>
@@ -44,22 +52,14 @@
                 <label for="correo">Correo electrónico *</label>
                 <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required>
               </div>
-              <div class="form-group">
-                <label for="empresa">Nombre de tu organización *</label>
-                <input id="empresa" name="empresa" type="text" placeholder="Ej. Vending Torres S.A.C." autocomplete="organization" minlength="3" maxlength="150" required>
+              <div class="form-group" id="grupo-empresa">
+                <label for="empresa">Nombre de tu organización <span class="marca-obligatorio" hidden>*</span></label>
+                <input id="empresa" name="empresa" type="text" placeholder="Ej. Vending Torres S.A.C." autocomplete="organization" minlength="3" maxlength="150">
                 <small class="field-hint">Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.</small>
               </div>
               <div class="form-group">
                 <label for="telefono">Teléfono</label>
                 <input id="telefono" name="telefono" type="tel" placeholder="987654321" autocomplete="tel" pattern="[0-9]{9}" inputmode="numeric">
-              </div>
-              <div class="form-group">
-                <label for="asunto">Motivo de contacto</label>
-                <select id="asunto" name="asunto">
-                  <option value="demostracion" selected>Solicitar demostración</option>
-                  <option value="informacion">Solicitar información</option>
-                  <option value="proyecto">Consultar sobre el proyecto</option>
-                </select>
               </div>
               <div class="form-group">
                 <label for="mensaje">Mensaje *</label>

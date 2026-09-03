@@ -23,6 +23,46 @@
   var submitButton = form.querySelector('button[type="submit"]');
   var originalButtonHtml = submitButton ? submitButton.innerHTML : '';
 
+  /* Códigos de auth_access_requests.request_type. */
+  var TIPO_CONTRATACION = 1;
+  var TIPO_CONSULTA = 2;
+
+  var selectorTipo = form.querySelector('#asunto');
+  var campoEmpresa = form.querySelector('#empresa');
+  var grupoEmpresa = form.querySelector('#grupo-empresa');
+  var marcaObligatorio = grupoEmpresa ? grupoEmpresa.querySelector('.marca-obligatorio') : null;
+  var textoAyudaEmpresa = grupoEmpresa ? grupoEmpresa.querySelector('.field-hint') : null;
+
+  /*
+   * La organización solo se pide a quien va a contratar: ese texto es el nombre
+   * con el que se creará su empresa en el sistema. A quien solo tiene una consulta
+   * exigírsela no tiene sentido, y era lo que hacía el formulario hasta ahora.
+   */
+  function ajustarOrganizacion() {
+    if (!selectorTipo || !campoEmpresa) {
+      return;
+    }
+
+    var contrata = selectorTipo.value === 'contratacion';
+
+    campoEmpresa.required = contrata;
+
+    if (marcaObligatorio) {
+      marcaObligatorio.hidden = !contrata;
+    }
+
+    if (textoAyudaEmpresa) {
+      textoAyudaEmpresa.textContent = contrata
+        ? 'Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.'
+        : 'Opcional. Solo si quieres que sepamos de dónde escribes.';
+    }
+  }
+
+  if (selectorTipo) {
+    selectorTipo.addEventListener('change', ajustarOrganizacion);
+    ajustarOrganizacion();
+  }
+
   form.addEventListener('submit', function (event) {
     /* Deja que el navegador muestre sus propios mensajes de validación. */
     if (!form.checkValidity()) {
@@ -75,14 +115,7 @@
 
   /* Los campos del formulario se traducen al contrato del servicio. */
   function buildPayload() {
-    var motivo = value('asunto');
-    var mensaje = value('mensaje');
-    var etiquetas = {
-      demostracion: 'Solicitar demostración',
-      informacion: 'Solicitar información',
-      proyecto: 'Consultar sobre el proyecto'
-    };
-    var motivoLegible = etiquetas[motivo] || motivo;
+    var contrata = value('asunto') === 'contratacion';
 
     return {
       fullName: value('nombre'),
@@ -91,7 +124,9 @@
       // aprueba la solicitud: el administrador no la teclea, sale de este campo.
       company: value('empresa'),
       phoneNumber: value('telefono'),
-      reason: mensaje ? motivoLegible + ': ' + mensaje : motivoLegible
+      // Lo que decide si aprobar esta solicitud crea una empresa o solo se responde.
+      requestType: contrata ? TIPO_CONTRATACION : TIPO_CONSULTA,
+      reason: value('mensaje')
     };
   }
 

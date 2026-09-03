@@ -108,6 +108,24 @@
   line-height: 1.45;
 }
 
+/* El enlace del texto de ayuda hereda su gris y no se distingue de la frase.
+   Aqui importa que se vea: es el atajo para quien no necesita el formulario. */
+.form-group .field-hint a {
+  color: var(--blue-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-group .field-hint a:hover {
+  color: var(--navy-950);
+}
+
+/* El selector de que necesita ocupa la fila entera: de el depende el resto. */
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
