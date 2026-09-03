@@ -45,6 +45,15 @@
                 <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required>
               </div>
               <div class="form-group">
+                <label for="empresa">Nombre de tu organización *</label>
+                <input id="empresa" name="empresa" type="text" placeholder="Ej. Vending Torres S.A.C." autocomplete="organization" minlength="3" maxlength="150" required>
+                <small class="field-hint">Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.</small>
+              </div>
+              <div class="form-field">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" name="telefono" type="tel" placeholder="987654321" autocomplete="tel" pattern="[0-9]{9}" inputmode="numeric">
+              </div>
+              <div class="form-field">
                 <label for="asunto">Motivo de contacto</label>
                 <select id="asunto" name="asunto">
                   <option value="demostracion" selected>Solicitar demostración</option>
@@ -61,8 +70,6 @@
               <p class="form-status" id="estado-envio" role="status" aria-live="polite" hidden></p>
             </form>
             <div class="form-access-option">
-              <span>¿Quieres pedir acceso al sistema? Esa solicitud se envía desde el aplicativo y llega directamente al equipo.</span>
-              <a class="button button-full" href="https://vendingcom-app.onrender.com/solicitar-acceso" target="_blank" rel="noopener">Solicitar acceso al sistema <span aria-hidden="true">↗</span></a>
               <span>¿El administrador ya te entregó un usuario y contraseña?</span>
               <a class="button button-secondary button-full" href="../acceso/index.html#ya-tengo-acceso">Ya tengo credenciales <span aria-hidden="true">→</span></a>
             </div>
