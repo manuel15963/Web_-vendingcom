@@ -26,12 +26,21 @@
   /* Códigos de auth_access_requests.request_type. */
   var TIPO_CONTRATACION = 1;
   var TIPO_CONSULTA = 2;
+  var TIPO_DEMOSTRACION = 3;
+
+  var TIPOS = {
+    contratacion: TIPO_CONTRATACION,
+    consulta: TIPO_CONSULTA,
+    demostracion: TIPO_DEMOSTRACION
+  };
 
   var selectorTipo = form.querySelector('#asunto');
   var campoEmpresa = form.querySelector('#empresa');
   var grupoEmpresa = form.querySelector('#grupo-empresa');
   var marcaObligatorio = grupoEmpresa ? grupoEmpresa.querySelector('.marca-obligatorio') : null;
   var textoAyudaEmpresa = grupoEmpresa ? grupoEmpresa.querySelector('.field-hint') : null;
+  var campoMensaje = form.querySelector('#mensaje');
+  var marcaMensaje = form.querySelector('.marca-mensaje');
 
   /*
    * La organización solo se pide a quien va a contratar: ese texto es el nombre
@@ -39,13 +48,16 @@
    * exigírsela no tiene sentido, y era lo que hacía el formulario hasta ahora.
    */
   function ajustarOrganizacion() {
-    if (!selectorTipo || !campoEmpresa) {
+    if (!selectorTipo) {
       return;
     }
 
     var contrata = selectorTipo.value === 'contratacion';
+    var pruebaLaDemo = selectorTipo.value === 'demostracion';
 
-    campoEmpresa.required = contrata;
+    if (campoEmpresa) {
+      campoEmpresa.required = contrata;
+    }
 
     if (marcaObligatorio) {
       marcaObligatorio.hidden = !contrata;
@@ -55,6 +67,21 @@
       textoAyudaEmpresa.textContent = contrata
         ? 'Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.'
         : 'Opcional. Solo si quieres que sepamos de dónde escribes.';
+    }
+
+    /*
+     * A quien solo quiere probar no hay nada que preguntarle: obligarle a escribir
+     * un párrafo para recibir un enlace automático es perderlo por el camino.
+     */
+    if (campoMensaje) {
+      campoMensaje.required = !pruebaLaDemo;
+      campoMensaje.placeholder = pruebaLaDemo
+        ? 'Opcional: cuéntanos qué te gustaría ver.'
+        : 'Escribe aquí tu consulta...';
+    }
+
+    if (marcaMensaje) {
+      marcaMensaje.hidden = pruebaLaDemo;
     }
   }
 
@@ -93,11 +120,20 @@
           });
       })
       .then(function () {
+        var correo = value('correo');
+        var pedirDemo = value('asunto') === 'demostracion';
+
         form.reset();
+        ajustarOrganizacion();
+
+        /* Pedir la demostración no espera a nadie: decir "está en revisión" sería
+           mentir y encima haría esperar a quien ya tiene su acceso en el buzón. */
         show(
           'ok',
-          'Solicitud enviada. Te escribimos a tu correo para confirmar que está en revisión; ' +
-          'cuando un administrador la apruebe recibirás tus datos de acceso.'
+          pedirDemo
+            ? 'Listo. Te enviamos el acceso a la demostración a ' + correo + '; revisa también el spam.'
+            : 'Solicitud enviada. Te escribimos a tu correo para confirmar que está en revisión; ' +
+              'cuando un administrador la apruebe recibirás tus datos de acceso.'
         );
       })
       .catch(function (error) {
@@ -115,8 +151,6 @@
 
   /* Los campos del formulario se traducen al contrato del servicio. */
   function buildPayload() {
-    var contrata = value('asunto') === 'contratacion';
-
     return {
       fullName: value('nombre'),
       email: value('correo'),
@@ -124,8 +158,9 @@
       // aprueba la solicitud: el administrador no la teclea, sale de este campo.
       company: value('empresa'),
       phoneNumber: value('telefono'),
-      // Lo que decide si aprobar esta solicitud crea una empresa o solo se responde.
-      requestType: contrata ? TIPO_CONTRATACION : TIPO_CONSULTA,
+      // Decide qué pasa al otro lado: crear una empresa, responder una consulta,
+      // o mandar el enlace de la demostración en el momento.
+      requestType: TIPOS[value('asunto')] || TIPO_CONSULTA,
       reason: value('mensaje')
     };
   }
