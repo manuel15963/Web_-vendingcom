@@ -7,7 +7,7 @@
     <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM.">
     <title>Contacto | VENDINGCOM</title>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=7">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=8">
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -39,10 +39,11 @@
               <div class="form-group form-group-full">
                 <label for="asunto">¿Qué necesitas? *</label>
                 <select id="asunto" name="asunto" required>
+                  <option value="demostracion" selected>Quiero probar la demostración</option>
                   <option value="contratacion">Quiero usar VENDING.COM en mi negocio</option>
-                  <option value="consulta" selected>Tengo una consulta</option>
+                  <option value="consulta">Tengo una consulta</option>
                 </select>
-                <small class="field-hint">¿Solo quieres verlo funcionar? No hace falta este formulario: <a href="../demo/index.html#probar">pídela aquí</a>.</small>
+                <small class="field-hint">Si pides la demostración, te llega el acceso al correo al instante.</small>
               </div>
               <div class="form-group">
                 <label for="nombre">Nombre completo *</label>
@@ -62,8 +63,8 @@
                 <input id="telefono" name="telefono" type="tel" placeholder="987654321" autocomplete="tel" pattern="[0-9]{9}" inputmode="numeric">
               </div>
               <div class="form-group">
-                <label for="mensaje">Mensaje *</label>
-                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu consulta..." minlength="10" required></textarea>
+                <label for="mensaje">Mensaje <span class="marca-mensaje">*</span></label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu consulta..." minlength="10"></textarea>
               </div>
               <label class="consent"><input type="checkbox" name="acepta" required><span>Acepto que mis datos sean utilizados para responder esta consulta. *</span></label>
               <button class="button button-full" type="submit">Enviar solicitud <span aria-hidden="true">→</span></button>

@@ -2,15 +2,15 @@
    Cada @import lleva ?v= porque la version del <link> NO invalida los importados.
    Cascada: core (tokens + base) → components (= shared/ui) → pages (= features) → core/responsive. */
 
-@import url("core/tokens.css?v=7");
-@import url("core/base.css?v=7");
-@import url("components/header.css?v=7");
-@import url("components/footer.css?v=7");
-@import url("pages/home.css?v=7");
-@import url("pages/solutions.css?v=7");
-@import url("pages/demo.css?v=7");
-@import url("pages/app-replica.css?v=7");
-@import url("pages/app-dashboard.css?v=7");
-@import url("pages/contact.css?v=7");
-@import url("pages/access.css?v=7");
-@import url("core/responsive.css?v=7");
+@import url("core/tokens.css?v=8");
+@import url("core/base.css?v=8");
+@import url("components/header.css?v=8");
+@import url("components/footer.css?v=8");
+@import url("pages/home.css?v=8");
+@import url("pages/solutions.css?v=8");
+@import url("pages/demo.css?v=8");
+@import url("pages/app-replica.css?v=8");
+@import url("pages/app-dashboard.css?v=8");
+@import url("pages/contact.css?v=8");
+@import url("pages/access.css?v=8");
+@import url("core/responsive.css?v=8");
