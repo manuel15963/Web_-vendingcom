@@ -167,3 +167,67 @@
   font-size: 0.78rem;
   font-weight: 750;
 }
+
+/* =====================================================================
+   PRUEBA SIN CUENTA — el mismo formulario que en la maqueta, pero aqui
+   va sobre fondo claro: los estilos de demo.css estan pensados para el
+   bloque oscuro y su texto blanco seria invisible sobre esta tarjeta.
+   ===================================================================== */
+
+.access-demo {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 380px);
+  align-items: center;
+  gap: 32px;
+  margin-top: 24px;
+  padding: 28px 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.access-demo h2 {
+  margin: 6px 0 8px;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.access-demo p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.access-demo .demo-field span {
+  color: var(--muted);
+}
+
+.access-demo .demo-field input {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.access-demo .demo-field input::placeholder {
+  color: #9aa8b5;
+}
+
+.access-demo .demo-field input:focus {
+  outline-color: var(--blue-700);
+}
+
+.access-demo .demo-form-status.is-ok {
+  color: #0f7a37;
+}
+
+.access-demo .demo-form-status.is-error {
+  color: #b42318;
+}
+
+@media (max-width: 780px) {
+  .access-demo {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

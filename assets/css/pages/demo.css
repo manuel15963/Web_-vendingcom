@@ -340,3 +340,83 @@ th {
 .access-gate .text-link:hover {
   color: #fff;
 }
+
+/* =====================================================================
+   FORMULARIO DE LA DEMOSTRACION
+   Va sobre el bloque oscuro del final de la maqueta. Solo dos campos:
+   cada uno de mas es gente que se va sin llegar a probar el producto.
+   ===================================================================== */
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: min(320px, 100%);
+}
+
+.demo-form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 190px;
+}
+
+.demo-field span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green-300);
+}
+
+.demo-field input {
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.demo-field input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.demo-field input:focus {
+  outline: 2px solid var(--green-300);
+  outline-offset: 1px;
+}
+
+.demo-form-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #b8c6d3;
+}
+
+/* Vacio no ocupa sitio: sin esto el bloque se mueve al aparecer el mensaje. */
+.demo-form-status {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.demo-form-status:empty {
+  display: none;
+}
+
+.demo-form-status.is-ok {
+  color: var(--green-300);
+  font-weight: 600;
+}
+
+.demo-form-status.is-error {
+  color: #fca5a5;
+  font-weight: 600;
+}
