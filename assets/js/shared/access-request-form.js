@@ -23,72 +23,12 @@
   var submitButton = form.querySelector('button[type="submit"]');
   var originalButtonHtml = submitButton ? submitButton.innerHTML : '';
 
-  /* Códigos de auth_access_requests.request_type. */
-  var TIPO_CONTRATACION = 1;
-  var TIPO_CONSULTA = 2;
-  var TIPO_DEMOSTRACION = 3;
-
-  var TIPOS = {
-    contratacion: TIPO_CONTRATACION,
-    consulta: TIPO_CONSULTA,
-    demostracion: TIPO_DEMOSTRACION
-  };
-
-  var selectorTipo = form.querySelector('#asunto');
-  var campoEmpresa = form.querySelector('#empresa');
-  var grupoEmpresa = form.querySelector('#grupo-empresa');
-  var marcaObligatorio = grupoEmpresa ? grupoEmpresa.querySelector('.marca-obligatorio') : null;
-  var textoAyudaEmpresa = grupoEmpresa ? grupoEmpresa.querySelector('.field-hint') : null;
-  var campoMensaje = form.querySelector('#mensaje');
-  var marcaMensaje = form.querySelector('.marca-mensaje');
-
   /*
-   * La organización solo se pide a quien va a contratar: ese texto es el nombre
-   * con el que se creará su empresa en el sistema. A quien solo tiene una consulta
-   * exigírsela no tiene sentido, y era lo que hacía el formulario hasta ahora.
+   * Código de auth_access_requests.request_type. En la web solo se pide probar la
+   * demostración: es la puerta de quien todavía no conoce el producto. Contratar se
+   * hace desde dentro del aplicativo, ya con el producto visto.
    */
-  function ajustarOrganizacion() {
-    if (!selectorTipo) {
-      return;
-    }
-
-    var contrata = selectorTipo.value === 'contratacion';
-    var pruebaLaDemo = selectorTipo.value === 'demostracion';
-
-    if (campoEmpresa) {
-      campoEmpresa.required = contrata;
-    }
-
-    if (marcaObligatorio) {
-      marcaObligatorio.hidden = !contrata;
-    }
-
-    if (textoAyudaEmpresa) {
-      textoAyudaEmpresa.textContent = contrata
-        ? 'Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.'
-        : 'Opcional. Solo si quieres que sepamos de dónde escribes.';
-    }
-
-    /*
-     * A quien solo quiere probar no hay nada que preguntarle: obligarle a escribir
-     * un párrafo para recibir un enlace automático es perderlo por el camino.
-     */
-    if (campoMensaje) {
-      campoMensaje.required = !pruebaLaDemo;
-      campoMensaje.placeholder = pruebaLaDemo
-        ? 'Opcional: cuéntanos qué te gustaría ver.'
-        : 'Escribe aquí tu consulta...';
-    }
-
-    if (marcaMensaje) {
-      marcaMensaje.hidden = pruebaLaDemo;
-    }
-  }
-
-  if (selectorTipo) {
-    selectorTipo.addEventListener('change', ajustarOrganizacion);
-    ajustarOrganizacion();
-  }
+  var TIPO_DEMOSTRACION = 3;
 
   form.addEventListener('submit', function (event) {
     /* Deja que el navegador muestre sus propios mensajes de validación. */
@@ -121,20 +61,9 @@
       })
       .then(function () {
         var correo = value('correo');
-        var pedirDemo = value('asunto') === 'demostracion';
 
         form.reset();
-        ajustarOrganizacion();
-
-        /* Pedir la demostración no espera a nadie: decir "está en revisión" sería
-           mentir y encima haría esperar a quien ya tiene su acceso en el buzón. */
-        show(
-          'ok',
-          pedirDemo
-            ? 'Listo. Te enviamos el acceso a la demostración a ' + correo + '; revisa también el spam.'
-            : 'Solicitud enviada. Te escribimos a tu correo para confirmar que está en revisión; ' +
-              'cuando un administrador la apruebe recibirás tus datos de acceso.'
-        );
+        show('ok', 'Listo. Te enviamos el acceso a la demostración a ' + correo + '; revisa también el spam.');
       })
       .catch(function (error) {
         show(
@@ -154,13 +83,8 @@
     return {
       fullName: value('nombre'),
       email: value('correo'),
-      // La organización que escribe aquí es la que se creará en el sistema si se
-      // aprueba la solicitud: el administrador no la teclea, sale de este campo.
-      company: value('empresa'),
       phoneNumber: value('telefono'),
-      // Decide qué pasa al otro lado: crear una empresa, responder una consulta,
-      // o mandar el enlace de la demostración en el momento.
-      requestType: TIPOS[value('asunto')] || TIPO_CONSULTA,
+      requestType: TIPO_DEMOSTRACION,
       reason: value('mensaje')
     };
   }

@@ -7,7 +7,7 @@
     <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM.">
     <title>Contacto | VENDINGCOM</title>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=8">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=9">
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -34,17 +34,8 @@
           </div>
 
           <div class="form-card" id="formulario">
-            <div class="form-heading"><span class="mini-label">Solicitud de acceso</span><h2>Cuéntanos qué necesitas</h2><p>Tu solicitud llega directamente al equipo. Los campos marcados con * son obligatorios.</p></div>
+            <div class="form-heading"><span class="mini-label">Demostración gratuita</span><h2>Prueba VENDINGCOM ahora</h2><p>Déjanos tu nombre y tu correo y te mandamos el acceso al instante. Entras al aplicativo real, sin cuenta y sin compromiso.</p></div>
             <form action="#confirmacion" method="get">
-              <div class="form-group form-group-full">
-                <label for="asunto">¿Qué necesitas? *</label>
-                <select id="asunto" name="asunto" required>
-                  <option value="demostracion" selected>Quiero probar la demostración</option>
-                  <option value="contratacion">Quiero usar VENDING.COM en mi negocio</option>
-                  <option value="consulta">Tengo una consulta</option>
-                </select>
-                <small class="field-hint">Si pides la demostración, te llega el acceso al correo al instante.</small>
-              </div>
               <div class="form-group">
                 <label for="nombre">Nombre completo *</label>
                 <input id="nombre" name="nombre" type="text" placeholder="Ej. María Torres" autocomplete="name" minlength="3" required>
@@ -52,23 +43,21 @@
               <div class="form-group">
                 <label for="correo">Correo electrónico *</label>
                 <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required>
-              </div>
-              <div class="form-group" id="grupo-empresa">
-                <label for="empresa">Nombre de tu organización <span class="marca-obligatorio" hidden>*</span></label>
-                <input id="empresa" name="empresa" type="text" placeholder="Ej. Vending Torres S.A.C." autocomplete="organization" minlength="3" maxlength="150">
-                <small class="field-hint">Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.</small>
+                <small class="field-hint">Aquí te llega el enlace para entrar.</small>
               </div>
               <div class="form-group">
                 <label for="telefono">Teléfono</label>
                 <input id="telefono" name="telefono" type="tel" placeholder="987654321" autocomplete="tel" pattern="[0-9]{9}" inputmode="numeric">
+                <small class="field-hint">Opcional. Solo si prefieres que te escribamos por WhatsApp.</small>
               </div>
-              <div class="form-group">
-                <label for="mensaje">Mensaje <span class="marca-mensaje">*</span></label>
-                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu consulta..." minlength="10"></textarea>
+              <div class="form-group form-group-full">
+                <label for="mensaje">¿Qué te gustaría ver?</label>
+                <textarea id="mensaje" name="mensaje" rows="3" placeholder="Opcional. Por ejemplo: tengo 12 máquinas de snacks y quiero controlar las recaudaciones."></textarea>
               </div>
-              <label class="consent"><input type="checkbox" name="acepta" required><span>Acepto que mis datos sean utilizados para responder esta consulta. *</span></label>
-              <button class="button button-full" type="submit">Enviar solicitud <span aria-hidden="true">→</span></button>
+              <label class="consent"><input type="checkbox" name="acepta" required><span>Acepto que mis datos sean utilizados para enviarme el acceso y contactarme. *</span></label>
+              <button class="button button-full" type="submit">Enviarme el acceso a la demostración <span aria-hidden="true">→</span></button>
               <p class="form-status" id="estado-envio" role="status" aria-live="polite" hidden></p>
+              <p class="form-after">¿Ya la probaste y lo quieres para tu negocio? <a href="https://vendingcom-app.onrender.com/solicitar-acceso" target="_blank" rel="noopener">Contrátalo desde el aplicativo ↗</a></p>
             </form>
             <div class="form-access-option">
               <span>¿El administrador ya te entregó un usuario y contraseña?</span>
