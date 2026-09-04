@@ -40,10 +40,9 @@
                 <label for="asunto">¿Qué necesitas? *</label>
                 <select id="asunto" name="asunto" required>
                   <option value="demostracion" selected>Quiero probar la demostración</option>
-                  <option value="contratacion">Quiero usar VENDING.COM en mi negocio</option>
                   <option value="consulta">Tengo una consulta</option>
                 </select>
-                <small class="field-hint">Si pides la demostración, te llega el acceso al correo al instante.</small>
+                <small class="field-hint">Si pides la demostración, te llega el acceso al correo al instante. ¿Ya la probaste y lo quieres para tu negocio? <a href="https://vendingcom-app.onrender.com/solicitar-acceso" target="_blank" rel="noopener">Contrátalo aquí ↗</a>.</small>
               </div>
               <div class="form-group">
                 <label for="nombre">Nombre completo *</label>
@@ -54,7 +53,7 @@
                 <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required>
               </div>
               <div class="form-group" id="grupo-empresa">
-                <label for="empresa">Nombre de tu organización <span class="marca-obligatorio" hidden>*</span></label>
+                <label for="empresa">Nombre de tu organización</label>
                 <input id="empresa" name="empresa" type="text" placeholder="Ej. Vending Torres S.A.C." autocomplete="organization" minlength="3" maxlength="150">
                 <small class="field-hint">Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.</small>
               </div>

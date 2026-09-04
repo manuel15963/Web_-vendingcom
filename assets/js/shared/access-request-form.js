@@ -23,13 +23,17 @@
   var submitButton = form.querySelector('button[type="submit"]');
   var originalButtonHtml = submitButton ? submitButton.innerHTML : '';
 
-  /* Códigos de auth_access_requests.request_type. */
-  var TIPO_CONTRATACION = 1;
+  /*
+   * Códigos de auth_access_requests.request_type.
+   *
+   * Aquí solo se atiende a quien todavía no conoce el producto: probarlo o
+   * preguntar. Contratar se hace desde el aplicativo, después de haberlo probado,
+   * que es donde tiene sentido pedir el nombre de la empresa que se va a crear.
+   */
   var TIPO_CONSULTA = 2;
   var TIPO_DEMOSTRACION = 3;
 
   var TIPOS = {
-    contratacion: TIPO_CONTRATACION,
     consulta: TIPO_CONSULTA,
     demostracion: TIPO_DEMOSTRACION
   };
@@ -37,36 +41,23 @@
   var selectorTipo = form.querySelector('#asunto');
   var campoEmpresa = form.querySelector('#empresa');
   var grupoEmpresa = form.querySelector('#grupo-empresa');
-  var marcaObligatorio = grupoEmpresa ? grupoEmpresa.querySelector('.marca-obligatorio') : null;
   var textoAyudaEmpresa = grupoEmpresa ? grupoEmpresa.querySelector('.field-hint') : null;
   var campoMensaje = form.querySelector('#mensaje');
   var marcaMensaje = form.querySelector('.marca-mensaje');
 
   /*
-   * La organización solo se pide a quien va a contratar: ese texto es el nombre
-   * con el que se creará su empresa en el sistema. A quien solo tiene una consulta
-   * exigírsela no tiene sentido, y era lo que hacía el formulario hasta ahora.
+   * Lo obligatorio depende de lo que pida. La organización nunca lo es aquí: solo
+   * hace falta al contratar, y eso se hace desde el aplicativo.
    */
   function ajustarOrganizacion() {
     if (!selectorTipo) {
       return;
     }
 
-    var contrata = selectorTipo.value === 'contratacion';
     var pruebaLaDemo = selectorTipo.value === 'demostracion';
 
-    if (campoEmpresa) {
-      campoEmpresa.required = contrata;
-    }
-
-    if (marcaObligatorio) {
-      marcaObligatorio.hidden = !contrata;
-    }
-
     if (textoAyudaEmpresa) {
-      textoAyudaEmpresa.textContent = contrata
-        ? 'Así se llamará tu espacio en VENDING.COM. Podrás cambiarlo después.'
-        : 'Opcional. Solo si quieres que sepamos de dónde escribes.';
+      textoAyudaEmpresa.textContent = 'Opcional. Solo si quieres que sepamos de dónde escribes.';
     }
 
     /*
