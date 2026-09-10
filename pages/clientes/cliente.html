@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Cliente</title>
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="modal">
+
+        <!-- Encabezado -->
+        <div class="modal-header">
+            <div>
+                <h2>Nuevo cliente</h2>
+                <p>Registra una empresa, institución o persona</p>
+            </div>
+
+            <button class="close-btn" onclick="cerrarModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Contenido -->
+        <div class="modal-body">
+
+            <div class="form-grid">
+
+                <!-- Razón social -->
+                <div class="input-group required">
+                    <label>Razón social</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-building"></i>
+
+                        <input type="text"
+                               id="razonSocial"
+                               placeholder="Ingrese la razón social">
+                    </div>
+                </div>
+
+                <!-- Tipo de cliente -->
+                <div class="input-group required">
+                    <label>Tipo de cliente</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-users"></i>
+
+                        <select id="tipoCliente">
+                            <option value="">Seleccione el tipo</option>
+                            <option value="empresa">Empresa</option>
+                            <option value="persona">Persona</option>
+                            <option value="institucion">Institución</option>
+                        </select>
+
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Nombre comercial -->
+                <div class="input-group">
+                    <label>Nombre comercial</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-tag"></i>
+
+                        <input type="text"
+                               id="nombreComercial"
+                               placeholder="Ingrese el nombre comercial">
+                    </div>
+                </div>
+
+                <!-- Correo -->
+                <div class="input-group">
+                    <label>Correo principal</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email"
+                               id="correo"
+                               placeholder="ejemplo@correo.com">
+                    </div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="input-group">
+                    <label>Teléfono principal</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input type="tel"
+                               id="telefono"
+                               placeholder="Ingrese el teléfono">
+                    </div>
+                </div>
+
+                <!-- Sitio web -->
+                <div class="input-group">
+                    <label>Sitio web</label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-globe"></i>
+
+                        <input type="url"
+                               id="sitioWeb"
+                               placeholder="www.ejemplo.com">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+
+            <button class="cancel-btn" onclick="cerrarModal()">
+                Cancelar
+            </button>
+
+            <button class="create-btn" onclick="crearCliente()">
+                <i class="fa-solid fa-user-plus"></i>
+                Crear cliente
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Notificación -->
+    <div id="notification" class="notification">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Cliente creado correctamente</span>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
