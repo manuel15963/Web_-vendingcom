@@ -16,10 +16,12 @@ Web_-vendingcom/
 │   │   └── index.html            # Formulario demostrativo con validación HTML
 │   ├── acceso/
 │   │   └── index.html            # Punto único de autorización e ingreso (espejo de features/auth)
-│   └── demo/                     # Feature de demostración
+│   ├── demo/                     # Feature de demostración
 │       ├── index.html            # Panel general (espejo de features/dashboard)
 │       ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
 │       └── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+│   └── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
+│       └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
 ├── assets/                       # Recursos presentacionales
 │   ├── css/
 │   │   ├── main.css              # Único punto de entrada: manifiesto de capas (espejo de app.routes.ts)
@@ -37,7 +39,8 @@ Web_-vendingcom/
 │   │       ├── app-replica.css   # Réplica del módulo Máquinas (prefijo .vc-)
 │       ├── app-dashboard.css # Réplica del Panel principal (prefijo .vd-)
 │   │       ├── contact.css
-│   │       └── access.css
+│   │       ├── access.css
+│   │       └── cliente.css       # Réplica del formulario Nuevo cliente; todo dentro de .clientes-stage
 │   ├── js/
 │   │   └── shared/
 │   │       └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
