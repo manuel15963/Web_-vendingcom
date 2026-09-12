@@ -9,6 +9,7 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 - `pages/demo/`: demostración con datos ficticios (espejo de `features/dashboard` y `features/machines`).
 - `pages/clientes/cliente.html`: registro demostrativo de un cliente, enlazado desde el panel de la demo (espejo de `features/customers` · customer-form-modal).
 - `pages/apartadoRoles/roles.html`: administración de roles y permisos, enlazada desde el panel de la demo (espejo de `features/admin` · roles).
+- `pages/demo/rutas.html`: gestión de rutas con búsqueda, filtro y formulario, enlazada desde el panel de la demo (espejo de `features/routes`).
 - `pages/contacto/index.html`: formulario demostrativo con validación HTML.
 - `pages/acceso/index.html`: punto único de acceso al login oficial del aplicativo (espejo de `features/auth`).
 
@@ -31,7 +32,7 @@ Abre `index.html` en el navegador o inicia un servidor estático en esta carpeta
 
 ## Alcance
 
-- No utiliza JavaScript.
+- El único JavaScript es el del formulario de la demostración y el del módulo de rutas; ambos viven en `assets/js/` y no cargan librerías externas.
 - No almacena ni envía datos.
 - No contiene credenciales ni claves de servicios.
 - La demostración no se conecta con producción.

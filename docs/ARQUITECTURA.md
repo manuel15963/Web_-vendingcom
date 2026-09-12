@@ -19,7 +19,8 @@ Web_-vendingcom/
 │   ├── demo/                     # Feature de demostración
 │       ├── index.html            # Panel general (espejo de features/dashboard)
 │       ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
-│       └── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+│       ├── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+│       └── rutas.html            # Gestión de rutas (aporte del equipo; espejo de features/routes)
 │   ├── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
 │   │   └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
 │   └── apartadoRoles/            # Feature Roles (aporte del equipo), enlazada desde el panel de la demo
@@ -43,10 +44,14 @@ Web_-vendingcom/
 │   │       ├── contact.css
 │   │       ├── access.css
 │   │       ├── cliente.css       # Réplica del formulario Nuevo cliente; todo dentro de .clientes-stage
-│   │       └── apartadoRoles.css # Réplica del módulo Roles; todo dentro de .roles-stage
+│   │       ├── apartadoRoles.css # Réplica del módulo Roles; todo dentro de .roles-stage
+│   │       └── rutas.css         # Réplica del módulo Rutas; todo dentro de .rutas-stage
 │   ├── js/
-│   │   └── shared/
-│   │       └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
+│   │   ├── shared/               # Transversal (= shared/ de la app)
+│   │   │   ├── access-request-form.js  # Envío del formulario de la demostración
+│   │   │   └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
+│   │   └── features/             # Un archivo por feature que lo necesite
+│   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
 │   └── images/
 │       ├── brand/
 │       │   └── vendingcom-logo.png   # Identidad de marca (header, footer y favicon)
