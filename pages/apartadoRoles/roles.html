@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demostración visual de la administración de roles y permisos de VENDINGCOM.">
+    <title>Roles · Demostración | VENDINGCOM</title>
+    <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=11">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="../demo/index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li>
+            <li><a class="nav-link" href="../acceso/index.html">Acceso</a></li></ul></nav>
+        <a class="button button-small button-secondary" href="../demo/index.html">Volver al panel</a>
+      </div>
+    </header>
+
+    <div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
+
+    <main id="contenido" class="demo-app-page">
+      <section class="container demo-context compact-context" aria-labelledby="titulo-roles">
+        <div>
+          <a class="back-link" href="../demo/index.html">← Volver al panel de demostración</a>
+          <p class="eyebrow"><span></span> Réplica del aplicativo original</p>
+          <h1 id="titulo-roles">Roles y permisos</h1>
+          <p>En VENDINGCOM los roles definen qué puede ver y hacer cada usuario: Administrador, Supervisor y Operador. Esta maqueta reproduce la pantalla de administración de roles sin conectarse al sistema.</p>
+        </div>
+        <span class="demo-notice">Datos ficticios · Sin conexión al sistema</span>
+      </section>
+
+      <section class="container roles-stage" aria-label="Réplica del módulo de roles">
+
+        <div class="roles-header">
+          <div class="logo">Vending<span>Com</span></div>
+          <nav class="roles-nav" aria-label="Navegación del aplicativo (demostrativa)">
+            <ul>
+              <li><a href="../demo/index.html">Panel principal</a></li>
+              <li><a href="#">Usuarios</a></li>
+              <li><a href="#" class="activo" aria-current="page">Roles</a></li>
+              <li><a href="#">Auditoría</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="roles-main">
+
+          <h2 class="roles-h1">Administración</h2>
+          <p class="subtitulo">Roles disponibles para asignación y permisos.</p>
+
+          <!-- Tarjetas de estadísticas -->
+          <section class="estadisticas" aria-label="Indicadores de roles">
+            <div class="tarjeta-stat">
+              <div class="numero">10</div>
+              <div class="descripcion">100% del sistema</div>
+              <div class="barra"><div class="barra-relleno" style="width:100%; background-color:#3b82f6;"></div></div>
+            </div>
+            <div class="tarjeta-stat">
+              <div class="numero">8</div>
+              <div class="descripcion">80% del sistema</div>
+              <div class="barra"><div class="barra-relleno" style="width:80%; background-color:#22c55e;"></div></div>
+            </div>
+            <div class="tarjeta-stat">
+              <div class="numero">0</div>
+              <div class="descripcion">0% del sistema</div>
+              <div class="barra"><div class="barra-relleno" style="width:0%; background-color:#ef4444;"></div></div>
+            </div>
+            <div class="tarjeta-stat">
+              <div class="numero">3</div>
+              <div class="descripcion">En el sistema</div>
+              <div class="barra"><div class="barra-relleno" style="width:60%; background-color:#8b5cf6;"></div></div>
+            </div>
+          </section>
+
+          <!-- Título de sección + filtros -->
+          <div class="roles-titulo">
+            <div>
+              <h2>Roles</h2>
+              <p class="subtitulo">Roles disponibles para asignación y permisos.</p>
+            </div>
+            <div class="botones-filtro">
+              <a href="#" class="filtro-activo">Todos</a>
+              <a href="#" class="filtro-inactivo">Activos</a>
+              <a href="#" class="filtro-inactivo">Inactivos</a>
+            </div>
+          </div>
+
+          <!-- Tarjetas de roles -->
+          <section class="tarjetas-roles" aria-label="Roles del sistema">
+
+            <div class="tarjeta-rol">
+              <div class="encabezado-rol">
+                <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
+                <span class="etiqueta">ADMIN</span>
+              </div>
+              <h3>Administrador</h3>
+              <p>Usuario con acceso administrativo al sistema.</p>
+              <span class="estado-activo">Activo</span>
+            </div>
+
+            <div class="tarjeta-rol">
+              <div class="encabezado-rol">
+                <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
+                <span class="etiqueta">SUPERVISOR</span>
+              </div>
+              <h3>Supervisor</h3>
+              <p>Usuario encargado de supervisar operadores.</p>
+              <span class="estado-activo">Activo</span>
+            </div>
+
+            <div class="tarjeta-rol">
+              <div class="encabezado-rol">
+                <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
+                <span class="etiqueta">OPERATOR</span>
+              </div>
+              <h3>Operador</h3>
+              <p>Usuario encargado de registrar operaciones.</p>
+              <span class="estado-activo">Activo</span>
+            </div>
+
+          </section>
+
+          <!-- Tabla de permisos por rol -->
+          <div class="tabla-scroll">
+            <table class="tabla-permisos">
+              <caption>Resumen de permisos por rol</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rol</th>
+                  <th scope="col">Gestionar usuarios</th>
+                  <th scope="col">Ver auditoría</th>
+                  <th scope="col">Registrar operaciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Administrador</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+                <tr><td>Supervisor</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+                <tr><td>Operador</td><td>No</td><td>No</td><td>Sí</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Formulario para agregar un nuevo rol -->
+          <section class="formulario-rol" aria-labelledby="titulo-nuevo-rol">
+            <h2 id="titulo-nuevo-rol">Agregar nuevo rol</h2>
+            <p class="subtitulo">Completa los datos para solicitar la creación de un nuevo rol.</p>
+
+            <p><strong>El nuevo rol podrá incluir permisos como:</strong></p>
+            <ul class="lista-permisos">
+              <li>Gestionar usuarios</li>
+              <li>Ver auditoría del sistema</li>
+              <li>Registrar operaciones</li>
+            </ul>
+
+            <form action="#rol-solicitado" method="get">
+              <div class="campo">
+                <label for="nombre">Nombre del rol</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Coordinador" maxlength="60" required>
+              </div>
+
+              <div class="campo">
+                <label for="correo">Correo del responsable</label>
+                <input type="email" id="correo" name="correo" placeholder="correo@vendingcom.com" maxlength="120" required>
+              </div>
+
+              <div class="campo">
+                <label for="mensaje">Mensaje / Descripción del rol</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente las funciones de este rol" maxlength="500"></textarea>
+              </div>
+
+              <div class="botones-form">
+                <input type="submit" class="btn-enviar" value="Enviar solicitud">
+                <input type="reset" class="btn-reiniciar" value="Reiniciar">
+              </div>
+
+              <p class="confirmacion" id="rol-solicitado" role="status">Validación completada. Esta maqueta no crea roles reales.</p>
+            </form>
+          </section>
+
+        </div>
+
+        <div class="roles-footer">© 2026 VendingCom. Todos los derechos reservados.</div>
+      </section>
+
+      <section class="container access-gate"><div><span class="mini-label">Demostración limitada</span><h2>¿Deseas probar el sistema completo?</h2><p>La demostración abre el aplicativo real: gestionas usuarios y roles en tu propio espacio de prueba y nada queda guardado al cerrar.</p></div><a class="button button-light" href="../contacto/index.html#formulario">Pedir la demostración</a></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="../demo/index.html">Panel general</a></li><li><a href="../demo/maquinas.html">Máquinas</a></li><li><a href="../demo/nueva-maquina.html">Registrar máquina</a></li><li><a href="../clientes/cliente.html">Registrar cliente</a></li><li><a href="roles.html">Roles y permisos</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+  </body>
+</html>

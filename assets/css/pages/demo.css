@@ -210,7 +210,7 @@ th {
 /* Dos módulos lado a lado (Máquinas y Clientes). */
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
 }
 
@@ -218,7 +218,11 @@ th {
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
-  padding: 40px;
+  padding: 36px;
+}
+
+.module-preview.module-card h2 {
+  font-size: clamp(24px, 2.3vw, 30px);
 }
 
 @media (max-width: 900px) {
