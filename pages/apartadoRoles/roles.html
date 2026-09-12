@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roles - VendingCom</title>
+<link rel="stylesheet" href="../../assets/css/pages/apartadoRoles.css">
+</head>
+<body>
+ 
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="logo">Vending<span>Com</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Panel principal</a></li>
+                <li><a href="#">Usuarios</a></li>
+                <li><a href="#" class="activo">Roles</a></li>
+                <li><a href="#">Auditoria</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+    <!-- ================= CONTENIDO ================= -->
+    <main>
+ 
+        <h1>Administracion</h1>
+        <p class="subtitulo">Roles disponibles para asignacion y permisos.</p>
+ 
+        <!-- Tarjetas de estadísticas -->
+        <section class="estadisticas">
+            <div class="tarjeta-stat">
+                <div class="numero">10</div>
+                <div class="descripcion">100% del sistema</div>
+                <div class="barra"><div class="barra-relleno" style="width:100%; background-color:#3b82f6;"></div></div>
+            </div>
+            <div class="tarjeta-stat">
+                <div class="numero">8</div>
+                <div class="descripcion">80% del sistema</div>
+                <div class="barra"><div class="barra-relleno" style="width:80%; background-color:#22c55e;"></div></div>
+            </div>
+            <div class="tarjeta-stat">
+                <div class="numero">0</div>
+                <div class="descripcion">0% del sistema</div>
+                <div class="barra"><div class="barra-relleno" style="width:0%; background-color:#ef4444;"></div></div>
+            </div>
+            <div class="tarjeta-stat">
+                <div class="numero">3</div>
+                <div class="descripcion">En el sistema</div>
+                <div class="barra"><div class="barra-relleno" style="width:60%; background-color:#8b5cf6;"></div></div>
+            </div>
+        </section>
+ 
+        <!-- Título de sección + filtros -->
+        <div class="roles-titulo">
+            <div>
+                <h2>Roles</h2>
+                <p class="subtitulo">Roles disponibles para asignacion y permisos.</p>
+            </div>
+            <div class="botones-filtro">
+                <a href="#" class="filtro-activo">Todos</a>
+                <a href="#" class="filtro-inactivo">Activos</a>
+                <a href="#" class="filtro-inactivo">Inactivos</a>
+            </div>
+        </div>
+ 
+        <!-- Tarjetas de roles -->
+        <section class="tarjetas-roles">
+ 
+            <div class="tarjeta-rol">
+                <div class="encabezado-rol">
+                    <img class="icono-escudo" alt="Icono de escudo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
+                    <span class="etiqueta">ADMIN</span>
+                </div>
+                <h3>Administrador</h3>
+                <p>Usuario con acceso administrativo al sistema.</p>
+                <span class="estado-activo">Activo</span>
+            </div>
+ 
+            <div class="tarjeta-rol">
+                <div class="encabezado-rol">
+                    <img class="icono-escudo" alt="Icono de escudo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
+                    <span class="etiqueta">SUPERVISOR</span>
+                </div>
+                <h3>Supervisor</h3>
+                <p>Usuario encargado de supervisar operadores.</p>
+                <span class="estado-activo">Activo</span>
+            </div>
+ 
+            <div class="tarjeta-rol">
+                <div class="encabezado-rol">
+                    <img class="icono-escudo" alt="Icono de escudo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
+                    <span class="etiqueta">OPERATOR</span>
+                </div>
+                <h3>Operador</h3>
+                <p>Usuario encargado de registrar operaciones.</p>
+                <span class="estado-activo">Activo</span>
+            </div>
+ 
+        </section>
+ 
+        <!-- Tabla de permisos por rol -->
+        <table class="tabla-permisos">
+            <caption>Resumen de permisos por rol</caption>
+            <thead>
+                <tr>
+                    <th>Rol</th>
+                    <th>Gestionar usuarios</th>
+                    <th>Ver auditoria</th>
+                    <th>Registrar operaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Administrador</td>
+                    <td>Si</td>
+                    <td>Si</td>
+                    <td>Si</td>
+                </tr>
+                <tr>
+                    <td>Supervisor</td>
+                    <td>No</td>
+                    <td>Si</td>
+                    <td>Si</td>
+                </tr>
+                <tr>
+                    <td>Operador</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Si</td>
+                </tr>
+            </tbody>
+        </table>
+ 
+        <!-- Formulario para agregar un nuevo rol -->
+        <section class="formulario-rol">
+            <h2>Agregar nuevo rol</h2>
+            <p class="subtitulo">Completa los datos para solicitar la creacion de un nuevo rol.</p>
+ 
+            <p><strong>El nuevo rol podra incluir permisos como:</strong></p>
+            <ul class="lista-permisos">
+                <li>Gestionar usuarios</li>
+                <li>Ver auditoria del sistema</li>
+                <li>Registrar operaciones</li>
+            </ul>
+ 
+            <form action="#" method="post">
+                <div class="campo">
+                    <label for="nombre">Nombre del rol</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Coordinador" required>
+                </div>
+ 
+                <div class="campo">
+                    <label for="correo">Correo del responsable</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@vendingcom.com" required>
+                </div>
+ 
+                <div class="campo">
+                    <label for="mensaje">Mensaje / Descripcion del rol</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente las funciones de este rol"></textarea>
+                </div>
+ 
+                <div class="botones-form">
+                    <input type="submit" class="btn-enviar" value="Enviar solicitud">
+                    <input type="reset" class="btn-reiniciar" value="Reiniciar">
+                </div>
+            </form>
+        </section>
+ 
+    </main>
+ 
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        &copy; 2026 VendingCom. Todos los derechos reservados.
+    </footer>
+ 
+</body>
+</html>
+ 
