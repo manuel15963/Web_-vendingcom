@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demostración visual de la gestión de rutas de VENDINGCOM.">
+    <title>Rutas · Demostración | VENDINGCOM</title>
+    <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=12">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li>
+            <li><a class="nav-link" href="../acceso/index.html">Acceso</a></li></ul></nav>
+        <a class="button button-small button-secondary" href="index.html">Volver al panel</a>
+      </div>
+    </header>
+
+    <div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · Sin conexión con producción · Los cambios desaparecen al cerrar la pestaña</span></div>
+
+    <main id="contenido" class="demo-app-page">
+      <section class="container demo-context compact-context" aria-labelledby="titulo-rutas">
+        <div>
+          <a class="back-link" href="index.html">← Volver al panel de demostración</a>
+          <p class="eyebrow"><span></span> Réplica del aplicativo original</p>
+          <h1 id="titulo-rutas">Gestión de rutas</h1>
+          <p>En VENDINGCOM una ruta agrupa las máquinas que un operador atiende en un recorrido. Esta maqueta permite buscar, filtrar, crear y editar rutas sobre datos de prueba que viven solo en tu navegador.</p>
+        </div>
+        <span class="demo-notice">Datos ficticios · Sin conexión al sistema</span>
+      </section>
+
+      <section class="container rutas-stage" aria-label="Réplica del módulo de rutas">
+
+        <div class="cabecera">
+          <div>
+            <h2>Gestión de rutas</h2>
+            <p>Administra las rutas y recorridos del sistema.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="nuevaRuta">+ Añadir ruta</button>
+        </div>
+
+        <div class="barra">
+          <label class="vc-sr-only" for="busqueda">Buscar rutas</label>
+          <input id="busqueda" type="search" placeholder="Buscar por ruta, origen, destino o responsable...">
+          <label class="vc-sr-only" for="filtroEstado">Filtrar por estado</label>
+          <select id="filtroEstado">
+            <option value="">Todos los estados</option>
+            <option value="Activo">Activas</option>
+            <option value="Pausado">Pausadas</option>
+            <option value="Inactivo">Inactivas</option>
+          </select>
+        </div>
+
+        <div class="tabla-wrap">
+          <table>
+            <caption class="vc-sr-only">Rutas registradas en la demostración</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Ruta</th>
+                <th scope="col">Origen</th>
+                <th scope="col">Destino</th>
+                <th scope="col">Responsable</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaRutas"></tbody>
+          </table>
+          <p class="sin-resultados" id="sinResultados" hidden>No se encontraron rutas.</p>
+        </div>
+
+        <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+          <div class="modal-box">
+            <div class="modal-head">
+              <h2 id="tituloModal">Añadir ruta</h2>
+              <button type="button" class="cerrar" data-cerrar aria-label="Cerrar formulario">×</button>
+            </div>
+
+            <form id="formRuta">
+              <div class="campo">
+                <label for="codigo">Código</label>
+                <input id="codigo" name="codigo" type="text" placeholder="RT-001" maxlength="20" required>
+              </div>
+              <div class="campo">
+                <label for="nombre">Nombre de ruta</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Ruta Norte" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="origen">Origen</label>
+                <input id="origen" name="origen" type="text" placeholder="Almacén Central" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="destino">Destino</label>
+                <input id="destino" name="destino" type="text" placeholder="Callao" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="responsable">Responsable</label>
+                <input id="responsable" name="responsable" type="text" placeholder="Nombre del operador" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                  <option>Activo</option>
+                  <option>Pausado</option>
+                  <option>Inactivo</option>
+                </select>
+              </div>
+
+              <div class="form-footer">
+                <button type="button" class="btn btn-secondary" data-cerrar>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar ruta</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="container access-gate"><div><span class="mini-label">Demostración limitada</span><h2>¿Deseas probar el sistema completo?</h2><p>La demostración abre el aplicativo real: planificas rutas con máquinas, calendario y operadores, y nada queda guardado al cerrar.</p></div><a class="button button-light" href="../contacto/index.html#formulario">Pedir la demostración</a></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="index.html">Panel general</a></li><li><a href="maquinas.html">Máquinas</a></li><li><a href="nueva-maquina.html">Registrar máquina</a></li><li><a href="../clientes/cliente.html">Registrar cliente</a></li><li><a href="rutas.html">Rutas</a></li><li><a href="../apartadoRoles/roles.html">Roles y permisos</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+
+    <script src="../../assets/js/features/rutas.js?v=12"></script>
+  </body>
+</html>

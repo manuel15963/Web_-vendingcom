@@ -1,0 +1,280 @@
+/* ================================================================
+   VENDINGCOM — Feature Rutas (réplica del módulo de gestión de rutas
+   del aplicativo: buscador, filtro por estado, tabla y formulario).
+   Todas las reglas viven dentro de .rutas-stage para que esta hoja no
+   afecte al resto del sitio: main.css la importa en todas las páginas.
+   ================================================================ */
+
+.rutas-stage {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #f5f7fb;
+  color: #172033;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Cabecera del módulo ---------- */
+.rutas-stage .cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.rutas-stage .cabecera h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.rutas-stage .cabecera p {
+  margin: 6px 0 0;
+  color: #667085;
+}
+
+/* ---------- Botones ---------- */
+.rutas-stage .btn {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rutas-stage .btn-primary {
+  background: #126fff;
+  color: #fff;
+}
+
+.rutas-stage .btn-secondary {
+  background: #e9eef5;
+  color: #344054;
+}
+
+/* ---------- Barra de búsqueda y filtro ---------- */
+.rutas-stage .barra {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.rutas-stage .barra input,
+.rutas-stage .barra select {
+  padding: 11px 13px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  outline: none;
+}
+
+.rutas-stage .barra input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Tabla ---------- */
+.rutas-stage .tabla-wrap {
+  overflow-x: auto;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.rutas-stage table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rutas-stage th,
+.rutas-stage td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eaecf0;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.rutas-stage th {
+  background: #f9fafb;
+  color: #475467;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.rutas-stage tr:last-child td {
+  border-bottom: 0;
+}
+
+.rutas-stage .estado {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rutas-stage .activo {
+  background: #dcfae6;
+  color: #067647;
+}
+
+.rutas-stage .pausado {
+  background: #fff1c7;
+  color: #9a6700;
+}
+
+.rutas-stage .inactivo {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.rutas-stage .acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.rutas-stage .accion {
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rutas-stage .editar {
+  background: #e8f1ff;
+  color: #126fff;
+}
+
+.rutas-stage .eliminar {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.rutas-stage .sin-resultados {
+  padding: 35px;
+  color: #667085;
+  text-align: center;
+}
+
+/* ---------- Ventana modal ---------- */
+.rutas-stage .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 24, 40, .5);
+}
+
+.rutas-stage .modal.abierto {
+  display: flex;
+}
+
+.rutas-stage .modal-box {
+  width: min(600px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.rutas-stage .modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 20px;
+  background: #126fff;
+  color: #fff;
+}
+
+.rutas-stage .modal-head h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+.rutas-stage .cerrar {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Formulario ---------- */
+.rutas-stage form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 20px;
+}
+
+.rutas-stage .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rutas-stage .campo.full {
+  grid-column: 1 / -1;
+}
+
+.rutas-stage .campo label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.rutas-stage .campo input,
+.rutas-stage .campo select {
+  padding: 11px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  outline: none;
+}
+
+.rutas-stage .form-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 650px) {
+  .rutas-stage {
+    padding: 20px;
+  }
+
+  .rutas-stage .cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .rutas-stage .barra {
+    flex-direction: column;
+  }
+
+  .rutas-stage form {
+    grid-template-columns: 1fr;
+  }
+
+  .rutas-stage .campo.full,
+  .rutas-stage .form-footer {
+    grid-column: auto;
+  }
+}
