@@ -1,292 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo de Rutas</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:#172033}
-    .rutas{max-width:1100px;margin:30px auto;padding:0 20px}
-    .cabecera{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-    .cabecera h1{margin:0;font-size:25px}
-    .cabecera p{margin:6px 0 0;color:#667085}
-    .btn{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer}
-    .btn-primary{background:#126fff;color:white}
-    .btn-secondary{background:#e9eef5;color:#344054}
-    .barra{display:flex;gap:10px;margin-bottom:18px}
-    .barra input,.barra select{padding:11px 13px;border:1px solid #d0d5dd;border-radius:8px;background:white;outline:none}
-    .barra input{flex:1}
-    .tabla-wrap{background:white;border:1px solid #e4e7ec;border-radius:12px;overflow:auto}
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #eaecf0;font-size:14px}
-    th{background:#f9fafb;color:#475467;font-size:12px;text-transform:uppercase}
-    tr:last-child td{border-bottom:0}
-    .estado{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-    .activo{background:#dcfae6;color:#067647}
-    .pausado{background:#fff1c7;color:#9a6700}
-    .inactivo{background:#fee4e2;color:#b42318}
-    .acciones{display:flex;gap:6px}
-    .accion{border:0;border-radius:6px;padding:7px 9px;cursor:pointer;font-size:12px;font-weight:bold}
-    .editar{background:#e8f1ff;color:#126fff}
-    .eliminar{background:#fee4e2;color:#b42318}
-    .sin-resultados{text-align:center;padding:35px;color:#667085}
-    .modal{display:none;position:fixed;inset:0;background:rgba(16,24,40,.5);align-items:center;justify-content:center;padding:20px}
-    .modal.abierto{display:flex}
-    .modal-box{width:min(600px,100%);background:white;border-radius:14px;overflow:hidden}
-    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;background:#126fff;color:white}
-    .modal-head h2{margin:0;font-size:18px}
-    .cerrar{background:transparent;color:white;border:0;font-size:22px;cursor:pointer}
-    form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
-    .campo{display:flex;flex-direction:column;gap:6px}
-    .campo.full{grid-column:1/-1}
-    label{font-size:13px;font-weight:bold;color:#344054}
-    input,select{font:inherit}
-    .campo input,.campo select{padding:11px;border:1px solid #d0d5dd;border-radius:8px;outline:none}
-    .form-footer{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
-    @media(max-width:650px){
-      .cabecera{align-items:flex-start;gap:15px;flex-direction:column}
-      .barra{flex-direction:column}
-      form{grid-template-columns:1fr}
-      .campo.full,.form-footer{grid-column:auto}
-    }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demostración visual de la gestión de rutas de VENDINGCOM.">
+    <title>Rutas · Demostración | VENDINGCOM</title>
+    <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=12">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<section class="rutas">
-  <div class="cabecera">
-    <div>
-      <h1>Gestión de Rutas</h1>
-      <p>Administra las rutas y recorridos del sistema.</p>
-    </div>
-    <button class="btn btn-primary" onclick="abrirModal()">+ Añadir ruta</button>
-  </div>
-
-  <div class="barra">
-    <input id="busqueda" type="search" placeholder="Buscar por ruta, origen, destino o responsable..." oninput="filtrar()">
-    <select id="filtroEstado" onchange="filtrar()">
-      <option value="">Todos los estados</option>
-      <option value="Activo">Activas</option>
-      <option value="Pausado">Pausadas</option>
-      <option value="Inactivo">Inactivas</option>
-    </select>
-  </div>
-
-  <div class="tabla-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Código</th>
-          <th>Ruta</th>
-          <th>Origen</th>
-          <th>Destino</th>
-          <th>Responsable</th>
-          <th>Estado</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody id="tablaRutas"></tbody>
-    </table>
-    <div id="sinResultados" class="sin-resultados" style="display:none">
-      No se encontraron rutas.
-    </div>
-  </div>
-</section>
-
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2 id="tituloModal">Añadir ruta</h2>
-      <button class="cerrar" onclick="cerrarModal()">×</button>
-    </div>
-
-    <form id="formRuta">
-      <div class="campo">
-        <label>Código</label>
-        <input id="codigo" required placeholder="RT-001">
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li>
+            <li><a class="nav-link" href="../acceso/index.html">Acceso</a></li></ul></nav>
+        <a class="button button-small button-secondary" href="index.html">Volver al panel</a>
       </div>
-      <div class="campo">
-        <label>Nombre de ruta</label>
-        <input id="nombre" required placeholder="Ruta Norte">
-      </div>
-      <div class="campo">
-        <label>Origen</label>
-        <input id="origen" required placeholder="Almacén Central">
-      </div>
-      <div class="campo">
-        <label>Destino</label>
-        <input id="destino" required placeholder="Callao">
-      </div>
-      <div class="campo">
-        <label>Responsable</label>
-        <input id="responsable" required placeholder="Nombre">
-      </div>
-      <div class="campo">
-        <label>Estado</label>
-        <select id="estado">
-          <option>Activo</option>
-          <option>Pausado</option>
-          <option>Inactivo</option>
-        </select>
-      </div>
+    </header>
 
-      <div class="form-footer">
-        <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Guardar ruta</button>
-      </div>
-    </form>
-  </div>
-</div>
+    <div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · Sin conexión con producción · Los cambios desaparecen al cerrar la pestaña</span></div>
 
-<script>
-  const rutasIniciales = [
-    {codigo:"RT-001",nombre:"Ruta Norte",origen:"Almacén Central",destino:"Callao",responsable:"Adolfo Berrocal",estado:"Activo"},
-    {codigo:"RT-002",nombre:"Ruta Centro",origen:"Almacén Central",destino:"San Isidro",responsable:"María Torres",estado:"Activo"},
-    {codigo:"RT-003",nombre:"Ruta Sur",origen:"Almacén Central",destino:"Villa El Salvador",responsable:"Carlos Mendoza",estado:"Pausado"}
-  ];
+    <main id="contenido" class="demo-app-page">
+      <section class="container demo-context compact-context" aria-labelledby="titulo-rutas">
+        <div>
+          <a class="back-link" href="index.html">← Volver al panel de demostración</a>
+          <p class="eyebrow"><span></span> Réplica del aplicativo original</p>
+          <h1 id="titulo-rutas">Gestión de rutas</h1>
+          <p>En VENDINGCOM una ruta agrupa las máquinas que un operador atiende en un recorrido. Esta maqueta permite buscar, filtrar, crear y editar rutas sobre datos de prueba que viven solo en tu navegador.</p>
+        </div>
+        <span class="demo-notice">Datos ficticios · Sin conexión al sistema</span>
+      </section>
 
-  let rutas = JSON.parse(localStorage.getItem("vendingcom_rutas")) || rutasIniciales;
+      <section class="container rutas-stage" aria-label="Réplica del módulo de rutas">
 
-  let editando = null;
-
-  function mostrarRutas(lista = rutas){
-    const tbody = document.getElementById("tablaRutas");
-    const vacio = document.getElementById("sinResultados");
-
-    tbody.innerHTML = "";
-
-    if(!lista.length){
-      vacio.style.display = "block";
-      return;
-    }
-
-    vacio.style.display = "none";
-
-    lista.forEach(r => {
-      const tr = document.createElement("tr");
-      const clase = r.estado.toLowerCase();
-
-      tr.innerHTML = `
-        <td><strong>${r.codigo}</strong></td>
-        <td>${r.nombre}</td>
-        <td>${r.origen}</td>
-        <td>${r.destino}</td>
-        <td>${r.responsable}</td>
-        <td><span class="estado ${clase}">${r.estado}</span></td>
-        <td>
-          <div class="acciones">
-            <button class="accion editar" onclick="editarRuta('${r.codigo}')">Editar</button>
-            <button class="accion eliminar" onclick="eliminarRuta('${r.codigo}')">Eliminar</button>
+        <div class="cabecera">
+          <div>
+            <h2>Gestión de rutas</h2>
+            <p>Administra las rutas y recorridos del sistema.</p>
           </div>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
+          <button type="button" class="btn btn-primary" id="nuevaRuta">+ Añadir ruta</button>
+        </div>
 
-  function filtrar(){
-    const texto = document.getElementById("busqueda").value.toLowerCase();
-    const estado = document.getElementById("filtroEstado").value;
+        <div class="barra">
+          <label class="vc-sr-only" for="busqueda">Buscar rutas</label>
+          <input id="busqueda" type="search" placeholder="Buscar por ruta, origen, destino o responsable...">
+          <label class="vc-sr-only" for="filtroEstado">Filtrar por estado</label>
+          <select id="filtroEstado">
+            <option value="">Todos los estados</option>
+            <option value="Activo">Activas</option>
+            <option value="Pausado">Pausadas</option>
+            <option value="Inactivo">Inactivas</option>
+          </select>
+        </div>
 
-    const resultado = rutas.filter(r => {
-      const coincideTexto = Object.values(r).some(v =>
-        String(v).toLowerCase().includes(texto)
-      );
-      const coincideEstado = !estado || r.estado === estado;
-      return coincideTexto && coincideEstado;
-    });
+        <div class="tabla-wrap">
+          <table>
+            <caption class="vc-sr-only">Rutas registradas en la demostración</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Ruta</th>
+                <th scope="col">Origen</th>
+                <th scope="col">Destino</th>
+                <th scope="col">Responsable</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaRutas"></tbody>
+          </table>
+          <p class="sin-resultados" id="sinResultados" hidden>No se encontraron rutas.</p>
+        </div>
 
-    mostrarRutas(resultado);
-  }
+        <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+          <div class="modal-box">
+            <div class="modal-head">
+              <h2 id="tituloModal">Añadir ruta</h2>
+              <button type="button" class="cerrar" data-cerrar aria-label="Cerrar formulario">×</button>
+            </div>
 
-  function abrirModal(codigo = null){
-    editando = codigo;
-    document.getElementById("tituloModal").textContent =
-      codigo ? "Editar ruta" : "Añadir ruta";
+            <form id="formRuta">
+              <div class="campo">
+                <label for="codigo">Código</label>
+                <input id="codigo" name="codigo" type="text" placeholder="RT-001" maxlength="20" required>
+              </div>
+              <div class="campo">
+                <label for="nombre">Nombre de ruta</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Ruta Norte" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="origen">Origen</label>
+                <input id="origen" name="origen" type="text" placeholder="Almacén Central" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="destino">Destino</label>
+                <input id="destino" name="destino" type="text" placeholder="Callao" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="responsable">Responsable</label>
+                <input id="responsable" name="responsable" type="text" placeholder="Nombre del operador" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                  <option>Activo</option>
+                  <option>Pausado</option>
+                  <option>Inactivo</option>
+                </select>
+              </div>
 
-    if(codigo){
-      const r = rutas.find(x => x.codigo === codigo);
-      document.getElementById("codigo").value = r.codigo;
-      document.getElementById("nombre").value = r.nombre;
-      document.getElementById("origen").value = r.origen;
-      document.getElementById("destino").value = r.destino;
-      document.getElementById("responsable").value = r.responsable;
-      document.getElementById("estado").value = r.estado;
-    }else{
-      document.getElementById("formRuta").reset();
-    }
+              <div class="form-footer">
+                <button type="button" class="btn btn-secondary" data-cerrar>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar ruta</button>
+              </div>
+            </form>
+          </div>
+        </div>
 
-    document.getElementById("modal").classList.add("abierto");
-  }
+      </section>
 
-  function cerrarModal(){
-    document.getElementById("modal").classList.remove("abierto");
-    editando = null;
-  }
+      <section class="container access-gate"><div><span class="mini-label">Demostración limitada</span><h2>¿Deseas probar el sistema completo?</h2><p>La demostración abre el aplicativo real: planificas rutas con máquinas, calendario y operadores, y nada queda guardado al cerrar.</p></div><a class="button button-light" href="../contacto/index.html#formulario">Pedir la demostración</a></section>
+    </main>
 
-  function editarRuta(codigo){
-    abrirModal(codigo);
-  }
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="index.html">Panel general</a></li><li><a href="maquinas.html">Máquinas</a></li><li><a href="nueva-maquina.html">Registrar máquina</a></li><li><a href="../clientes/cliente.html">Registrar cliente</a></li><li><a href="rutas.html">Rutas</a></li><li><a href="../apartadoRoles/roles.html">Roles y permisos</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
 
-  function eliminarRuta(codigo){
-    const ruta = rutas.find(r => r.codigo === codigo);
-    if(!ruta) return;
-
-    const confirmar = confirm(
-      `¿Deseas eliminar la ruta "${ruta.nombre}" (${ruta.codigo})?\n\nEsta acción no se puede deshacer.`
-    );
-
-    if(!confirmar) return;
-
-    rutas = rutas.filter(r => r.codigo !== codigo);
-    localStorage.setItem("vendingcom_rutas", JSON.stringify(rutas));
-
-    // Actualiza inmediatamente la tabla.
-    filtrar();
-
-    // Si se estaba mostrando el detalle de una ruta eliminada, lo oculta.
-    const detalle = document.getElementById("detalleRuta");
-    if(detalle) detalle.hidden = true;
-  }
-
-  document.getElementById("formRuta").addEventListener("submit", function(e){
-    e.preventDefault();
-
-    const ruta = {
-      codigo: document.getElementById("codigo").value.trim(),
-      nombre: document.getElementById("nombre").value.trim(),
-      origen: document.getElementById("origen").value.trim(),
-      destino: document.getElementById("destino").value.trim(),
-      responsable: document.getElementById("responsable").value.trim(),
-      estado: document.getElementById("estado").value
-    };
-
-    if(editando){
-      const indice = rutas.findIndex(r => r.codigo === editando);
-      if(indice === -1) return;
-      rutas[indice] = ruta;
-    }else{
-      if(rutas.some(r => r.codigo === ruta.codigo)){
-        alert("Ese código de ruta ya existe.");
-        return;
-      }
-      rutas.push(ruta);
-    }
-
-    // Guarda los cambios para que no desaparezcan al recargar la página.
-    localStorage.setItem("vendingcom_rutas", JSON.stringify(rutas));
-
-    cerrarModal();
-    filtrar();
-  });
-
-  document.getElementById("modal").addEventListener("click", function(e){
-    if(e.target === this) cerrarModal();
-  });
-
-  mostrarRutas();
-</script>
-
-</body>
+    <script src="../../assets/js/features/rutas.js?v=12"></script>
+  </body>
 </html>
