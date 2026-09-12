@@ -20,8 +20,10 @@ Web_-vendingcom/
 │       ├── index.html            # Panel general (espejo de features/dashboard)
 │       ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
 │       └── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
-│   └── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
-│       └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
+│   ├── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
+│   │   └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
+│   └── apartadoRoles/            # Feature Roles (aporte del equipo), enlazada desde el panel de la demo
+│       └── roles.html            # Administración de roles y permisos (espejo de features/admin · roles)
 ├── assets/                       # Recursos presentacionales
 │   ├── css/
 │   │   ├── main.css              # Único punto de entrada: manifiesto de capas (espejo de app.routes.ts)
@@ -40,7 +42,8 @@ Web_-vendingcom/
 │       ├── app-dashboard.css # Réplica del Panel principal (prefijo .vd-)
 │   │       ├── contact.css
 │   │       ├── access.css
-│   │       └── cliente.css       # Réplica del formulario Nuevo cliente; todo dentro de .clientes-stage
+│   │       ├── cliente.css       # Réplica del formulario Nuevo cliente; todo dentro de .clientes-stage
+│   │       └── apartadoRoles.css # Réplica del módulo Roles; todo dentro de .roles-stage
 │   ├── js/
 │   │   └── shared/
 │   │       └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
