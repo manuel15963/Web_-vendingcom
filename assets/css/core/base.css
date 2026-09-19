@@ -3,6 +3,18 @@
    Organización: tokens, base, componentes, páginas y responsive.
    ================================================================ */
 
+/* Tipografía propia (fuente local auto-alojada, no depende de un CDN externo).
+   Inter variable: un solo archivo cubre todos los pesos que usa el sistema
+   (400–900, incluidos los intermedios como 650 o 720). Se sirve desde el propio
+   sitio, así que cumple la política de seguridad (font-src 'self'). */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-variable.woff2") format("woff2");
+}
+
 * {
   box-sizing: border-box;
 }
