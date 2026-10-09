@@ -1,233 +1,1045 @@
-/* Página única de autorización e ingreso al aplicativo. */
-.access-page {
-  padding: 82px 0 100px;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(31, 134, 255, 0.09), transparent 25%),
-    var(--surface-soft);
+/* =====================================================================
+   PÁGINA ACCESO — la noche del login del aplicativo (espejo de features/auth).
+
+   El fondo es el mismo cielo del login real (canvas WebGL, assets/js/features/acceso.js):
+   aurora, nubes, mar, la luna y la Cruz del Sur. El contenido va en tarjetas de vidrio con dos
+   esquinas cortadas y corchetes de luz, como la tarjeta del login.
+
+   Esta hoja se carga en todas las páginas (main.css): TODO vive bajo body.access-shell, que
+   solo tiene esta página. Los nombres .acc-* no coinciden con las reglas antiguas .access-* de
+   core/responsive.css, que así no se cuelan aquí.
+
+   Contraste medido sobre el peor fotograma del cielo (61 fotos en 30 s, subtormenta incluida;
+   píxel más claro detrás de cada línea, ES y EN, 1366 × 900 y 390 × 844): títulos blancos
+   ≥ 15:1, grises ≥ 8:1, acento del título ≥ 6.4:1 y el botón del login 4.7:1. Sin WebGL, igual
+   o mejor. Si se cambia el vidrio o un color, hay que volver a medir.
+   ===================================================================== */
+
+.access-shell {
+  /* Colores del logo (los mismos del login): azul eléctrico y verde lima. */
+  --silk-a: #1f86ff;
+  --silk-b: #8cc63f;
+  --silk-c: #39d6cf;
+  --acc-night: #030914;
+  --acc-link: #8fc4ff;
+  --acc-text: #e2e8f0;
+  --acc-muted: #b6c3d3;
+  --acc-soft: #a3b1c2;
+  --acc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* El verde entra después del texto: hasta el 80 % el blanco del botón tiene ≥ 4.5:1. */
+  --acc-btn: linear-gradient(100deg, #0a55c9 0%, #0d68e6 66%, #0f6ef0 80%, #1a9be0 90%, #6cc23f 100%);
+
+  color: var(--acc-text);
+  background: var(--acc-night);
+  /* Siempre de noche: barras de desplazamiento y controles del navegador también. */
+  color-scheme: dark;
 }
 
-.access-intro {
-  display: grid;
-  grid-template-columns: 1.1fr 0.65fr;
-  align-items: end;
-  gap: 90px;
-  margin-bottom: 48px;
+/* ---- Cabecera oscura de vidrio (solo en esta página) ----
+   Mismo marcado y navegación que el resto del sitio; deja ver el cielo al desplazarse. */
+.access-shell .site-header--dark {
+  background: rgba(3, 9, 20, 0.7);
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
-.access-intro h1 {
-  margin-bottom: 0;
-  font-size: clamp(2.7rem, 5vw, 4.65rem);
+.access-shell .site-header--dark .nav-link {
+  color: var(--acc-muted);
 }
 
-.access-intro > p {
-  margin-bottom: 8px;
-  font-size: 1.04rem;
+.access-shell .site-header--dark .nav-link:hover,
+.access-shell .site-header--dark .nav-link.active,
+.access-shell .site-header--dark .nav-link:focus-visible {
+  color: #f8fafc;
 }
 
-.access-flow {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+.access-shell .site-header--dark .nav-link:focus-visible {
+  outline: 2px solid var(--acc-link);
+  outline-offset: 6px;
 }
 
-.access-step {
-  position: relative;
-  min-height: 530px;
-  padding: 50px;
+.access-shell .site-header--dark .button-small {
+  color: #f1f5f9;
+  background: rgba(31, 134, 255, 0.16);
+  border-color: rgba(143, 196, 255, 0.42);
 }
 
-.request-step {
-  border-right: 1px solid var(--line);
-}
-
-.login-step {
-  scroll-margin-top: 28px;
+.access-shell .site-header--dark .button-small:hover {
   color: #fff;
+  background: var(--silk-a);
+  border-color: var(--silk-a);
+}
+
+.access-shell .skip-link {
+  border: 1px solid rgba(143, 196, 255, 0.5);
+}
+
+/* La cabecera fija no tapa lo que recibe el foco con el teclado ni el destino de un enlace
+   (#ya-tengo-acceso). Solo en esta página (en móvil la cabecera no es fija: ver abajo). */
+html:has(> body.access-shell) {
+  scroll-padding-top: 96px;
+}
+
+/* Foco visible en toda la página: blanco sobre la noche. */
+.access-shell .button:focus-visible,
+.access-shell .brand:focus-visible,
+.access-shell .site-footer a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ---- El escenario: el cielo detrás de todo el contenido ---- */
+/* El cielo ocupa la primera pantalla (como el login) y se funde con la noche hacia abajo: así el
+   horizonte y el mar se ven al llegar, sea cual sea el largo de la página. svh: la altura no
+   cambia al mostrarse u ocultarse la barra del navegador en el móvil. */
+.access-shell .acc-stage {
+  --acc-sky-h: min(100%, max(100vh, 640px));
+  /* Altura del horizonte del cielo (desde arriba): la misma del motor en escritorio. */
+  --acc-horizon: 66%;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(64px, 8vw, 112px) 0 clamp(72px, 8vw, 112px);
   background:
-    radial-gradient(circle at 100% 0%, rgba(140, 198, 63, 0.14), transparent 34%),
-    var(--navy-950);
+    radial-gradient(60% 40% at 100% 100%, rgba(31, 134, 255, 0.1), transparent 70%),
+    radial-gradient(50% 35% at 0% 100%, rgba(140, 198, 63, 0.07), transparent 70%),
+    var(--acc-night);
 }
 
-.login-step:target {
-  box-shadow: inset 0 0 0 3px var(--green-500);
+@supports (height: 100svh) {
+  .access-shell .acc-stage {
+    --acc-sky-h: min(100%, max(100svh, 640px));
+  }
 }
 
-.step-number {
+.access-shell .acc-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: var(--acc-sky-h);
+  pointer-events: none;
+}
+
+/* El borde de abajo del cielo se funde con la noche de la página. */
+.access-shell .acc-stage::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--acc-sky-h) - 220px);
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 221px;
+  background: linear-gradient(180deg, rgba(3, 9, 20, 0), var(--acc-night));
+  pointer-events: none;
+}
+
+/* ---- Respaldo sin WebGL (o sin JavaScript): la misma noche, en CSS ----
+   Estrellas, una cortina de aurora con los colores del logo que respira despacio, la línea de
+   neón del horizonte y el mar con el reflejo en franjas. Con el cielo encendido no existe. */
+.access-shell .acc-sea {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -2;
+  height: var(--acc-sky-h);
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #030914 0%, #051229 34%, #0a2350 calc(var(--acc-horizon) - 0.5%), #04122a calc(var(--acc-horizon) + 0.5%), #030914 100%);
+  transition: opacity 0.6s ease;
+}
+
+.access-shell .acc-stage.sky-on .acc-sea {
+  display: none;
+}
+
+/* Mientras acceso.js decide si hay cielo, el respaldo no asoma (ver acceso-boot.js). */
+.acc-sea-wait .access-shell .acc-sea {
+  opacity: 0;
+}
+
+.access-shell .acc-sea-stars {
+  position: absolute;
+  inset: 0 0 calc(100% - var(--acc-horizon)) 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 131px 87px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 211px 19px, rgba(207, 228, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 77px 163px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 263px 131px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 173px 211px, rgba(224, 242, 254, 0.7), transparent);
+  background-size: 290px 240px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  opacity: 0.75;
+}
+
+/* La cortina: rayos verticales finos sobre manchas de color (lima → turquesa → azul), inclinada
+   hacia el horizonte de la derecha como la del cielo, y fundida arriba y abajo. */
+.access-shell .acc-sea-aurora {
+  position: absolute;
+  top: -6%;
+  right: -12%;
+  left: 30%;
+  height: calc(var(--acc-horizon) + 2%);
+  transform: skewX(-16deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 96%),
+    linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 96%),
+    linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+  animation: acc-sea-breathe 14s ease-in-out infinite alternate;
+}
+
+/* El color, difuminado... */
+.access-shell .acc-sea-aurora::before,
+.access-shell .acc-sea-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.access-shell .acc-sea-aurora::before {
+  background:
+    radial-gradient(24% 70% at 18% 48%, rgba(140, 198, 63, 0.5), transparent 72%),
+    radial-gradient(28% 78% at 44% 52%, rgba(57, 214, 207, 0.42), transparent 72%),
+    radial-gradient(32% 80% at 74% 56%, rgba(31, 134, 255, 0.55), transparent 72%);
+  filter: blur(16px);
+}
+
+/* ...y los rayos encima, nítidos: franjas de noche entre los pliegues de la cortina. */
+.access-shell .acc-sea-aurora::after {
+  background:
+    repeating-linear-gradient(90deg, rgba(3, 9, 20, 0.38) 0 2px, rgba(3, 9, 20, 0.08) 2px 5px, transparent 5px 13px),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(3, 9, 20, 0.3) 31px 47px, transparent 47px 71px, rgba(3, 9, 20, 0.2) 71px 79px);
+}
+
+.access-shell .acc-sea-water {
+  position: absolute;
+  top: var(--acc-horizon);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    radial-gradient(40% 60% at 62% 0%, rgba(57, 214, 207, 0.16), transparent 70%),
+    repeating-linear-gradient(180deg, rgba(143, 196, 255, 0.07) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, rgba(31, 134, 255, 0.14), transparent 60%);
+}
+
+/* La línea de neón del horizonte. */
+.access-shell .acc-sea-water::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(57, 214, 207, 0.9) 55%, transparent);
+  box-shadow: 0 0 14px rgba(57, 214, 207, 0.6);
+}
+
+/* ---- Presentación: el título sobre el cielo tranquilo ---- */
+.access-shell .acc-hero {
+  margin-bottom: clamp(44px, 6vw, 76px);
+}
+
+.access-shell .acc-hero-copy {
+  position: relative;
+  max-width: 780px;
+}
+
+/* Sin el cielo WebGL (que se calma solo detrás del título, setZones), el respaldo CSS pone su
+   propia zona de calma: un velo de noche difuminado detrás del texto. */
+.access-shell .acc-stage:not(.sky-on) .acc-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -36px -56px;
+  z-index: -1;
+  border-radius: 48px;
+  background: rgba(3, 9, 20, 0.84);
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+.access-shell .acc-hero .eyebrow {
+  color: #b9dc89;
+  animation: acc-rise-in 0.7s var(--acc-ease) both;
+}
+
+.access-shell .acc-hero .eyebrow > span:first-child {
+  background: linear-gradient(90deg, var(--silk-a), var(--silk-b));
+}
+
+.access-shell .acc-hero h1 {
+  margin-bottom: 22px;
+  color: #f8fafc;
+  max-width: 780px;
+  font-size: clamp(2.5rem, 4.7vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  animation: acc-rise-in 0.7s var(--acc-ease) 0.08s both;
+}
+
+/* El acento del título, con el degradado del logo (aclarado: ≥ 4.5:1 sobre el cielo calmado). */
+.access-shell .acc-accent {
+  background: linear-gradient(90deg, #5aa9ff, #a9d56d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.access-shell .acc-hero-text {
+  max-width: 560px;
+  margin: 0;
+  color: #c3cfdc;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  animation: acc-rise-in 0.7s var(--acc-ease) 0.14s both;
+}
+
+/* ---- Los dos pasos ---- */
+.access-shell .acc-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 34px);
+  align-items: stretch;
+}
+
+/* ---- Tarjeta de vidrio con esquinas cortadas (la del login) ---- */
+.access-shell .acc-card {
+  --cut: 30px;
+  /* Escalonado del marco: la luz llega primero a «Ya tengo acceso». */
+  --frame-delay: 0s;
+
+  position: relative;
+  isolation: isolate;
+  animation: acc-card-in 0.75s var(--acc-ease) both;
+}
+
+.access-shell .acc-card--login {
+  --frame-delay: 0s;
+
+  /* El corchete de arriba y la entrada animada (18 px) quedan a la vista. */
+  scroll-margin-top: 36px;
+  animation-delay: 0.12s;
+}
+
+.access-shell .acc-card--request {
+  --frame-delay: 0.14s;
+
+  animation-delay: 0.18s;
+}
+
+.access-shell .acc-card--demo {
+  --frame-delay: 0.28s;
+
+  margin-top: clamp(20px, 3vw, 34px);
+  animation-delay: 0.24s;
+}
+
+/* Sombra fuera del recorte (clip-path se come el box-shadow de la propia superficie). */
+.access-shell .acc-card::before {
+  content: "";
+  position: absolute;
+  inset: 18px 10px -10px;
+  z-index: -1;
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(28px);
+}
+
+.access-shell .acc-surface {
+  position: relative;
+  height: 100%;
+  padding: clamp(30px, 4vw, 46px) clamp(24px, 3.6vw, 44px) clamp(28px, 3.4vw, 40px);
+  /* Respaldo para navegadores sin color-mix(): el borde en calma. */
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 40%),
+    rgba(7, 16, 33, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: border-color 0.4s ease;
+}
+
+/* Con la subtormenta (--storm, 0..1, lo escribe el cielo) el borde vira hacia el azul. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .access-shell .acc-surface {
+    border-color: color-mix(in srgb, var(--silk-a) calc(var(--storm, 0) * 40%), rgba(148, 163, 184, 0.16));
+  }
+}
+
+/* «Ya tengo acceso»: la tarjeta principal, con un velo de aurora en su esquina. */
+.access-shell .acc-card--login .acc-surface {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
+    rgba(7, 16, 33, 0.64);
+}
+
+/* El destino de «Ya tengo acceso» (botón de la cabecera): sus esquinas se encienden. */
+.access-shell .acc-card:target {
+  --storm: 1;
+}
+
+/* Línea brillante sobre cada corte y un pequeño corchete, como en una pieza de metal. */
+.access-shell .acc-corner {
+  --corner-glow: transparent;
+
+  position: absolute;
+  z-index: 3;
+  width: var(--cut);
+  height: var(--cut);
+  pointer-events: none;
+  background: linear-gradient(to top left, transparent calc(50% - 1px), var(--silk-a) 50%, transparent calc(50% + 1px));
+  /* Las esquinas se encienden con la subtormenta: un filo de neón y su halo. */
+  filter:
+    drop-shadow(0 0 calc(var(--storm, 0) * 2px) var(--corner-glow))
+    drop-shadow(0 0 calc(var(--storm, 0) * 10px) var(--corner-glow));
+  transition: opacity 0.5s ease;
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .access-shell .acc-corner {
+    --corner-glow: color-mix(in srgb, var(--silk-a) calc(var(--storm, 0) * 100%), transparent);
+  }
+}
+
+.access-shell .acc-corner::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--silk-b);
+  opacity: 0.85;
+}
+
+.access-shell .acc-corner--tl {
+  top: 0;
+  left: 0;
+}
+
+.access-shell .acc-corner--tl::after {
+  top: -9px;
+  left: -9px;
+  border-right: 0;
+  border-bottom: 0;
+  transform-origin: 0 0;
+}
+
+.access-shell .acc-corner--br {
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top left, transparent calc(50% - 1px), var(--silk-b) 50%, transparent calc(50% + 1px));
+}
+
+.access-shell .acc-corner--br::after {
+  right: -9px;
+  bottom: -9px;
+  border-top: 0;
+  border-left: 0;
+  border-color: var(--silk-a);
+  transform-origin: 100% 100%;
+}
+
+/* ---- Los corchetes cierran el marco al nacer el cielo ----
+   Antes de que llegue la luz (html.acc-frames-open, ver acceso-boot.js) y mientras los
+   corchetes lo recorren (.frame-closing), la tarjeta no tiene borde: lo dibujan ellos. El azul
+   sale del corchete de arriba a la izquierda por el borde de arriba y el de la izquierda; el
+   lima, del de abajo a la derecha por el de abajo y el de la derecha. Se encuentran en las otras
+   dos esquinas, donde salta una chispa, y la estela se apaga en el borde de siempre. Solo
+   transform y opacity, en porcentajes: sin medir nada. */
+.acc-frames-open .access-shell .acc-surface,
+.access-shell .acc-card.frame-closing .acc-surface,
+.access-shell .acc-card.is-cheer .acc-surface {
+  border-color: transparent;
+}
+
+.acc-frames-open .access-shell .acc-corner {
+  opacity: 0.35;
+}
+
+.acc-frames-open .access-shell .acc-corner::after {
+  opacity: 0.2;
+  transform: scale(0.7);
+}
+
+.access-shell .acc-frame {
+  --frame-draw: 0.95s;
+  --frame-ease: cubic-bezier(0.65, 0, 0.3, 1);
+
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+
+.access-shell .acc-card.frame-closing .acc-frame,
+.access-shell .acc-card.is-cheer .acc-frame {
+  display: block;
+}
+
+.access-shell .fr {
+  --fr-c: var(--silk-a);
+
+  position: absolute;
+}
+
+.access-shell .fr::before,
+.access-shell .fr::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* La estela: crece desde su corchete. */
+.access-shell .fr::before {
+  background: var(--fr-c);
+  box-shadow: 0 0 6px var(--fr-c);
+  animation:
+    acc-frame-draw var(--frame-draw) var(--frame-ease) var(--frame-delay) both,
+    acc-frame-fade 0.5s ease calc(var(--frame-draw) + 0.1s + var(--frame-delay)) both;
+}
+
+/* El borde de siempre (el mismo gris de la tarjeta), que aparece bajo la estela. */
+.access-shell .fr::after {
+  background: rgba(148, 163, 184, 0.16);
+  animation: acc-frame-show 0.45s ease calc(var(--frame-draw) + var(--frame-delay)) both;
+}
+
+/* La cabeza de luz: una caja del largo del tramo con el punto en su extremo. */
+.access-shell .fr b {
+  position: absolute;
+  inset: 0;
+  animation:
+    acc-frame-run var(--frame-draw) var(--frame-ease) var(--frame-delay) both,
+    acc-frame-fade 0.3s ease calc(var(--frame-draw) - 0.1s + var(--frame-delay)) both;
+}
+
+.access-shell .fr b::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px 2px var(--fr-c), 0 0 16px 4px var(--fr-c);
+}
+
+.access-shell .fr-top {
+  --fr-sx: 0;
+  --fr-x: -100%;
+
+  top: 0;
+  right: 0;
+  left: var(--cut);
+  height: 1px;
+}
+
+.access-shell .fr-top::before {
+  transform-origin: left center;
+}
+
+.access-shell .fr-top b::after {
+  top: -3px;
+  right: -3.5px;
+}
+
+.access-shell .fr-left {
+  --fr-sy: 0;
+  --fr-y: -100%;
+
+  top: var(--cut);
+  bottom: 0;
+  left: 0;
+  width: 1px;
+}
+
+.access-shell .fr-left::before {
+  transform-origin: center top;
+}
+
+.access-shell .fr-left b::after {
+  bottom: -3.5px;
+  left: -3px;
+}
+
+.access-shell .fr-right {
+  --fr-c: var(--silk-b);
+  --fr-sy: 0;
+  --fr-y: 100%;
+
+  top: 0;
+  right: 0;
+  bottom: var(--cut);
+  width: 1px;
+}
+
+.access-shell .fr-right::before {
+  transform-origin: center bottom;
+}
+
+.access-shell .fr-right b::after {
+  top: -3.5px;
+  left: -3px;
+}
+
+.access-shell .fr-bottom {
+  --fr-c: var(--silk-b);
+  --fr-sx: 0;
+  --fr-x: 100%;
+
+  right: var(--cut);
+  bottom: 0;
+  left: 0;
+  height: 1px;
+}
+
+.access-shell .fr-bottom::before {
+  transform-origin: right center;
+}
+
+.access-shell .fr-bottom b::after {
+  top: -3px;
+  left: -3.5px;
+}
+
+/* Donde se encuentran: el tono intermedio de la aurora, entre el azul y el lima. */
+.access-shell .fr-spark {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff, var(--silk-c) 42%, transparent);
+  opacity: 0;
+  animation: acc-frame-spark 0.6s ease-out calc(var(--frame-draw) - 0.12s + var(--frame-delay)) both;
+}
+
+.access-shell .fr-spark-tr {
+  top: -11px;
+  right: -11px;
+}
+
+.access-shell .fr-spark-bl {
+  bottom: -11px;
+  left: -11px;
+}
+
+/* Los corchetes se encienden al salir la luz. */
+.access-shell .acc-card.frame-closing .acc-corner::after {
+  animation: acc-frame-bracket 0.55s var(--acc-ease) var(--frame-delay) both;
+}
+
+/* ---- «Abrir login oficial»: la celebración ----
+   Los corchetes vuelven a lanzar su luz alrededor de la tarjeta (el mismo recorrido del marco,
+   .acc-frame) y de cada uno sale una onda; el cielo, mientras, se aviva (boost). */
+.access-shell .acc-ping {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--silk-a);
+  opacity: 0;
+}
+
+.access-shell .acc-corner--tl .acc-ping {
+  top: -12px;
+  left: -12px;
+}
+
+.access-shell .acc-corner--br .acc-ping {
+  right: -12px;
+  bottom: -12px;
+  color: var(--silk-b);
+}
+
+.access-shell .acc-card.is-cheer .acc-ping {
+  animation: acc-corner-ping 0.75s ease-out both;
+}
+
+.access-shell .acc-card.is-cheer .acc-corner {
+  --storm: 1;
+}
+
+/* ---- Contenido de las tarjetas ---- */
+.access-shell .acc-num {
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
-  margin-bottom: 62px;
-  color: var(--blue-700);
-  background: var(--cyan-100);
+  margin-bottom: clamp(22px, 2.6vw, 30px);
+  color: #cfe4ff;
+  background: rgba(31, 134, 255, 0.16);
+  border: 1px solid rgba(143, 196, 255, 0.28);
   border-radius: 13px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 850;
+  letter-spacing: 0.04em;
 }
 
-.login-step .step-number {
-  color: #fff;
-  background: var(--blue-700);
+.access-shell .acc-card--login .acc-num {
+  color: #e3f3cf;
+  background: rgba(140, 198, 63, 0.16);
+  border-color: rgba(185, 220, 137, 0.32);
 }
 
-.access-step h2 {
-  margin: 7px 0 16px;
-  font-size: clamp(1.8rem, 3vw, 2.55rem);
+.access-shell .acc-card .mini-label {
+  margin-bottom: 0;
+  color: var(--acc-link);
 }
 
-.login-step h2 {
-  color: #fff;
+.access-shell .acc-card--login .mini-label {
+  color: #b9dc89;
 }
 
-.login-step p:not(.mini-label) {
-  color: #b8c6d3;
+.access-shell .acc-card h2 {
+  margin: 8px 0 14px;
+  color: #f8fafc;
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  font-weight: 780;
+  letter-spacing: -0.03em;
 }
 
-.access-checks {
-  margin: 28px 0 35px;
+.access-shell .acc-card p:not(.mini-label) {
+  margin-bottom: 0;
+  color: var(--acc-muted);
+}
+
+.access-shell .acc-checks {
+  margin: 24px 0 30px;
   padding: 0;
   list-style: none;
 }
 
-.access-checks li {
+.access-shell .acc-checks li {
   padding: 10px 0;
-  color: #536578;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.82rem;
+  color: #d3dce7;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.86rem;
 }
 
-.access-checks li::before {
-  margin-right: 9px;
-  color: var(--green-500);
+.access-shell .acc-checks li::before {
+  margin-right: 10px;
+  color: var(--silk-b);
   content: "✓";
   font-weight: 900;
 }
 
-.credential-note {
-  margin: 34px 0 36px;
-  padding: 18px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: var(--radius-sm);
+.access-shell .acc-note {
+  margin: 28px 0 30px;
+  padding: 16px 18px;
+  background: rgba(2, 8, 20, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
 }
 
-.credential-note strong,
-.credential-note span {
+.access-shell .acc-note strong,
+.access-shell .acc-note span {
   display: block;
 }
 
-.credential-note span {
+.access-shell .acc-note strong {
+  color: #f1f5f9;
+}
+
+.access-shell .acc-note span {
   margin-top: 4px;
-  color: var(--muted-on-dark);
-  font-size: 0.75rem;
+  color: var(--acc-muted);
+  font-size: 0.82rem;
 }
 
-.access-system-link {
-  min-width: 235px;
-}
-
-.access-security-note {
+.access-shell .acc-small {
   display: block;
-  max-width: 330px;
+  max-width: 360px;
   margin-top: 16px;
-  color: var(--muted-on-dark);
-  font-size: 0.72rem;
+  color: var(--acc-soft);
+  font-size: 0.76rem;
+  line-height: 1.55;
 }
 
-.access-policy {
+/* ---- Botones ---- */
+/* El único brillante: el del login oficial (el degradado del botón «Iniciar sesión»). */
+.access-shell .acc-btn-aurora {
+  position: relative;
+  min-width: 240px;
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--acc-btn);
+  border: 0;
+  border-radius: 12px;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.35);
+  box-shadow: 0 12px 30px rgba(15, 110, 240, 0.32);
+}
+
+/* Filo de luz de 1 px que se aviva con la subtormenta. */
+.access-shell .acc-btn-aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.08) 68%, rgba(255, 255, 255, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: calc(0.4 + var(--storm, 0) * 0.6);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Destello que cruza el botón al pasar el ratón. */
+.access-shell .acc-btn-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.access-shell .acc-btn-aurora:hover {
+  color: #ffffff;
+  background: var(--acc-btn);
+  box-shadow: 0 16px 38px rgba(15, 110, 240, 0.42);
+}
+
+.access-shell .acc-btn-aurora:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.9s ease;
+}
+
+/* Secundarios: vidrio con filo, como «Probar la demostración» del login. */
+.access-shell .acc-btn-glass {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+}
+
+.access-shell .acc-btn-glass > span[aria-hidden] {
+  color: var(--silk-b);
+}
+
+.access-shell .acc-btn-glass:hover {
+  color: #ffffff;
+  background: rgba(140, 198, 63, 0.12);
+  border-color: var(--silk-b);
+}
+
+/* ---- Demostración: una franja de vidrio con el botón a la derecha ---- */
+.access-shell .acc-card--demo {
+  --cut: 22px;
+}
+
+.access-shell .acc-demo {
   display: grid;
-  grid-template-columns: 100px 1fr auto;
-  align-items: center;
-  gap: 24px;
-  margin-top: 24px;
-  padding: 22px 28px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-}
-
-.access-policy strong {
-  color: var(--ink);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.access-policy p {
-  margin: 0;
-  font-size: 0.8rem;
-}
-
-.access-policy a {
-  color: var(--blue-700);
-  font-size: 0.78rem;
-  font-weight: 750;
-}
-
-/* =====================================================================
-   PRUEBA SIN CUENTA — el mismo formulario que en la maqueta, pero aqui
-   va sobre fondo claro: los estilos de demo.css estan pensados para el
-   bloque oscuro y su texto blanco seria invisible sobre esta tarjeta.
-   ===================================================================== */
-
-.access-demo {
-  display: grid;
-  grid-template-columns: 1fr minmax(280px, 380px);
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 32px;
-  margin-top: 24px;
-  padding: 28px 30px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  padding: 30px clamp(24px, 3.6vw, 44px);
 }
 
-.access-demo h2 {
+.access-shell .acc-demo h2 {
   margin: 6px 0 8px;
-  font-size: 1.25rem;
-  color: var(--ink);
+  font-size: 1.4rem;
 }
 
-.access-demo p {
-  margin: 0;
-  font-size: 0.9rem;
+.access-shell .acc-demo p:not(.mini-label) {
+  max-width: 720px;
+  font-size: 0.94rem;
   line-height: 1.6;
-  color: var(--muted);
 }
 
-.access-demo .demo-field span {
-  color: var(--muted);
+/* ---- Pie: continúa la noche ---- */
+.access-shell .site-footer {
+  background: linear-gradient(180deg, #030914, var(--navy-950) 140px);
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
 }
 
-.access-demo .demo-field input {
-  border-color: var(--line);
-  background: #fff;
-  color: var(--ink);
+/* ---- Responsive ---- */
+@media (max-width: 1023px) {
+  .access-shell .acc-stage {
+    /* En pantallas estrechas el motor pone el horizonte un poco más abajo. */
+    --acc-horizon: 70%;
+  }
+
+  /* El vidrio con menos desenfoque (el móvil lo recalcula en cada fotograma) y algo más opaco. */
+  .access-shell .sky-on .acc-surface {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 40%),
+      rgba(7, 16, 33, 0.74);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .access-shell .sky-on .acc-card--login .acc-surface {
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
+      rgba(7, 16, 33, 0.76);
+  }
 }
 
-.access-demo .demo-field input::placeholder {
-  color: #9aa8b5;
-}
+@media (max-width: 760px) {
+  /* Una franja de cielo libre sobre el título: ahí caben la luna y la Cruz del Sur (el motor no
+     las pone nunca detrás del texto ni de las tarjetas). */
+  .access-shell .acc-stage {
+    padding-top: 118px;
+  }
 
-.access-demo .demo-field input:focus {
-  outline-color: var(--blue-700);
-}
+  .access-shell .acc-flow {
+    grid-template-columns: 1fr;
+  }
 
-.access-demo .demo-form-status.is-ok {
-  color: #0f7a37;
-}
-
-.access-demo .demo-form-status.is-error {
-  color: #b42318;
-}
-
-@media (max-width: 780px) {
-  .access-demo {
+  .access-shell .acc-demo {
     grid-template-columns: 1fr;
     gap: 22px;
   }
+
+  html:has(> body.access-shell) {
+    scroll-padding-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .access-shell .acc-card {
+    --cut: 22px;
+  }
+
+  .access-shell .acc-hero h1 {
+    font-size: clamp(2.2rem, 10vw, 2.6rem);
+  }
+
+  .access-shell .acc-surface {
+    padding: 30px 22px 28px;
+  }
+
+  .access-shell .acc-btn-aurora,
+  .access-shell .acc-btn-glass {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Alto contraste del sistema: el acento del título vuelve a texto normal. */
+@media (forced-colors: active) {
+  .access-shell .acc-accent {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Menos movimiento: sin entradas, sin viajes de luz ni ondas; el marco ya cerrado. */
+@media (prefers-reduced-motion: reduce) {
+  .access-shell .acc-hero .eyebrow,
+  .access-shell .acc-hero h1,
+  .access-shell .acc-hero-text,
+  .access-shell .acc-card,
+  .access-shell .acc-sea-aurora,
+  .access-shell .acc-card.frame-closing .acc-corner::after,
+  .access-shell .acc-card.is-cheer .acc-ping {
+    animation: none;
+  }
+
+  .access-shell .acc-frame,
+  .access-shell .acc-ping,
+  .access-shell .acc-btn-aurora::after {
+    display: none;
+  }
+
+  .access-shell .acc-surface,
+  .access-shell .acc-corner,
+  .access-shell .acc-sea,
+  .access-shell .acc-btn-aurora::before {
+    transition: none;
+  }
+}
+
+@keyframes acc-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes acc-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes acc-sea-breathe {
+  from {
+    opacity: 0.65;
+    transform: skewX(-16deg) translateX(-2%);
+  }
+
+  to {
+    opacity: 1;
+    transform: skewX(-13deg) translateX(2%);
+  }
+}
+
+@keyframes acc-frame-draw {
+  from { transform: scale(var(--fr-sx, 1), var(--fr-sy, 1)); }
+  to { transform: none; }
+}
+
+@keyframes acc-frame-run {
+  from { transform: translate(var(--fr-x, 0), var(--fr-y, 0)); }
+  to { transform: none; }
+}
+
+@keyframes acc-frame-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes acc-frame-show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes acc-frame-spark {
+  0% { opacity: 0; transform: scale(0.3); }
+  30% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes acc-frame-bracket {
+  0% { opacity: 0.2; transform: scale(0.7); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 0.85; transform: none; }
+}
+
+@keyframes acc-corner-ping {
+  from { opacity: 0.9; transform: scale(0.6); }
+  to { opacity: 0; transform: scale(2.2); }
 }

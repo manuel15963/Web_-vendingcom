@@ -206,3 +206,17 @@ p {
 .card-heading a:hover {
   color: var(--blue-700);
 }
+
+/* Idioma (assets/js/core). Al cargar en inglés, lang-boot.js pone html.i18n-pending y el
+   contenido espera oculto hasta que i18n.js aplica la traducción: no se ve el español un
+   instante. Tope de 700 ms (lang-boot.js) para no dejar nunca la página en blanco. */
+html.i18n-pending body {
+  visibility: hidden;
+}
+
+/* El cambio de idioma con el selector funde la página vieja con la nueva (View Transitions).
+   Con menos movimiento el motor ni siquiera la inicia: el cambio es directo. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}

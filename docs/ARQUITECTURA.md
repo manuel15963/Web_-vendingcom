@@ -47,11 +47,22 @@ Web_-vendingcom/
 │   │       ├── apartadoRoles.css # Réplica del módulo Roles; todo dentro de .roles-stage
 │   │       └── rutas.css         # Réplica del módulo Rutas; todo dentro de .rutas-stage
 │   ├── js/
+│   │   ├── core/                 # Infraestructura transversal (= core/ de la app)
+│   │   │   ├── lang-boot.js      # Arranque síncrono del idioma, en <head> antes de pintar
+│   │   │   └── i18n.js           # Motor de idioma ES | EN (= core/i18n · Transloco)
 │   │   ├── shared/               # Transversal (= shared/ de la app)
 │   │   │   ├── access-request-form.js  # Envío del formulario de la demostración
 │   │   │   └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
 │   │   └── features/             # Un archivo por feature que lo necesite
+│   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
+│   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración
+│   │       ├── aurora-sky.js     # GENERADO con esbuild desde vendingcom-app login-sky.ts @9ca8d030; no se edita a mano
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
+│   ├── i18n/
+│   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
+│   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
+│   │       └── <pagina>.js       # Uno por página: index, soluciones, contacto, acceso, demo,
+│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles
 │   └── images/
 │       ├── brand/
 │       │   └── vendingcom-logo.png   # Identidad de marca (header, footer y favicon)
@@ -114,7 +125,9 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `assets/css/components/` | `shared/ui` | Componentes visuales compartidos (header, footer). |
 | `assets/css/pages/` | `.scss` de cada feature | Estilos aislados por página; ninguna hoja importa estilos de otra. |
 | `assets/images/brand/` · `icons/` | branding vs iconos compartidos | Identidad de marca separada de la iconografía reutilizable. |
-| `assets/js/shared/` | `shared/directives/` | Reservado para comportamiento reutilizable del siguiente avance. |
+| `assets/js/core/` | `core/i18n` (Transloco) | Motor de idioma y su arranque, comunes a todas las páginas. |
+| `assets/i18n/en/` | `i18n/en.json` de cada feature | Diccionarios en inglés: uno común y uno por página. |
+| `assets/js/shared/` | `shared/directives/` | Comportamiento reutilizable (envío del formulario de solicitud). |
 
 **Regla del espejo:** toda página nueva del sitio declara primero en la tabla de abajo a qué feature real corresponde, y trae su propia hoja en `assets/css/pages/` sin mezclar estilos de otra página — igual que un feature de la app no importa componentes de otro feature.
 
@@ -148,15 +161,70 @@ El azul se utiliza para acciones principales. El verde se reserva para estados p
 
 ## Reglas del APF1
 
-- El HTML y el CSS sostienen todo el sitio por sí solos. El único JavaScript es `assets/js/shared/access-request-form.js`, que envía la solicitud de acceso al aplicativo.
-- Ese script es una **mejora progresiva**: el formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`) y el cielo de aurora de la página Acceso (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=4`, y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=14` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
 - Los selectores `.faq-section`, `.preview-dashboard`, `.preview-machines` y `.preview-workflow` de `index.html` son anclas semánticas sin estilos propios (variantes previstas para un avance posterior).
+
+## Idioma (ES | EN)
+
+El sitio se lee en español o en inglés con el selector **ES | EN** de la cabecera, igual que el aplicativo (que usa Transloco). Es el mismo patrón visual de `app-language-switch` del login: una pastilla que se desliza a la opción elegida y un fundido suave entre idiomas.
+
+### Cómo funciona
+
+```text
+<head>
+  lang-boot.js   (síncrono)  lee 'vendingcom_landing_lang', pone <html lang> y, si es 'en',
+                             oculta el contenido (html.i18n-pending) — tope de 700 ms
+  main.css
+  en/common.js   (defer) ┐
+  en/<pagina>.js (defer) ├─ diccionarios: window.VC_I18N_EN
+  core/i18n.js   (defer) ┘  motor: aplica el idioma, engancha el selector y muestra la página
+```
+
+- **El español es el HTML.** No existe un diccionario español: el motor guarda el texto original de cada nodo y atributo la primera vez y lo restaura al volver a ES, sin recargar. Así la versión en español es exactamente la de siempre (comprobado píxel a píxel).
+- **El inglés vive en `assets/i18n/en/`**: un archivo común (`common.js`: cabecera, navegación, selector, pie y avisos compartidos de la demo) y uno por página. Cada archivo hace `window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, { 'clave': 'texto' })`.
+- **Sin parpadeo:** al cargar en inglés el contenido espera oculto (`html.i18n-pending body { visibility: hidden }`, en `core/base.css`) hasta que el motor aplica la traducción; se muestra cuando ya corrieron los scripts de página con `defer`. Si algo falla, a los 700 ms se muestra igual (en español, con `<html lang="es">` para que el lector de pantalla no lo lea con voz inglesa): nunca queda en blanco. Si `i18n.js` no llega a correr (no cargó o lo bloquearon), al terminar la carga la página se muestra ya en español y el selector se oculta (no haría nada); el selector sí ocupa su sitio desde la primera pintura, para que la navegación no salte cuando el motor llega tarde.
+- **Persistencia:** la elección se guarda en `localStorage` (`vendingcom_landing_lang`) y vale para todas las páginas, al recargar y en las demás pestañas abiertas.
+- **Fundido:** el cambio usa `document.startViewTransition` si el navegador lo tiene; si no, o si la persona pide menos movimiento (`prefers-reduced-motion`), el cambio es directo y la pastilla no se desliza.
+- **CSP:** todo son scripts propios (`script-src 'self'`), sin código en línea ni `onclick`: el motor engancha los clics.
+
+### Cómo se marca un texto
+
+| Marcado | Qué traduce |
+| --- | --- |
+| `data-i18n="clave"` | El texto del elemento. Si el elemento tiene hijos (un icono, una flecha `<span>→</span>`, un `<strong>`), solo cambia **sus propios nodos de texto** y los hijos quedan intactos; con varios nodos de texto la traducción es una lista, uno por nodo y en orden (p. ej. `['Fewer isolated tasks.', 'More connected decisions.']` para un `<h2>` con `<br>`). Nunca se usa `innerHTML`. |
+| `data-i18n-attr="placeholder:clave; aria-label:clave2"` | Atributos (`placeholder`, `aria-label`, `title`, `alt`, `value`, `content`…), varios separados por `;`. |
+| `<title data-i18n="…">` y `<meta name="description" data-i18n-attr="content:…">` | Título y descripción de la página. |
+
+- **Claves:** `<pagina>.<seccion>.<clave>` (p. ej. `index.hero.title`); las comunes, `common.*`. Si falta una clave, se queda el español.
+- **Textos que genera JavaScript** (avisos del formulario, filas y ventana de rutas): `window.vcT('clave', 'Texto en español con {dato}', { dato: valor })` devuelve el texto en el idioma activo. El script escucha `document.addEventListener('vc:langchange', …)` (detalle `{ lang }`) para repintar lo que ya mostró.
+- **API global:** `vcLang()` → `'es' | 'en'`; `vcT(clave, textoEs, params)`; `vcSetLang(lang)`; `vcApplyI18n(raiz)` vuelve a aplicar el idioma a un trozo de página.
+- **Avisos de validación de los formularios:** el navegador escribe los suyos («Completa este campo») en el idioma del navegador, no en el de la página. Con la página en inglés, el motor les cambia el texto por los de `common.validation.*` (`setCustomValidity` al fallar el campo; mientras se escribe se rehace en inglés y se quita cuando el campo ya es válido, al volver a enviar y al cambiar de idioma). En español no se toca nada: quedan los del navegador. La validación sigue siendo la nativa de HTML, en todos los formularios y sin código por página.
+- **Los datos no se traducen**, igual que en el aplicativo: nombres de clientes, ubicaciones, rutas, almacenes y personas de la demostración se quedan como están; se traduce la interfaz (etiquetas, estados de catálogo, fechas, avisos). En rutas el estado se guarda en español (`Activo`) y solo se traduce la etiqueta que se ve.
+- **Terminología:** la misma del aplicativo en inglés (Dashboard, Customers, Collections, Operations, Sign in…).
+
+### El selector
+
+Va dentro de `.nav-shell`, justo antes del botón de la cabecera, con este marcado en **todas** las páginas:
+
+```html
+<div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+```
+
+Los estilos están en `components/header.css` (variante para cabecera oscura: `.site-header--dark`). La posición de la pastilla sale de `<html lang>`, que fija `lang-boot.js` antes de pintar, así que al cargar en inglés ya aparece en EN sin deslizarse. En móvil se ancla arriba a la derecha, a la altura de la marca, sin añadir alto a la cabecera. El motor pone `lang` y `title` (Español / English) en cada botón y mantiene `aria-pressed`.
+
+### Añadir una página o un texto
+
+1. En el `<head>`: `lang-boot.js` (síncrono, antes del `<link>` de estilos) y, después, `en/common.js`, `en/<pagina>.js` e `i18n.js`, los tres con `defer` y en ese orden. Los scripts propios de la página, también con `defer` y después de estos.
+2. Marca cada texto visible, título, descripción, `alt`, `aria-label`, `placeholder` y `value` de botones con `data-i18n` / `data-i18n-attr`.
+3. Escribe el inglés en `assets/i18n/en/<pagina>.js` (natural, no literal; reutiliza los términos del aplicativo).
+4. Si un `<option>` sin `value` se traduce, añádele `value` con el texto español para que lo enviado no cambie.
 
 ## Matriz de cumplimiento APF1
 

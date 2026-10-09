@@ -4,63 +4,107 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Punto único de acceso autorizado al aplicativo VENDINGCOM.">
-    <title>Acceso al sistema | VENDINGCOM</title>
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Punto único de acceso autorizado al aplicativo VENDINGCOM." data-i18n-attr="content:acceso.meta.description">
+    <title data-i18n="acceso.meta.title">Acceso al sistema | VENDINGCOM</title>
+    <!-- Arranque síncrono, antes de pintar: el idioma guardado y, en esta página, el marco de las
+         tarjetas abierto hasta que nazca el cielo (sin parpadeos). Los dos son diminutos. -->
+    <script src="../../assets/js/core/lang-boot.js?v=14"></script>
+    <script src="../../assets/js/features/acceso-boot.js?v=14"></script>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=13">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=14">
+    <!-- Diccionarios en inglés y motor de idioma, en este orden (defer respeta el orden). -->
+    <script src="../../assets/i18n/en/common.js?v=14" defer></script>
+    <script src="../../assets/i18n/en/acceso.js?v=14" defer></script>
+    <script src="../../assets/js/core/i18n.js?v=14" defer></script>
+    <!-- El cielo de aurora del login del aplicativo (WebGL, módulo: corre después de los de arriba).
+         Si no carga, queda el fondo CSS. -->
+    <script type="module" src="../../assets/js/features/acceso.js?v=14"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="site-header">
+  <body class="access-shell">
+    <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
+    <header class="site-header site-header--dark">
       <div class="container nav-shell">
-        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
-        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link" href="../demo/index.html">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li>
-            <li><a class="nav-link active" aria-current="page href="index.html">Acceso</a></li></ul></nav>
-        <a class="button button-small" href="#ya-tengo-acceso">Ya tengo acceso</a>
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria"><ul class="nav-list"><li><a class="nav-link" href="../../index.html" data-i18n="common.nav.home">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html" data-i18n="common.nav.solutions">Soluciones</a></li><li><a class="nav-link" href="../demo/index.html" data-i18n="common.nav.demo">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html" data-i18n="common.nav.contact">Contacto</a></li>
+            <li><a class="nav-link active" aria-current="page" href="index.html" data-i18n="common.nav.access">Acceso</a></li></ul></nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+        <a class="button button-small" href="#ya-tengo-acceso" data-i18n="common.cta.haveAccess">Ya tengo acceso</a>
       </div>
     </header>
 
-    <main id="contenido" class="access-page">
-      <section class="container access-intro">
-        <div>
-          <p class="eyebrow"><span></span> Acceso autorizado</p>
-          <h1>Entra a VENDINGCOM de forma segura.</h1>
+    <!-- El escenario: el cielo del login del aplicativo (canvas) detrás de todo el contenido de la
+         página. Las cajas del texto y de las tarjetas se le pasan al cielo (setZones): detrás del
+         título se calma para que se lea siempre. -->
+    <main id="contenido" class="acc-stage">
+      <canvas class="acc-sky" aria-hidden="true"></canvas>
+
+      <!-- Respaldo sin WebGL (o sin JavaScript): la misma noche, pintada con CSS. -->
+      <div class="acc-sea" aria-hidden="true">
+        <span class="acc-sea-stars"></span>
+        <span class="acc-sea-aurora"></span>
+        <span class="acc-sea-water"></span>
+      </div>
+
+      <section class="container acc-hero">
+        <div class="acc-hero-copy">
+          <p class="eyebrow" data-i18n="acceso.hero.eyebrow"><span aria-hidden="true"></span> Acceso autorizado</p>
+          <h1 data-i18n="acceso.hero.titleLead">Entra a VENDINGCOM <span class="acc-accent" data-i18n="acceso.hero.titleAccent">de forma segura.</span></h1>
+          <p class="acc-hero-text" data-i18n="acceso.hero.text">El aplicativo está protegido. Primero debes solicitar autorización; cuando recibas tus credenciales podrás ingresar desde este único punto.</p>
         </div>
-        <p>El aplicativo está protegido. Primero debes solicitar autorización; cuando recibas tus credenciales podrás ingresar desde este único punto.</p>
       </section>
 
-      <section class="container access-flow" aria-label="Proceso de acceso a VENDINGCOM">
-        <article class="access-step request-step">
-          <span class="step-number">01</span>
-          <p class="mini-label">Primer paso</p>
-          <h2>Solicita autorización</h2>
-          <p>Completa el formulario con tus datos y el nombre de tu organización. Recibirás un correo confirmando que tu solicitud está en revisión.</p>
-          <ul class="access-checks"><li>Identificación del solicitante</li><li>Nombre de tu organización</li><li>Motivo de la solicitud</li><li>Validación antes de entregar credenciales</li></ul>
-          <a class="button button-secondary" href="../contacto/index.html#formulario">Solicitar acceso <span aria-hidden="true">→</span></a>
-          <small class="access-security-note">Se envía desde aquí mismo y llega directamente al equipo. No hace falta instalar nada.</small>
+      <section class="container acc-flow" aria-label="Proceso de acceso a VENDINGCOM" data-i18n-attr="aria-label:acceso.flow.aria">
+        <!-- Tarjetas de vidrio con dos esquinas cortadas, como la del login. Sus corchetes cierran
+             el marco cuando la luz del cielo llega (acceso.js): el azul recorre el borde de arriba
+             y el de la izquierda, el lima el de abajo y el de la derecha. Todo eso es decoración. -->
+        <article class="acc-card acc-card--request">
+          <span class="acc-corner acc-corner--tl" aria-hidden="true"><i class="acc-ping"></i></span>
+          <span class="acc-corner acc-corner--br" aria-hidden="true"><i class="acc-ping"></i></span>
+          <span class="acc-frame" aria-hidden="true"><i class="fr fr-top"><b></b></i><i class="fr fr-left"><b></b></i><i class="fr fr-right"><b></b></i><i class="fr fr-bottom"><b></b></i><i class="fr-spark fr-spark-tr"></i><i class="fr-spark fr-spark-bl"></i></span>
+          <div class="acc-surface">
+            <span class="acc-num">01</span>
+            <p class="mini-label" data-i18n="acceso.request.label">Primer paso</p>
+            <h2 data-i18n="acceso.request.title">Solicita autorización</h2>
+            <p data-i18n="acceso.request.text">Completa el formulario con tus datos y el nombre de tu organización. Recibirás un correo confirmando que tu solicitud está en revisión.</p>
+            <ul class="acc-checks"><li data-i18n="acceso.request.check1">Identificación del solicitante</li><li data-i18n="acceso.request.check2">Nombre de tu organización</li><li data-i18n="acceso.request.check3">Motivo de la solicitud</li><li data-i18n="acceso.request.check4">Validación antes de entregar credenciales</li></ul>
+            <a class="button acc-btn-glass" href="../contacto/index.html#formulario" data-i18n="acceso.request.cta">Solicitar acceso <span aria-hidden="true">→</span></a>
+            <small class="acc-small" data-i18n="acceso.request.note">Se envía desde aquí mismo y llega directamente al equipo. No hace falta instalar nada.</small>
+          </div>
         </article>
 
-        <article class="access-step login-step" id="ya-tengo-acceso">
-          <span class="step-number">02</span>
-          <p class="mini-label">Usuario autorizado</p>
-          <h2>Ya tengo acceso</h2>
-          <p>Si ya recibiste tu usuario y contraseña, continúa al login oficial para validar tus credenciales.</p>
-          <div class="credential-note"><strong>¿Ya recibiste tus credenciales?</strong><span>VENDINGCOM comprobará tu usuario, contraseña y rol.</span></div>
-          <a class="button button-light access-system-link" href="https://vendingcom-app.onrender.com/login" target="_blank" rel="noopener">Abrir login oficial <span aria-hidden="true">↗</span></a>
-          <small class="access-security-note">El usuario y la contraseña se ingresan únicamente en el aplicativo oficial.</small>
+        <article class="acc-card acc-card--login" id="ya-tengo-acceso">
+          <span class="acc-corner acc-corner--tl" aria-hidden="true"><i class="acc-ping"></i></span>
+          <span class="acc-corner acc-corner--br" aria-hidden="true"><i class="acc-ping"></i></span>
+          <span class="acc-frame" aria-hidden="true"><i class="fr fr-top"><b></b></i><i class="fr fr-left"><b></b></i><i class="fr fr-right"><b></b></i><i class="fr fr-bottom"><b></b></i><i class="fr-spark fr-spark-tr"></i><i class="fr-spark fr-spark-bl"></i></span>
+          <div class="acc-surface">
+            <span class="acc-num">02</span>
+            <p class="mini-label" data-i18n="acceso.login.label">Usuario autorizado</p>
+            <h2 data-i18n="acceso.login.title">Ya tengo acceso</h2>
+            <p data-i18n="acceso.login.text">Si ya recibiste tu usuario y contraseña, continúa al login oficial para validar tus credenciales.</p>
+            <div class="acc-note"><strong data-i18n="acceso.login.noteTitle">¿Ya recibiste tus credenciales?</strong><span data-i18n="acceso.login.noteText">VENDINGCOM comprobará tu usuario, contraseña y rol.</span></div>
+            <!-- Al pulsar, una pequeña celebración del cielo (boost) que no retrasa el enlace. -->
+            <a class="button acc-btn-aurora" href="https://vendingcom-app.onrender.com/login" target="_blank" rel="noopener" data-i18n="acceso.login.cta">Abrir login oficial <span aria-hidden="true">↗</span></a>
+            <small class="acc-small" data-i18n="acceso.login.note">El usuario y la contraseña se ingresan únicamente en el aplicativo oficial.</small>
+          </div>
         </article>
       </section>
 
-      <aside class="container access-demo">
-        <div>
-          <span class="mini-label">Sin cuenta</span>
-          <h2>Pruébalo antes de decidir</h2>
-          <p>La demostración abre el aplicativo real: recorres todas las pantallas, lo llenas con datos de prueba de un clic y nada se guarda. Pídela en el formulario y te mandamos el acceso al correo al instante.</p>
+      <aside class="container acc-card acc-card--demo">
+        <span class="acc-corner acc-corner--tl" aria-hidden="true"><i class="acc-ping"></i></span>
+        <span class="acc-corner acc-corner--br" aria-hidden="true"><i class="acc-ping"></i></span>
+        <span class="acc-frame" aria-hidden="true"><i class="fr fr-top"><b></b></i><i class="fr fr-left"><b></b></i><i class="fr fr-right"><b></b></i><i class="fr fr-bottom"><b></b></i><i class="fr-spark fr-spark-tr"></i><i class="fr-spark fr-spark-bl"></i></span>
+        <div class="acc-surface acc-demo">
+          <div>
+            <span class="mini-label" data-i18n="acceso.demo.label">Sin cuenta</span>
+            <h2 data-i18n="acceso.demo.title">Pruébalo antes de decidir</h2>
+            <p data-i18n="acceso.demo.text">La demostración abre el aplicativo real: recorres todas las pantallas, lo llenas con datos de prueba de un clic y nada se guarda. Pídela en el formulario y te mandamos el acceso al correo al instante.</p>
+          </div>
+          <a class="button acc-btn-glass" href="../contacto/index.html#formulario" data-i18n="acceso.demo.cta">Pedir la demostración <span aria-hidden="true">→</span></a>
         </div>
-        <a class="button" href="../contacto/index.html#formulario">Pedir la demostración <span aria-hidden="true">→</span></a>
       </aside>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Navegación</strong><ul><li><a href="../../index.html">Inicio</a></li><li><a href="../demo/index.html">Vista previa</a></li><li><a href="../contacto/index.html">Contacto</a></li><li><a href="index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="../../index.html" data-i18n="common.footer.home">Inicio</a></li><li><a href="../demo/index.html" data-i18n="common.footer.preview">Vista previa</a></li><li><a href="../contacto/index.html" data-i18n="common.footer.contact">Contacto</a></li><li><a href="index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
   </body>
 </html>

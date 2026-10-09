@@ -4,32 +4,37 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistema web interactivo para gestionar máquinas expendedoras, inventario, rutas y recaudaciones.">
+    <meta name="description" content="Sistema web interactivo para gestionar máquinas expendedoras, inventario, rutas y recaudaciones." data-i18n-attr="content:index.meta.description">
     <meta name="theme-color" content="#06162D">
-    <meta property="og:title" content="VENDINGCOM | Gestión inteligente de vending">
-    <meta property="og:description" content="Centraliza máquinas, inventario, rutas y recaudaciones en una sola plataforma.">
-    <title>VENDINGCOM | Gestión inteligente de máquinas expendedoras</title>
+    <meta property="og:title" content="VENDINGCOM | Gestión inteligente de vending" data-i18n-attr="content:index.meta.ogTitle">
+    <meta property="og:description" content="Centraliza máquinas, inventario, rutas y recaudaciones en una sola plataforma." data-i18n-attr="content:index.meta.ogDescription">
+    <title data-i18n="index.meta.title">VENDINGCOM | Gestión inteligente de máquinas expendedoras</title>
+    <script src="assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" href="assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="assets/css/main.css?v=13">
+    <link rel="stylesheet" href="assets/css/main.css?v=14">
+    <script src="assets/i18n/en/common.js?v=14" defer></script>
+    <script src="assets/i18n/en/index.js?v=14" defer></script>
+    <script src="assets/js/core/i18n.js?v=14" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
 
     <header class="site-header">
       <div class="container nav-shell">
-        <a class="brand" href="index.html" aria-label="VENDINGCOM, página principal">
+        <a class="brand" href="index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria">
           <img src="assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM">
         </a>
-        <nav aria-label="Navegación principal">
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria">
           <ul class="nav-list">
-            <li><a class="nav-link active" href="index.html" aria-current="page">Inicio</a></li>
-            <li><a class="nav-link" href="pages/soluciones/index.html">Soluciones</a></li>
-            <li><a class="nav-link" href="pages/demo/index.html">Demostración</a></li>
-            <li><a class="nav-link" href="pages/contacto/index.html">Contacto</a></li>
-            <li><a class="nav-link" href="pages/acceso/index.html">Acceso</a></li>
+            <li><a class="nav-link active" href="index.html" aria-current="page" data-i18n="common.nav.home">Inicio</a></li>
+            <li><a class="nav-link" href="pages/soluciones/index.html" data-i18n="common.nav.solutions">Soluciones</a></li>
+            <li><a class="nav-link" href="pages/demo/index.html" data-i18n="common.nav.demo">Demostración</a></li>
+            <li><a class="nav-link" href="pages/contacto/index.html" data-i18n="common.nav.contact">Contacto</a></li>
+            <li><a class="nav-link" href="pages/acceso/index.html" data-i18n="common.nav.access">Acceso</a></li>
           </ul>
         </nav>
-        <a class="button button-small" href="pages/acceso/index.html#ya-tengo-acceso">Iniciar sesión</a>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+        <a class="button button-small" href="pages/acceso/index.html#ya-tengo-acceso" data-i18n="common.cta.signIn">Iniciar sesión</a>
       </div>
     </header>
 
@@ -37,71 +42,71 @@
       <section class="hero section">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span></span> Sistema de gestión para vending</p>
-            <h1>Gestiona máquinas, rutas, visitas y recaudaciones en un solo lugar.</h1>
-            <p class="hero-lead">VENDINGCOM conecta la administración de máquinas e inventario con la operación de campo, los tickets y los reportes del negocio.</p>
+            <p class="eyebrow" data-i18n="index.hero.eyebrow"><span></span> Sistema de gestión para vending</p>
+            <h1 data-i18n="index.hero.title">Gestiona máquinas, rutas, visitas y recaudaciones en un solo lugar.</h1>
+            <p class="hero-lead" data-i18n="index.hero.lead">VENDINGCOM conecta la administración de máquinas e inventario con la operación de campo, los tickets y los reportes del negocio.</p>
             <div class="button-row">
-              <a class="button" href="pages/contacto/index.html#formulario">Solicitar demostración <span aria-hidden="true">→</span></a>
-              <a class="text-link" href="pages/demo/index.html">Explorar la demo <span aria-hidden="true">→</span></a>
+              <a class="button" href="pages/contacto/index.html#formulario" data-i18n="common.cta.requestDemo">Solicitar demostración <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="pages/demo/index.html" data-i18n="index.hero.exploreDemo">Explorar la demo <span aria-hidden="true">→</span></a>
             </div>
-            <small class="app-link-note">La demostración pública utiliza datos ficticios. El acceso real requiere credenciales autorizadas.</small>
-            <ul class="trust-list" aria-label="Características principales">
-              <li>Acceso por roles</li>
-              <li>Panel personalizable</li>
-              <li>Operación web y móvil</li>
-              <li>Asistente IA integrado</li>
+            <small class="app-link-note" data-i18n="index.hero.note">La demostración pública utiliza datos ficticios. El acceso real requiere credenciales autorizadas.</small>
+            <ul class="trust-list" aria-label="Características principales" data-i18n-attr="aria-label:index.hero.traitsAria">
+              <li data-i18n="index.hero.trait1">Acceso por roles</li>
+              <li data-i18n="index.hero.trait2">Panel personalizable</li>
+              <li data-i18n="index.hero.trait3">Operación web y móvil</li>
+              <li data-i18n="index.hero.trait4">Asistente IA integrado</li>
             </ul>
           </div>
 
-          <div class="hero-visual" aria-label="Vista conceptual del control de máquinas expendedoras">
+          <div class="hero-visual" aria-label="Vista conceptual del control de máquinas expendedoras" data-i18n-attr="aria-label:index.visual.aria">
             <div class="app-preview-bar">
               <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
-              <strong>Panel VENDINGCOM</strong>
+              <strong data-i18n="index.visual.title">Panel VENDINGCOM</strong>
               <span>Demo</span>
             </div>
-            <nav class="app-preview-nav" aria-label="Módulos representados en la vista demostrativa">
-              <span class="active">Panel</span><span>Rutas</span><span>Visitas</span><span>Recaudaciones</span>
+            <nav class="app-preview-nav" aria-label="Módulos representados en la vista demostrativa" data-i18n-attr="aria-label:index.visual.navAria">
+              <span class="active" data-i18n="index.visual.tabPanel">Panel</span><span data-i18n="index.visual.tabRoutes">Rutas</span><span data-i18n="index.visual.tabVisits">Visitas</span><span data-i18n="index.visual.tabCollections">Recaudaciones</span>
             </nav>
             <div class="visual-heading">
               <div>
-                <span class="mini-label">Panel principal</span>
-                <strong>Resumen de la operación</strong>
+                <span class="mini-label" data-i18n="index.visual.mainPanel">Panel principal</span>
+                <strong data-i18n="index.visual.summary">Resumen de la operación</strong>
               </div>
-              <div class="visual-badges"><span class="visual-demo-label">Vista demostrativa</span><span class="status-badge"><i></i> Actualizado</span></div>
+              <div class="visual-badges"><span class="visual-demo-label" data-i18n="index.visual.demoLabel">Vista demostrativa</span><span class="status-badge" data-i18n="index.visual.updated"><i></i> Actualizado</span></div>
             </div>
-            <div class="network-overview" aria-label="Indicadores que existen en el panel real">
+            <div class="network-overview" aria-label="Indicadores que existen en el panel real" data-i18n-attr="aria-label:index.visual.networkAria">
               <div class="network-primary">
                 <span class="network-mark">VC</span>
-                <div><small>Reportes VENDINGCOM</small><strong>Indicadores consolidados</strong></div>
+                <div><small data-i18n="index.visual.reports">Reportes VENDINGCOM</small><strong data-i18n="index.visual.consolidated">Indicadores consolidados</strong></div>
               </div>
               <div class="network-list">
-                <div><span><i class="network-dot dot-online"></i>Máquinas activas</span><strong>API</strong></div>
-                <div><span><i class="network-dot dot-service"></i>Clientes activos</span><strong>API</strong></div>
-                <div><span><i class="network-dot dot-alert"></i>Rutas activas</span><strong>API</strong></div>
+                <div><span data-i18n="index.visual.activeMachines"><i class="network-dot dot-online"></i>Máquinas activas</span><strong>API</strong></div>
+                <div><span data-i18n="index.visual.activeCustomers"><i class="network-dot dot-service"></i>Clientes activos</span><strong>API</strong></div>
+                <div><span data-i18n="index.visual.activeRoutes"><i class="network-dot dot-alert"></i>Rutas activas</span><strong>API</strong></div>
               </div>
             </div>
             <div class="metric-grid">
               <article>
-                <span>Recaudación de hoy</span>
+                <span data-i18n="index.visual.todayCollection">Recaudación de hoy</span>
                 <strong>S/ —</strong>
-                <small>Dato del report-service</small>
+                <small data-i18n="index.visual.reportService">Dato del report-service</small>
               </article>
               <article>
-                <span>Panel personalizable</span>
+                <span data-i18n="index.visual.customPanel">Panel personalizable</span>
                 <strong>4 widgets</strong>
-                <small class="positive">Configuración por usuario</small>
+                <small class="positive" data-i18n="index.visual.perUser">Configuración por usuario</small>
               </article>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section proof-strip" aria-label="Áreas reales del aplicativo">
+      <section class="section proof-strip" aria-label="Áreas reales del aplicativo" data-i18n-attr="aria-label:index.proof.aria">
         <div class="container stat-row">
-          <div><strong>Operación</strong><span>rutas, visitas y calendario</span></div>
-          <div><strong>Control</strong><span>tickets y recaudaciones</span></div>
-          <div><strong>Gestión</strong><span>máquinas e inventario</span></div>
-          <div><strong>Reportes</strong><span>indicadores consolidados</span></div>
+          <div><strong data-i18n="index.proof.ops">Operación</strong><span data-i18n="index.proof.opsText">rutas, visitas y calendario</span></div>
+          <div><strong>Control</strong><span data-i18n="index.proof.controlText">tickets y recaudaciones</span></div>
+          <div><strong data-i18n="index.proof.management">Gestión</strong><span data-i18n="index.proof.managementText">máquinas e inventario</span></div>
+          <div><strong data-i18n="index.proof.reports">Reportes</strong><span data-i18n="index.proof.reportsText">indicadores consolidados</span></div>
         </div>
       </section>
 
@@ -109,39 +114,39 @@
         <div class="container">
           <div class="section-heading problem-heading">
             <div>
-              <p class="eyebrow"><span></span> Problema y solución</p>
-              <h2 id="problema-titulo">La operación se complica cuando cada dato vive en un lugar distinto.</h2>
+              <p class="eyebrow" data-i18n="index.problem.eyebrow"><span></span> Problema y solución</p>
+              <h2 id="problema-titulo" data-i18n="index.problem.title">La operación se complica cuando cada dato vive en un lugar distinto.</h2>
             </div>
-            <p>VENDINGCOM conecta lo que ocurre en la oficina, el almacén y cada visita de campo para conservar el contexto de principio a fin.</p>
+            <p data-i18n="index.problem.text">VENDINGCOM conecta lo que ocurre en la oficina, el almacén y cada visita de campo para conservar el contexto de principio a fin.</p>
           </div>
 
           <div class="problem-grid">
             <article class="challenge-card">
-              <span class="mini-label">El problema operativo</span>
-              <h3>Cuadernos, hojas de cálculo y llamadas no muestran el estado completo del negocio.</h3>
+              <span class="mini-label" data-i18n="index.problem.cardLabel">El problema operativo</span>
+              <h3 data-i18n="index.problem.cardTitle">Cuadernos, hojas de cálculo y llamadas no muestran el estado completo del negocio.</h3>
               <ul>
-                <li>No siempre se sabe qué máquina necesita reposición o mantenimiento.</li>
-                <li>Las rutas, el inventario y el dinero recaudado quedan separados.</li>
-                <li>Es difícil comprobar qué se realizó durante una visita.</li>
+                <li data-i18n="index.problem.item1">No siempre se sabe qué máquina necesita reposición o mantenimiento.</li>
+                <li data-i18n="index.problem.item2">Las rutas, el inventario y el dinero recaudado quedan separados.</li>
+                <li data-i18n="index.problem.item3">Es difícil comprobar qué se realizó durante una visita.</li>
               </ul>
             </article>
 
-            <div class="response-list" aria-label="Respuestas que ofrece VENDINGCOM">
+            <div class="response-list" aria-label="Respuestas que ofrece VENDINGCOM" data-i18n-attr="aria-label:index.answers.aria">
               <article>
                 <span>01</span>
-                <div><small>Una sola fuente</small><h3>Centraliza máquinas, ubicaciones e inventario.</h3><p>La ficha de cada equipo reúne su estado, nivel de llenado, mantenimiento y ubicación.</p></div>
+                <div><small data-i18n="index.answers.a1Label">Una sola fuente</small><h3 data-i18n="index.answers.a1Title">Centraliza máquinas, ubicaciones e inventario.</h3><p data-i18n="index.answers.a1Text">La ficha de cada equipo reúne su estado, nivel de llenado, mantenimiento y ubicación.</p></div>
               </article>
               <article>
                 <span>02</span>
-                <div><small>Prioridad diaria</small><h3>Convierte alertas en rutas y visitas.</h3><p>La planificación relaciona calendario, operador, picklist y máquinas que requieren atención.</p></div>
+                <div><small data-i18n="index.answers.a2Label">Prioridad diaria</small><h3 data-i18n="index.answers.a2Title">Convierte alertas en rutas y visitas.</h3><p data-i18n="index.answers.a2Text">La planificación relaciona calendario, operador, picklist y máquinas que requieren atención.</p></div>
               </article>
               <article>
                 <span>03</span>
-                <div><small>Trazabilidad</small><h3>Registra lo que ocurrió en campo.</h3><p>Servicio, inventario, efectivo, lecturas y fotografías quedan asociados a la visita.</p></div>
+                <div><small data-i18n="index.answers.a3Label">Trazabilidad</small><h3 data-i18n="index.answers.a3Title">Registra lo que ocurrió en campo.</h3><p data-i18n="index.answers.a3Text">Servicio, inventario, efectivo, lecturas y fotografías quedan asociados a la visita.</p></div>
               </article>
               <article>
                 <span>04</span>
-                <div><small>Seguimiento</small><h3>Consolida la operación en indicadores.</h3><p>El panel y los reportes permiten revisar resultados sin reconstruir la información manualmente.</p></div>
+                <div><small data-i18n="index.answers.a4Label">Seguimiento</small><h3 data-i18n="index.answers.a4Title">Consolida la operación en indicadores.</h3><p data-i18n="index.answers.a4Text">El panel y los reportes permiten revisar resultados sin reconstruir la información manualmente.</p></div>
               </article>
             </div>
           </div>
@@ -152,30 +157,30 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="eyebrow"><span></span> Una visión completa</p>
-              <h2>Menos tareas aisladas.<br>Más decisiones conectadas.</h2>
+              <p class="eyebrow" data-i18n="index.vision.eyebrow"><span></span> Una visión completa</p>
+              <h2 data-i18n="index.vision.title">Menos tareas aisladas.<br>Más decisiones conectadas.</h2>
             </div>
-            <p>VENDINGCOM reúne la información clave del negocio para que cada equipo sepa qué atender, dónde actuar y qué resultado obtuvo.</p>
+            <p data-i18n="index.vision.text">VENDINGCOM reúne la información clave del negocio para que cada equipo sepa qué atender, dónde actuar y qué resultado obtuvo.</p>
           </div>
 
           <div class="feature-grid">
             <article class="feature-card">
               <div class="feature-icon"><img src="assets/images/icons/vending.svg" alt=""><span>01</span></div>
-              <h3>Administración base</h3>
-              <p>Gestiona clientes, ubicaciones, máquinas, usuarios y roles desde módulos protegidos.</p>
-              <a href="pages/soluciones/index.html#operacion">Descubrir el módulo <span aria-hidden="true">→</span></a>
+              <h3 data-i18n="index.vision.f1Title">Administración base</h3>
+              <p data-i18n="index.vision.f1Text">Gestiona clientes, ubicaciones, máquinas, usuarios y roles desde módulos protegidos.</p>
+              <a href="pages/soluciones/index.html#operacion" data-i18n="index.vision.f1Link">Descubrir el módulo <span aria-hidden="true">→</span></a>
             </article>
             <article class="feature-card featured">
               <div class="feature-icon"><img src="assets/images/icons/inventory.svg" alt=""><span>02</span></div>
-              <h3>Inventario y abastecimiento</h3>
-              <p>Controla productos, stock por máquina, alertas, vencimientos, reposición, almacenes y transferencias.</p>
-              <a href="pages/soluciones/index.html#inventario">Ver capacidades <span aria-hidden="true">→</span></a>
+              <h3 data-i18n="index.vision.f2Title">Inventario y abastecimiento</h3>
+              <p data-i18n="index.vision.f2Text">Controla productos, stock por máquina, alertas, vencimientos, reposición, almacenes y transferencias.</p>
+              <a href="pages/soluciones/index.html#inventario" data-i18n="index.vision.f2Link">Ver capacidades <span aria-hidden="true">→</span></a>
             </article>
             <article class="feature-card">
               <div class="feature-icon"><img src="assets/images/icons/activity.svg" alt=""><span>03</span></div>
-              <h3>Operación y reportes</h3>
-              <p>Relaciona rutas, visitas, tickets, recaudaciones, compras y gastos con los reportes.</p>
-              <a href="pages/soluciones/index.html#analitica">Explorar analítica <span aria-hidden="true">→</span></a>
+              <h3 data-i18n="index.vision.f3Title">Operación y reportes</h3>
+              <p data-i18n="index.vision.f3Text">Relaciona rutas, visitas, tickets, recaudaciones, compras y gastos con los reportes.</p>
+              <a href="pages/soluciones/index.html#analitica" data-i18n="index.vision.f3Link">Explorar analítica <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </div>
@@ -184,24 +189,24 @@
       <section class="section product-tour" aria-labelledby="experiencia-titulo">
         <div class="container">
           <div class="section-heading product-tour-heading">
-            <div><p class="eyebrow"><span></span> Experiencia del producto</p><h2 id="experiencia-titulo">Comprende el sistema antes de solicitar acceso.</h2></div>
-            <p>Recorre una demostración visual construida a partir de los módulos reales. Toda la información mostrada es ficticia y no modifica producción.</p>
+            <div><p class="eyebrow" data-i18n="index.tour.eyebrow"><span></span> Experiencia del producto</p><h2 id="experiencia-titulo" data-i18n="index.tour.title">Comprende el sistema antes de solicitar acceso.</h2></div>
+            <p data-i18n="index.tour.text">Recorre una demostración visual construida a partir de los módulos reales. Toda la información mostrada es ficticia y no modifica producción.</p>
           </div>
           <div class="product-preview-grid">
             <article class="product-preview-card preview-dashboard">
               <div class="preview-window"><span></span><span></span><span></span></div>
               <div class="preview-content"><i></i><i></i><i></i><i></i></div>
-              <div class="preview-copy"><span class="mini-label">Panel principal</span><h3>Consulta indicadores reales del sistema.</h3><p>Máquinas activas, clientes activos, rutas activas y recaudación del día.</p><a href="pages/demo/index.html">Ver panel demostrativo →</a></div>
+              <div class="preview-copy"><span class="mini-label" data-i18n="index.visual.mainPanel">Panel principal</span><h3 data-i18n="index.tour.c1Title">Consulta indicadores reales del sistema.</h3><p data-i18n="index.tour.c1Text">Máquinas activas, clientes activos, rutas activas y recaudación del día.</p><a href="pages/demo/index.html" data-i18n="index.tour.c1Link">Ver panel demostrativo →</a></div>
             </article>
             <article class="product-preview-card preview-machines">
               <div class="preview-window"><span></span><span></span><span></span></div>
               <div class="preview-list"><i></i><i></i><i></i></div>
-              <div class="preview-copy"><span class="mini-label">Máquinas</span><h3>Consulta cada equipo registrado.</h3><p>Busca por código, serie o modelo y revisa estado, llenado y mantenimiento.</p><a href="pages/demo/maquinas.html">Explorar máquinas →</a></div>
+              <div class="preview-copy"><span class="mini-label" data-i18n="index.tour.c2Label">Máquinas</span><h3 data-i18n="index.tour.c2Title">Consulta cada equipo registrado.</h3><p data-i18n="index.tour.c2Text">Busca por código, serie o modelo y revisa estado, llenado y mantenimiento.</p><a href="pages/demo/maquinas.html" data-i18n="index.tour.c2Link">Explorar máquinas →</a></div>
             </article>
             <article class="product-preview-card preview-workflow">
               <div class="preview-window"><span></span><span></span><span></span></div>
               <div class="preview-flow"><i></i><b></b><i></i><b></b><i></i></div>
-              <div class="preview-copy"><span class="mini-label">Operación en campo</span><h3>Ejecuta rutas y visitas asignadas.</h3><p>Registra servicio, inventario, recaudación, medidor, fotografías e historial.</p><a href="pages/soluciones/index.html">Conocer soluciones →</a></div>
+              <div class="preview-copy"><span class="mini-label" data-i18n="index.tour.c3Label">Operación en campo</span><h3 data-i18n="index.tour.c3Title">Ejecuta rutas y visitas asignadas.</h3><p data-i18n="index.tour.c3Text">Registra servicio, inventario, recaudación, medidor, fotografías e historial.</p><a href="pages/soluciones/index.html" data-i18n="index.tour.c3Link">Conocer soluciones →</a></div>
             </article>
           </div>
         </div>
@@ -210,16 +215,16 @@
       <section class="section workflow-section">
         <div class="container workflow-grid">
           <div>
-            <p class="eyebrow light"><span></span> Flujo de trabajo</p>
-            <h2>Del dato a la acción, sin perder el contexto.</h2>
-            <p>El aplicativo separa la planificación administrativa de la ejecución que realiza el operador en campo.</p>
-            <a class="button button-light" href="pages/demo/index.html">Recorrer la experiencia</a>
+            <p class="eyebrow light" data-i18n="index.workflow.eyebrow"><span></span> Flujo de trabajo</p>
+            <h2 data-i18n="index.workflow.title">Del dato a la acción, sin perder el contexto.</h2>
+            <p data-i18n="index.workflow.text">El aplicativo separa la planificación administrativa de la ejecución que realiza el operador en campo.</p>
+            <a class="button button-light" href="pages/demo/index.html" data-i18n="index.workflow.button">Recorrer la experiencia</a>
           </div>
           <ol class="workflow-list">
-            <li><span>01</span><div><strong>Planificar rutas</strong><small>Organiza rutas, asignaciones, calendario y picklists.</small></div></li>
-            <li><span>02</span><div><strong>Ejecutar visitas</strong><small>Inicia y finaliza las visitas asignadas al operador.</small></div></li>
-            <li><span>03</span><div><strong>Registrar operación</strong><small>Actualiza inventario, evidencias, medidor y servicio.</small></div></li>
-            <li><span>04</span><div><strong>Recaudar y reportar</strong><small>Registra efectivo y consulta indicadores consolidados.</small></div></li>
+            <li><span>01</span><div><strong data-i18n="index.workflow.s1Title">Planificar rutas</strong><small data-i18n="index.workflow.s1Text">Organiza rutas, asignaciones, calendario y picklists.</small></div></li>
+            <li><span>02</span><div><strong data-i18n="index.workflow.s2Title">Ejecutar visitas</strong><small data-i18n="index.workflow.s2Text">Inicia y finaliza las visitas asignadas al operador.</small></div></li>
+            <li><span>03</span><div><strong data-i18n="index.workflow.s3Title">Registrar operación</strong><small data-i18n="index.workflow.s3Text">Actualiza inventario, evidencias, medidor y servicio.</small></div></li>
+            <li><span>04</span><div><strong data-i18n="index.workflow.s4Title">Recaudar y reportar</strong><small data-i18n="index.workflow.s4Text">Registra efectivo y consulta indicadores consolidados.</small></div></li>
           </ol>
         </div>
       </section>
@@ -227,37 +232,37 @@
       <section class="section role-help-section" aria-labelledby="roles-titulo">
         <div class="container">
           <div class="section-heading">
-            <div><p class="eyebrow"><span></span> Trabajo por responsabilidades</p><h2 id="roles-titulo">Cada persona entra al flujo que necesita.</h2></div>
-            <p>Los permisos y las pantallas se ajustan a tres perfiles definidos en el aplicativo real.</p>
+            <div><p class="eyebrow" data-i18n="index.roles.eyebrow"><span></span> Trabajo por responsabilidades</p><h2 id="roles-titulo" data-i18n="index.roles.title">Cada persona entra al flujo que necesita.</h2></div>
+            <p data-i18n="index.roles.text">Los permisos y las pantallas se ajustan a tres perfiles definidos en el aplicativo real.</p>
           </div>
 
           <div class="role-home-grid">
             <article>
               <span class="role-code">ADM</span>
-              <div><small>Administrador</small><h3>Configura y controla.</h3><p>Administra usuarios, datos maestros, módulos de gestión y reportes completos.</p></div>
+              <div><small data-i18n="index.roles.admin">Administrador</small><h3 data-i18n="index.roles.adminTitle">Configura y controla.</h3><p data-i18n="index.roles.adminText">Administra usuarios, datos maestros, módulos de gestión y reportes completos.</p></div>
             </article>
             <article>
               <span class="role-code">SUP</span>
-              <div><small>Supervisor</small><h3>Coordina la operación.</h3><p>Organiza el trabajo diario, revisa rutas, visitas, recaudaciones y reportes.</p></div>
+              <div><small>Supervisor</small><h3 data-i18n="index.roles.supTitle">Coordina la operación.</h3><p data-i18n="index.roles.supText">Organiza el trabajo diario, revisa rutas, visitas, recaudaciones y reportes.</p></div>
             </article>
             <article class="role-operator">
               <span class="role-code">OPE</span>
-              <div><small>Operador</small><h3>Ejecuta desde el celular.</h3><p>Consulta su ruta, atiende máquinas y registra efectivo, lecturas y evidencias, incluso sin señal.</p></div>
+              <div><small data-i18n="index.roles.ope">Operador</small><h3 data-i18n="index.roles.opeTitle">Ejecuta desde el celular.</h3><p data-i18n="index.roles.opeText">Consulta su ruta, atiende máquinas y registra efectivo, lecturas y evidencias, incluso sin señal.</p></div>
             </article>
           </div>
 
           <div class="getting-started-panel">
             <div>
-              <p class="eyebrow light"><span></span> Puesta en marcha</p>
-              <h2>¿Por dónde se empieza?</h2>
-              <p>El orden inicial evita registrar información aislada y deja lista la primera operación.</p>
-              <a class="button button-light" href="pages/soluciones/index.html">Ver todos los módulos</a>
+              <p class="eyebrow light" data-i18n="index.start.eyebrow"><span></span> Puesta en marcha</p>
+              <h2 data-i18n="index.start.title">¿Por dónde se empieza?</h2>
+              <p data-i18n="index.start.text">El orden inicial evita registrar información aislada y deja lista la primera operación.</p>
+              <a class="button button-light" href="pages/soluciones/index.html" data-i18n="index.start.button">Ver todos los módulos</a>
             </div>
             <ol>
-              <li><span>01</span><div><strong>Equipo y puntos de atención</strong><small>Usuarios, clientes y ubicaciones.</small></div></li>
-              <li><span>02</span><div><strong>Máquinas y catálogo</strong><small>Equipos, productos y planograma.</small></div></li>
-              <li><span>03</span><div><strong>Inventario y recursos</strong><small>Stock, almacenes y vehículos.</small></div></li>
-              <li><span>04</span><div><strong>Primera ruta</strong><small>Máquinas, orden de visita y operador.</small></div></li>
+              <li><span>01</span><div><strong data-i18n="index.start.s1Title">Equipo y puntos de atención</strong><small data-i18n="index.start.s1Text">Usuarios, clientes y ubicaciones.</small></div></li>
+              <li><span>02</span><div><strong data-i18n="index.start.s2Title">Máquinas y catálogo</strong><small data-i18n="index.start.s2Text">Equipos, productos y planograma.</small></div></li>
+              <li><span>03</span><div><strong data-i18n="index.start.s3Title">Inventario y recursos</strong><small data-i18n="index.start.s3Text">Stock, almacenes y vehículos.</small></div></li>
+              <li><span>04</span><div><strong data-i18n="index.start.s4Title">Primera ruta</strong><small data-i18n="index.start.s4Text">Máquinas, orden de visita y operador.</small></div></li>
             </ol>
           </div>
         </div>
@@ -266,27 +271,27 @@
       <section class="section section-muted faq-section" aria-labelledby="faq-titulo">
         <div class="container faq-grid">
           <div>
-            <p class="eyebrow"><span></span> Ayuda rápida</p>
-            <h2 id="faq-titulo">Dudas antes de usar el sistema.</h2>
-            <p>Estas respuestas provienen del manual del cliente y de las funciones implementadas en el aplicativo.</p>
-            <a class="text-link" href="pages/demo/index.html">Conocer la experiencia <span aria-hidden="true">→</span></a>
+            <p class="eyebrow" data-i18n="index.faq.eyebrow"><span></span> Ayuda rápida</p>
+            <h2 id="faq-titulo" data-i18n="index.faq.title">Dudas antes de usar el sistema.</h2>
+            <p data-i18n="index.faq.text">Estas respuestas provienen del manual del cliente y de las funciones implementadas en el aplicativo.</p>
+            <a class="text-link" href="pages/demo/index.html" data-i18n="index.faq.link">Conocer la experiencia <span aria-hidden="true">→</span></a>
           </div>
           <div class="faq-list">
             <details>
-              <summary>¿Necesito instalar algo?<span aria-hidden="true">+</span></summary>
-              <p>No para la gestión web: funciona desde el navegador. El flujo del operador también puede empaquetarse como aplicación Android.</p>
+              <summary data-i18n="index.faq.q1">¿Necesito instalar algo?<span aria-hidden="true">+</span></summary>
+              <p data-i18n="index.faq.a1">No para la gestión web: funciona desde el navegador. El flujo del operador también puede empaquetarse como aplicación Android.</p>
             </details>
             <details>
-              <summary>¿Qué ocurre si el operador pierde la señal?<span aria-hidden="true">+</span></summary>
-              <p>El modo de campo conserva el viaje y encola los registros pendientes para sincronizarlos en orden cuando vuelve la conexión.</p>
+              <summary data-i18n="index.faq.q2">¿Qué ocurre si el operador pierde la señal?<span aria-hidden="true">+</span></summary>
+              <p data-i18n="index.faq.a2">El modo de campo conserva el viaje y encola los registros pendientes para sincronizarlos en orden cuando vuelve la conexión.</p>
             </details>
             <details>
-              <summary>¿Todos pueden ver y cambiar lo mismo?<span aria-hidden="true">+</span></summary>
-              <p>No. El acceso se controla por rol: Administrador, Supervisor u Operador, según las responsabilidades de cada persona.</p>
+              <summary data-i18n="index.faq.q3">¿Todos pueden ver y cambiar lo mismo?<span aria-hidden="true">+</span></summary>
+              <p data-i18n="index.faq.a3">No. El acceso se controla por rol: Administrador, Supervisor u Operador, según las responsabilidades de cada persona.</p>
             </details>
             <details>
-              <summary>¿Dónde encuentra ayuda un usuario con acceso?<span aria-hidden="true">+</span></summary>
-              <p>El aplicativo incluye el apartado de Videos y guías, además del asistente para resolver dudas de uso.</p>
+              <summary data-i18n="index.faq.q4">¿Dónde encuentra ayuda un usuario con acceso?<span aria-hidden="true">+</span></summary>
+              <p data-i18n="index.faq.a4">El aplicativo incluye el apartado de Videos y guías, además del asistente para resolver dudas de uso.</p>
             </details>
           </div>
         </div>
@@ -295,10 +300,10 @@
       <section class="section">
         <div class="container cta-panel">
           <div>
-            <p class="eyebrow"><span></span> Proyecto académico</p>
-            <h2>Una experiencia diseñada para entender el vending moderno.</h2>
+            <p class="eyebrow" data-i18n="index.cta.eyebrow"><span></span> Proyecto académico</p>
+            <h2 data-i18n="index.cta.title">Una experiencia diseñada para entender el vending moderno.</h2>
           </div>
-          <a class="button" href="pages/contacto/index.html#formulario">Solicitar demostración <span aria-hidden="true">→</span></a>
+          <a class="button" href="pages/contacto/index.html#formulario" data-i18n="common.cta.requestDemo">Solicitar demostración <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </main>
@@ -307,18 +312,18 @@
       <div class="container footer-grid">
         <div>
           <a class="brand brand-footer" href="index.html"><img src="assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
-          <p>Sistema web interactivo para la gestión de máquinas expendedoras.</p>
+          <p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p>
         </div>
         <div>
-          <strong>Navegación</strong>
-          <ul><li><a href="pages/soluciones/index.html">Soluciones</a></li><li><a href="pages/demo/index.html">Vista previa</a></li><li><a href="pages/contacto/index.html">Contacto</a></li><li><a href="pages/acceso/index.html">Acceso al sistema</a></li></ul>
+          <strong data-i18n="common.footer.navigation">Navegación</strong>
+          <ul><li><a href="pages/soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="pages/demo/index.html" data-i18n="common.footer.preview">Vista previa</a></li><li><a href="pages/contacto/index.html" data-i18n="common.footer.contact">Contacto</a></li><li><a href="pages/acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul>
         </div>
         <div>
-          <strong>Proyecto</strong>
-          <p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p>
+          <strong data-i18n="common.footer.project">Proyecto</strong>
+          <p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p>
         </div>
       </div>
-      <div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div>
+      <div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div>
     </footer>
   </body>
 </html>

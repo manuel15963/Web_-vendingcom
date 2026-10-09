@@ -3,8 +3,8 @@
    Cascada: core (tokens + base) → components (= shared/ui) → pages (= features) → core/responsive. */
 
 @import url("core/tokens.css?v=13");
-@import url("core/base.css?v=13");
-@import url("components/header.css?v=13");
+@import url("core/base.css?v=14");
+@import url("components/header.css?v=14");
 @import url("components/footer.css?v=13");
 @import url("pages/home.css?v=13");
 @import url("pages/solutions.css?v=13");
@@ -15,5 +15,5 @@
 @import url("pages/apartadoRoles.css?v=13");
 @import url("pages/rutas.css?v=13");
 @import url("pages/contact.css?v=13");
-@import url("pages/access.css?v=13");
+@import url("pages/access.css?v=14");
 @import url("core/responsive.css?v=13");
