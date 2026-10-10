@@ -1,0 +1,344 @@
+/* =====================================================================
+   PIEZAS DE CONTENIDO — títulos, etiquetas, chips, listas con check y tablas oscuras.
+
+   .eyebrow          Antetítulo: lima claro, mayúsculas, con raya azul → lima delante.
+                     <p class="eyebrow"><span aria-hidden="true"></span> Texto</p>
+   .mini-label       Etiqueta pequeña en mayúsculas (azul claro).
+   .section-title    Título de sección (h2) con la escala del login; .section-lead su entradilla.
+   .section-head     Contenedor de eyebrow + título + entradilla (máx. 760 px; .is-center).
+   .vc-accent        Acento del título con el degradado del logo (#5aa9ff → #a9d56d, ≥ 4.5:1).
+   .vc-num           Número de paso en una cajita (01, 02…); .vc-num--lime para el principal.
+   .vc-chip          Chip/píldora; variantes --blue, --lime, --warn, --danger; <i> = punto.
+   .vc-chips         Fila de chips.
+   .vc-checks        Lista con check lima (✓ decorativo por CSS, el lector lee solo el texto).
+   .vc-table         Tabla oscura; envolver en .vc-table-wrap (desplazamiento horizontal).
+   .vc-divider       Separador «o» del login (texto entre dos filos).
+   .hero-grid        Maquetación base de un hero en dos columnas (texto | tarjeta).
+   .button-row       Fila de botones.
+   ===================================================================== */
+
+/* ---- Antetítulo y etiquetas ---- */
+.eyebrow,
+.mini-label {
+  font-size: var(--fs-eyebrow);
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--lime-soft);
+}
+
+.eyebrow > span:first-child:empty {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--lime));
+  border-radius: 2px;
+}
+
+/* Variante histórica: ya es clara por defecto. */
+.eyebrow.light {
+  color: var(--lime-soft);
+}
+
+.mini-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--link);
+}
+
+/* ---- Títulos de sección ---- */
+.section-head {
+  max-width: 760px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.section-head.is-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head.is-center .eyebrow {
+  justify-content: center;
+}
+
+.section-title {
+  margin-bottom: 16px;
+  color: var(--text-strong);
+  font-size: var(--fs-h2);
+  font-weight: 780;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section-lead {
+  max-width: 640px;
+  margin-bottom: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+}
+
+.section-head.is-center .section-lead {
+  margin-inline: auto;
+}
+
+.vc-accent {
+  background: var(--accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Número de paso ---- */
+.vc-num {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+  color: #cfe4ff;
+  background: rgba(31, 134, 255, 0.16);
+  border: 1px solid rgba(143, 196, 255, 0.28);
+  border-radius: 13px;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.vc-num--lime {
+  color: #e3f3cf;
+  background: rgba(140, 198, 63, 0.16);
+  border-color: rgba(185, 220, 137, 0.32);
+}
+
+/* ---- Chips ---- */
+.vc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.vc-chip > i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.vc-chip--blue {
+  color: var(--info);
+  background: var(--info-bg);
+  border-color: rgba(143, 196, 255, 0.32);
+}
+
+.vc-chip--lime {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: rgba(185, 220, 137, 0.32);
+}
+
+.vc-chip--warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.vc-chip--danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+/* ---- Lista con check lima ---- */
+.vc-checks {
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-checks li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+  color: #d3dce7;
+  border-bottom: 1px solid var(--night-line);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.vc-checks li:last-child {
+  border-bottom: 0;
+}
+
+/* El check es decoración: content con texto alternativo vacío («/ ""») para que el lector no
+   lo anuncie (navegadores sin esa sintaxis lo ignoran y usan la línea anterior). */
+.vc-checks li::before {
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  color: var(--lime);
+  content: "✓";
+  content: "✓" / "";
+  font-weight: 900;
+}
+
+.vc-checks--plain li {
+  border-bottom: 0;
+  padding-block: 6px;
+}
+
+/* ---- Separador «o» ---- */
+.vc-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+}
+
+.vc-divider::before,
+.vc-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.28), transparent);
+}
+
+/* ---- Maquetación compartida ----
+   Venían de pages/home.css (bloque «compartido heredado»): las usan docs/ARQUITECTURA.md (ejemplo
+   del hero con cielo) y pages/demo/index.html (.button-row). Una página las afina con su clase raíz
+   (.home-page .hero-grid…) y los cortes globales están en core/responsive.css. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  align-items: center;
+  gap: 72px;
+}
+
+.button-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ---- Tablas oscuras ---- */
+.vc-table-wrap {
+  overflow-x: auto;
+  background: rgba(7, 16, 33, 0.72);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-inset), 0 18px 44px rgba(0, 0, 0, 0.35);
+  -webkit-overflow-scrolling: touch;
+}
+
+.vc-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* Robusta frente a reglas globales de tabla de otras hojas (p. ej. demo.css, que oculta el
+   caption y pinta los th en claro): todo se fija explícitamente aquí. */
+.vc-table caption {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  padding: 16px 20px 0;
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+  text-align: left;
+  caption-side: top;
+}
+
+.vc-table th,
+.vc-table td {
+  padding: 14px 20px;
+  color: inherit;
+  background: transparent;
+  border-bottom: 1px solid var(--night-line);
+  font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.vc-table thead th {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vc-table tbody th {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.vc-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.vc-table tbody tr:hover {
+  background: rgba(31, 134, 255, 0.06);
+}
+
+.vc-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.vc-table .is-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-table tbody tr {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .vc-accent {
+    background: none;
+    color: CanvasText;
+  }
+}

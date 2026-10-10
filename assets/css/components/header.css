@@ -1,29 +1,43 @@
-/* Header */
+/* =====================================================================
+   CABECERA — siempre la oscura de vidrio, en todo el sitio (tema «Noche del Pacífico»).
+   Mismo marcado en todas las páginas (ver docs/ARQUITECTURA.md · Tema). La clase
+   .site-header--dark se conserva como sinónimo: ya no hace falta ponerla.
+   Fija arriba en escritorio y tableta: deja ver la noche (y el cielo del hero) al desplazarse.
+   En móvil (≤ 760 px) no es fija (core/responsive.css) y va sin desenfoque.
+   ===================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(220, 229, 234, 0.85);
-  box-shadow: 0 8px 30px rgba(11, 23, 51, 0.04);
-  backdrop-filter: blur(16px);
+  background: rgba(3, 9, 20, 0.72);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
+/* El filo de luz de la marca: azul → turquesa → lima, como la aurora. */
 .site-header::before {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  height: 3px;
-  background: var(--brand-gradient-header);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue) 40%, var(--teal) 72%, var(--lime));
+  opacity: 0.9;
   content: "";
 }
 
 .nav-shell {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 78px;
+}
+
+.brand {
+  border-radius: 8px;
 }
 
 .brand img {
@@ -40,31 +54,240 @@
   list-style: none;
 }
 
+/* Enlaces: gris claro #b6c3d3 (11.1:1) → blanco al pasar o en la página activa. */
 .nav-link {
   position: relative;
-  color: #536578;
+  color: #b6c3d3;
   font-size: 0.94rem;
   font-weight: 650;
+  transition: color 180ms ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--navy-950);
+  color: var(--text-strong);
 }
 
 .nav-link:focus-visible {
-  color: var(--navy-950);
-  outline: 3px solid rgba(18, 111, 255, 0.2);
-  outline-offset: 7px;
+  color: var(--text-strong);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
   border-radius: 4px;
 }
 
+/* La página activa: una raya azul → lima con un brillo suave. */
 .nav-link.active::after {
   position: absolute;
   right: 0;
   bottom: -13px;
   left: 0;
   height: 2px;
-  background: var(--green-500);
+  background: linear-gradient(90deg, var(--blue), var(--lime));
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(140, 198, 63, 0.45);
   content: "";
+}
+
+/* El botón de la cabecera: vidrio azul con filo, que se enciende al pasar. */
+.site-header .button-small {
+  color: #f1f5f9;
+  background: rgba(31, 134, 255, 0.16);
+  border: 1px solid rgba(143, 196, 255, 0.42);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.site-header .button-small:hover {
+  color: #ffffff;
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 8px 22px rgba(31, 134, 255, 0.35);
+}
+
+.site-header .button-small::before,
+.site-header .button-small::after {
+  display: none;
+}
+
+/* Selector de idioma (ES | EN) — mismo patrón que app-language-switch del aplicativo: una
+   pastilla aparte (.lang-thumb) se desliza bajo la opción elegida (solo transform).
+   Su posición sale de <html lang>, que lang-boot.js fija antes de pintar: al cargar en inglés
+   la pastilla ya está en EN, sin deslizarse. Sin JavaScript (o si i18n.js no carga) no se
+   muestra: no haría nada.
+   Va dentro de .nav-shell, justo antes del botón de la cabecera. */
+.lang-switch {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+html.i18n .lang-switch {
+  display: inline-grid;
+}
+
+/* La navegación queda centrada entre la marca y el bloque selector + botón. Van en reglas
+   aparte: un navegador sin :has() descarta la regla entera, y así el selector sigue pegado al
+   botón (solo se pierde el centrado de la navegación). */
+.nav-shell > .lang-switch {
+  margin-left: auto;
+}
+
+html.i18n .nav-shell:has(> .lang-switch) > nav {
+  margin-left: auto;
+}
+
+.nav-shell > .lang-switch + .button {
+  margin-left: 14px;
+}
+
+.lang-option {
+  position: relative;
+  z-index: 1;
+  min-width: 38px;
+  min-height: 30px;
+  padding: 0 9px;
+  color: rgba(226, 232, 240, 0.85);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  /* El color cambia a la par que llega la pastilla. */
+  transition: color 320ms ease;
+}
+
+.lang-option:hover {
+  color: #ffffff;
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* La opción elegida: tinta navy sobre la pastilla blanca (15:1). */
+html:not([lang="en"]) .lang-option[data-lang="es"],
+html[lang="en"] .lang-option[data-lang="en"] {
+  color: var(--ink);
+}
+
+.lang-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 8px) / 2);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(143, 196, 255, 0.25);
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[lang="en"] .lang-thumb {
+  transform: translateX(calc(100% + 2px));
+}
+
+/* Anchos en los que la fila de la cabecera va justa con el selector: la navegación se
+   compacta un poco para dejarle aire. De 981 a 1060 px conviven selector y botón; de 761 a
+   860 px el botón ya se ocultó (980 px), pero la fila es más estrecha. */
+@media (min-width: 981px) and (max-width: 1060px) {
+  html.i18n .nav-shell:has(> .lang-switch) .nav-list {
+    gap: 22px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 860px) {
+  html.i18n .nav-shell:has(> .lang-switch) .nav-list {
+    gap: 18px;
+  }
+}
+
+/* En móvil la cabecera se apila (marca arriba, navegación debajo): el selector se ancla
+   arriba a la derecha, a la altura de la marca, sin añadir alto a la cabecera. */
+@media (max-width: 760px) {
+  /* En móvil la cabecera no es fija: sin desenfoque (nada que ver detrás) y algo más opaca. */
+  .site-header {
+    background: rgba(3, 9, 20, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html.i18n .nav-shell:has(> .lang-switch) > nav {
+    margin-left: 0;
+  }
+
+  /* La navegación no pasa del ancho de la fila: si no cabe (320 px en español), se desliza dentro
+     de su lista (.nav-list ya es desplazable) en vez de asomar fuera de la página. */
+  .nav-shell > nav {
+    max-width: 100%;
+  }
+
+  .nav-shell > .lang-switch {
+    position: absolute;
+    top: 19px;
+    right: 0;
+    margin: 0;
+  }
+
+  .lang-option {
+    min-width: 34px;
+    padding: 0 7px;
+  }
+}
+
+/* Pantallas muy estrechas: la marca centrada chocaría con el selector; se alinea a la izquierda. */
+@media (max-width: 350px) {
+  html.i18n .nav-shell:has(> .lang-switch) > .brand {
+    align-self: flex-start;
+  }
+}
+
+/* Menos transparencia: la cabecera, opaca. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--night-950);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .lang-option,
+  .lang-thumb {
+    transition: none;
+  }
+}
+
+/* Colores forzados (alto contraste de Windows): el navegador pinta la pastilla del color del
+   fondo y desaparece. Se pinta con el color de selección del sistema, y la opción elegida con su
+   texto, para que se siga viendo qué idioma está activo. */
+@media (forced-colors: active) {
+  .lang-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  html:not([lang="en"]) .lang-option[data-lang="es"],
+  html[lang="en"] .lang-option[data-lang="en"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  /* El contorno de foco, con el color de texto del sistema (no el azul/verde de la marca). */
+  .lang-option:focus-visible,
+  .nav-link:focus-visible {
+    outline-color: CanvasText;
+  }
 }

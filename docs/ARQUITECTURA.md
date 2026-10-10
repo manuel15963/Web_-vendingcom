@@ -17,14 +17,14 @@ Web_-vendingcom/
 │   ├── acceso/
 │   │   └── index.html            # Punto único de autorización e ingreso (espejo de features/auth)
 │   ├── demo/                     # Feature de demostración
-│       ├── index.html            # Panel general (espejo de features/dashboard)
-│       ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
-│       ├── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
-│       └── rutas.html            # Gestión de rutas (aporte del equipo; espejo de features/routes)
+│   │   ├── index.html            # Panel general (espejo de features/dashboard)
+│   │   ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
+│   │   ├── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+│   │   └── rutas.html            # Gestión de rutas (aporte del equipo; espejo de features/route-visits)
 │   ├── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
 │   │   └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
 │   └── apartadoRoles/            # Feature Roles (aporte del equipo), enlazada desde el panel de la demo
-│       └── roles.html            # Administración de roles y permisos (espejo de features/admin · roles)
+│       └── roles.html            # Administración de roles y permisos (espejo de features/roles)
 ├── assets/                       # Recursos presentacionales
 │   ├── css/
 │   │   ├── main.css              # Único punto de entrada: manifiesto de capas (espejo de app.routes.ts)
@@ -32,26 +32,43 @@ Web_-vendingcom/
 │   │   │   ├── tokens.css        # Design system: colores y medidas de VENDINGCOM
 │   │   │   ├── base.css          # Normalización, tipografía y controles base
 │   │   │   └── responsive.css    # Adaptaciones de pantalla globales
-│   │   ├── components/           # Reutilizables entre páginas (espejo de shared/ui)
-│   │   │   ├── header.css
-│   │   │   └── footer.css
+│   │   ├── components/           # Reutilizables entre páginas (espejo de shared/ui) — tema «Noche del Pacífico»
+│   │   │   ├── header.css        # Cabecera oscura de vidrio (todas las páginas) + selector ES | EN
+│   │   │   ├── footer.css        # Pie de noche con el horizonte de neón
+│   │   │   ├── buttons.css       # .button (degradado del login), -secondary, -light, -small, .text-link
+│   │   │   ├── content.css       # .eyebrow, .section-title, .vc-accent, .vc-chip, .vc-checks, .vc-table… + .hero-grid y .button-row (maquetación compartida)
+│   │   │   ├── glass.css         # .vc-glass (vidrio con esquinas cortadas) + .vc-corners (corchetes de luz)
+│   │   │   ├── forms.css         # .vc-form / .vc-input: campos oscuros con filo de aurora
+│   │   │   └── sky.css           # [data-sky]: contenedor del cielo del hero + respaldo CSS
 │   │   └── pages/                # Una hoja por página/feature (espejo del .scss de cada feature)
-│   │       ├── home.css
-│   │       ├── solutions.css
-│   │       ├── demo.css
-│   │       ├── app-replica.css   # Réplica del módulo Máquinas (prefijo .vc-)
-│       ├── app-dashboard.css # Réplica del Panel principal (prefijo .vd-)
-│   │       ├── contact.css
-│   │       ├── access.css
-│   │       ├── cliente.css       # Réplica del formulario Nuevo cliente; todo dentro de .clientes-stage
-│   │       ├── apartadoRoles.css # Réplica del módulo Roles; todo dentro de .roles-stage
-│   │       └── rutas.css         # Réplica del módulo Rutas; todo dentro de .rutas-stage
+│   │       ├── home.css          # Inicio; todo bajo body.home-page
+│   │       ├── solutions.css     # Soluciones; todo bajo body.solutions-page
+│   │       ├── demo.css          # Lo común de las páginas de la demo: hero (.demo-hero), escenario (.demo-stage/.demo-frame), aviso, franja final (.access-gate)
+│   │       ├── app-replica.css   # Réplica del módulo Máquinas («Noche limeña»; prefijo .vc-, raíces .vc-app-replica/.vc-modal-stage)
+│   │       ├── app-dashboard.css # Réplica del Panel principal («Noche limeña»; prefijo .vd-)
+│   │       ├── contact.css       # Contacto; hero .contact-section (las .form-* son solo de esta página)
+│   │       ├── access.css        # Acceso: el cielo detrás de la primera pantalla + marco de luz de sus tarjetas + pantalla de carga del login (.acc-launch); todo bajo body.access-shell
+│   │       ├── cliente.css       # Réplica del formulario Nuevo cliente («Noche limeña»); todo dentro de .clientes-stage
+│   │       ├── apartadoRoles.css # Réplica del módulo Roles («Noche limeña»); todo dentro de .roles-stage
+│   │       └── rutas.css         # Réplica del módulo Rutas («Noche limeña»); todo dentro de .rutas-stage
 │   ├── js/
+│   │   ├── core/                 # Infraestructura transversal (= core/ de la app)
+│   │   │   ├── lang-boot.js      # Arranque síncrono del idioma, en <head> antes de pintar
+│   │   │   └── i18n.js           # Motor de idioma ES | EN (= core/i18n · Transloco)
 │   │   ├── shared/               # Transversal (= shared/ de la app)
+│   │   │   ├── site-sky.js       # Módulo: el cielo del login en el hero de cualquier página ([data-sky]) + observeVisible
 │   │   │   ├── access-request-form.js  # Envío del formulario de la demostración
 │   │   │   └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
 │   │   └── features/             # Un archivo por feature que lo necesite
+│   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
+│   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
+│   │       ├── aurora-sky.js     # GENERADO con esbuild desde vendingcom-app login-sky.ts @9ca8d030; no se edita a mano
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
+│   ├── i18n/
+│   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
+│   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
+│   │       └── <pagina>.js       # Uno por página: index, soluciones, contacto, acceso, demo,
+│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles
 │   └── images/
 │       ├── brand/
 │       │   └── vendingcom-logo.png   # Identidad de marca (header, footer y favicon)
@@ -61,6 +78,7 @@ Web_-vendingcom/
 │           └── activity.svg
 └── docs/
     ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
+    ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación): tokens y componentes
     └── legacy/                   # Archivo inicial conservado por trazabilidad
 ```
 
@@ -111,10 +129,12 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `pages/<feature>/index.html` | `features/<x>/pages/` | Cada página es un dominio vertical con carpeta propia. |
 | `assets/css/main.css` | `app.routes.ts` | Manifiesto único: declara las capas y su orden de carga. |
 | `assets/css/core/` | `core/` | Infraestructura transversal: tokens (design system), base y responsive. |
-| `assets/css/components/` | `shared/ui` | Componentes visuales compartidos (header, footer). |
+| `assets/css/components/` | `shared/ui` | Componentes visuales compartidos: cabecera, pie, botones, vidrio, campos, tablas, cielo. |
 | `assets/css/pages/` | `.scss` de cada feature | Estilos aislados por página; ninguna hoja importa estilos de otra. |
 | `assets/images/brand/` · `icons/` | branding vs iconos compartidos | Identidad de marca separada de la iconografía reutilizable. |
-| `assets/js/shared/` | `shared/directives/` | Reservado para comportamiento reutilizable del siguiente avance. |
+| `assets/js/core/` | `core/i18n` (Transloco) | Motor de idioma y su arranque, comunes a todas las páginas. |
+| `assets/i18n/en/` | `i18n/en.json` de cada feature | Diccionarios en inglés: uno común y uno por página. |
+| `assets/js/shared/` | `shared/directives/` | Comportamiento reutilizable (envío del formulario de solicitud). |
 
 **Regla del espejo:** toda página nueva del sitio declara primero en la tabla de abajo a qué feature real corresponde, y trae su propia hoja en `assets/css/pages/` sin mezclar estilos de otra página — igual que un feature de la app no importa componentes de otro feature.
 
@@ -129,44 +149,235 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `pages/demo/` | `features/dashboard` | ADM · SUP |
 | `pages/demo/maquinas.html` | `features/machines` (machines-list) | ADM · SUP |
 | `pages/demo/nueva-maquina.html` | `features/machines` (machine-form-modal) | ADM |
+| `pages/demo/rutas.html` (equipo) | `features/route-visits` | ADM · SUP · OPE |
+| `pages/clientes/cliente.html` (equipo) | `features/customers` (customer-form-modal) | ADM |
+| `pages/apartadoRoles/roles.html` (equipo) | `features/roles` | ADM |
 | *(roadmap)* `pages/demo/ops-center/` | `features/ops-center` | ADM · SUP |
 | *(roadmap)* `pages/demo/crecimiento/` | `features/growth` | ADM |
-| *(roadmap)* `pages/demo/rutas/` | `features/route-visits` | ADM · SUP · OPE |
 
-## Identidad visual
+## Tema «Noche del Pacífico»
 
-Los colores provienen del aplicativo VENDINGCOM y viven únicamente en `assets/css/core/tokens.css`:
+Todo el sitio usa la noche del **login del aplicativo** (`vendingcom-app · features/auth/pages/login`): fondo azul marino, aurora, vidrio con dos esquinas cortadas, corchetes de luz, el botón azul → lima e Inter. El muestrario vivo está en **`docs/tema.html`** (fuera de la navegación): ábrelo con un servidor local para ver cada pieza y copiar su marcado.
 
-- Azul marino: `#06162D`
-- Azul principal: `#126FFF`
-- Azul brillante: `#1F86FF`
-- Verde de marca: `#8CC63F`
-- Fondo: `#F6F9FE`
-- Texto: `#0B1736`
+### Capas
 
-El azul se utiliza para acciones principales. El verde se reserva para estados positivos y acentos pequeños. Los fondos son blancos o muy claros para evitar saturación visual.
+| Archivo | Qué pone |
+| --- | --- |
+| `core/tokens.css` | Los tokens (abajo). También guarda la paleta **clara** del aplicativo, solo para las réplicas. |
+| `core/base.css` | `html`/`body` de noche (`color-scheme: dark`), aurora y estrellas **fijas en CSS** (dos capas `position: fixed`, sin animación; el `body` va **transparente** porque la noche la pinta `html` y un `body` opaco las tapaba; las estrellas tienen un tope de opacidad de 0.32 medido para que ningún texto baje de 4.5:1 encima de ellas), tipografía con la escala del login, selección azul, foco visible lima, barras de desplazamiento, `.section-muted` como banda de noche, `.sr-only` y la **isla clara** `.vc-light`. |
+| `components/header.css` | La cabecera es **siempre** la oscura de vidrio (desenfoque solo en escritorio; en móvil, opaca y sin desenfoque). `.site-header--dark` queda como sinónimo. En móvil la navegación no pasa del ancho de la fila: si no cabe (320 px en español) se desliza dentro de su lista. |
+| `components/footer.css` | Pie de noche con la línea de neón del horizonte. En tableta (761–980 px) las tres columnas se estrechan para que ningún enlace se parta en dos líneas. |
+| `components/buttons.css` | Botones y enlaces de texto. |
+| `components/content.css` | Antetítulos, títulos de sección, acento, número de paso, chips, lista con check, separador «o», tablas y la maquetación compartida (`.hero-grid`, `.button-row`). |
+| `components/glass.css` | Vidrio y corchetes. Por debajo de 1024 px el vidrio baja a 12 px de desenfoque, salvo `--flat`, que sigue sin desenfoque. |
+| `components/forms.css` | Campos. |
+| `components/sky.css` | El hero con cielo y su respaldo CSS. |
+
+Las hojas de página se cargan **después** de los componentes: una página afina un componente con su clase raíz (`.mi-pagina .vc-glass { … }`) sin pelear especificidad.
+
+**Raíces de página** (todo lo de una hoja de página va bajo la suya; `main.css` carga todas las hojas en todas las páginas, así que una regla suelta se filtraría a las demás):
+
+| Hoja | Raíz | Notas |
+| --- | --- | --- |
+| `home.css` | `body.home-page` | Sin excepciones: `.hero-grid` y `.button-row` pasaron a `components/content.css`. |
+| `solutions.css` | `body.solutions-page` | |
+| `contact.css` | `.contact-section` / `.contact-*` | Las `.form-*` (tarjeta, estado del envío, confirmación sin JavaScript) solo existen en Contacto. |
+| `access.css` | `body.access-shell` | |
+| `demo.css` | `.demo-*` (`.demo-hero`, `.demo-stage`, `.demo-frame`, `main.demo-app-page`), `.access-gate`, `.module-*`, `.back-link`, `.machine-detail-note` | Lo común de las páginas de la demo (también Clientes, Roles y Rutas). Sin reglas de elemento sueltas (`table`, `th`…). |
+| `app-replica.css` · `app-dashboard.css` | `.vc-app-replica` / `.vc-modal-stage` · `.vd-replica` | Réplicas en «Noche limeña». |
+| `cliente.css` · `apartadoRoles.css` · `rutas.css` | `.clientes-stage` · `.roles-stage` · `.rutas-stage` | Réplicas del equipo en «Noche limeña». |
+
+### Tokens
+
+| Grupo | Tokens |
+| --- | --- |
+| Fondos | `--night-950` #030914 (página) · `--night-900` #071021 (bandas) · `--night-850` #0b1424 (elevado) · `--night-800` #111d33 |
+| Vidrio | `--glass-fill` rgba(7,16,33,.62) · `--glass-fill-strong` .8 · `--glass-sheen` · `--glass-border` / `-strong` · `--glass-blur` 22px · `--glass-inset` |
+| Texto | `--text-strong` #f8fafc · `--text` #e2e8f0 · `--text-soft` #c3cfdc · `--text-muted` #94a3b8 · `--link` #8fc4ff · `--night-line` / `-strong` |
+| Marca | `--blue` #1f86ff · `--blue-deep` #0a55c9 · `--lime` #8cc63f · `--lime-soft` #b9dc89 · `--teal` #39d6cf |
+| Degradados | `--btn-gradient` (el de «Iniciar sesión») · `--btn-gradient-tight` (el mismo con el verde solo en los 20 px del relleno derecho: botones sin flecha) · `--accent-text` (#5aa9ff → #a9d56d) · `--edge-gradient` |
+| Estados | `--ok` · `--warn` · `--danger` · `--info` y sus `-bg` |
+| Foco | `--focus-ring` #a9d56d · `--focus-ring-blue` #8fc4ff |
+| Sombras | `--shadow-glass` · `--shadow-btn` · `--shadow-btn-hover` |
+| Formas | `--cut` 30px · `--cut-sm` 22px · `--radius-control` 12px · `--radius-sm/md/lg` · `--container` 1180px |
+| Movimiento | `--ease-out` · `--ease-draw` |
+| Tipografía | `--font-sans` · `--fs-display` clamp(40 → 66 px) · `--fs-h2` · `--fs-h3` · `--fs-lead` · `--fs-small` 14px · `--fs-label` 13px · `--fs-eyebrow` 12px |
+
+`--navy-*`, `--ink`, `--muted`, `--line`, `--surface*`, `--brand-gradient*`… son la paleta **clara del aplicativo**: solo dentro de una isla clara (`.vc-light`). No se usan en la noche. Hoy ninguna página la usa: las seis réplicas van en el modo oscuro «Noche limeña» del aplicativo con sus propias variables en su hoja (`--nl-*` en Panel y Máquinas, `--cl-*` en Clientes, `--rl-*`/`--rt-*` en Roles y Rutas).
+
+**Contraste medido** (WCAG 2.x). Sobre `--night-950`: `--text-strong` 19.1:1, `--text` 16.2:1, `--text-soft` 12.6:1, `--text-muted` 7.8:1, `--link` 10.9:1, `--lime-soft` 13.0:1; el blanco del botón, 6.65:1 sobre el azul y 4.66:1 donde entra el verde. Medido además en pantalla sobre `docs/tema.html` (texto oculto, píxel más claro detrás de cada línea, 10 fotogramas del cielo WebGL y el respaldo CSS, ES y EN, 1366 × 900 y 390 × 844): **0 fallos**, texto normal ≥ 4.73:1, títulos blancos del hero ≥ 14:1 y el acento ≥ 6:1. Sobre el cielo vivo el vidrio del hero es algo más opaco (.7) para que el texto tenue siga ≥ 4.5:1. Con el sitio entero integrado se midió igual en las **10 páginas** (93 casos: ES y EN, 1366 y 390 px, varios fotogramas del cielo y la página completa por tramos, sin WebGL, menos movimiento y los estados del formulario de Contacto y las confirmaciones; 7108 líneas): **0 fallos**, texto normal ≥ 4.53:1 y texto grande ≥ 5.36:1. Si se cambia un color o el vidrio, hay que volver a medir.
+
+### Clases
+
+| Clase | Uso |
+| --- | --- |
+| `.button` | Primario: degradado del login, filo de luz de 1 px que se aviva con `--storm`, destello al pasar; la flecha final (`<span aria-hidden="true">→</span>`) se desplaza y el verde del degradado entra bajo ella. **Sin flecha** el botón toma solo `--btn-gradient-tight` (`:has()`): el texto llega hasta el relleno derecho y el blanco sigue ≥ 4.66:1 en cualquier ancho. Una etiqueta muy larga con flecha (el envío de Contacto) afina el degradado en su página. |
+| `.button-secondary` · `.button-light` · `.button-small` · `.button-full` | Vidrio con filo (flecha lima) · blanco con tinta navy · compacto · ancho completo. |
+| `.text-link` | Enlace de texto blanco → lima con flecha. Los enlaces sin clase dentro de un párrafo de `main` van en `--link`, subrayados. |
+| `.eyebrow` | Antetítulo lima: `<p class="eyebrow"><span aria-hidden="true"></span> Texto</p>` (el `<span>` vacío es la raya azul → lima). |
+| `.mini-label` · `.section-head` (`.is-center`) · `.section-title` · `.section-lead` | Etiqueta pequeña · cabecera de sección · título h2 · entradilla. |
+| `.vc-accent` | Parte del título con el degradado del logo. |
+| `.vc-num` (`--lime`) | Número de paso (01, 02…). |
+| `.vc-glass` | Vidrio con esquinas cortadas; variantes `--accent` (velo lima, la principal), `--sm` (corte 22 px), `--flat` (sin desenfoque, para listas largas). |
+| `.vc-corners` | `<span class="vc-corners" aria-hidden="true"></span>` como **primer hijo** de un `.vc-glass`: corchetes de luz en las dos esquinas cortadas. Reaccionan a `--storm`. En un hero con cielo empiezan abiertos y `site-sky.js` los cierra (`.is-closed`) cuando llega la luz, mientras la luz recorre el borde (`.is-closing` en el vidrio). Sin JavaScript se cierran solos a los 3.2 s; con menos movimiento, cerrados desde el inicio. |
+| `.vc-form` · `.vc-input` | Campos oscuros: en un contenedor (`<form class="vc-form">`, todos sus controles de texto, `select` y `textarea`) o por control. Filo de aurora al enfocar (una vez), anillo azul, rojo tras tocar un campo inválido (`:user-invalid`), autocompletado oscuro. |
+| `.vc-group` · `.vc-label` · `.vc-hint` · `.vc-check` | Etiqueta + control + ayuda · etiqueta · ayuda · casilla lima. |
+| `.vc-chips` · `.vc-chip` (`--blue`, `--lime`, `--warn`, `--danger`) | Chips; `<i aria-hidden="true"></i>` dentro es el punto de color. |
+| `.vc-checks` (`--plain`) | Lista con check lima (decorativo, no lo lee el lector de pantalla). |
+| `.vc-divider` | Separador «o» del login. |
+| `.vc-table-wrap` + `.vc-table` | Tabla oscura con desplazamiento horizontal; `.is-num` alinea cifras. |
+| `.vc-light` | Isla clara para mostrar un trozo del aplicativo en su modo claro: paleta, títulos, párrafos y controles nativos en claro. Hoy no la usa ninguna página (las réplicas van en «Noche limeña» y fijan sus colores en su hoja). |
+
+**Nombres reservados:** el prefijo `.vc-` también lo usa la réplica de Máquinas (`app-replica.css`: `.vc-field`, `.vc-control`, `.vc-status`…). Los componentes del tema no usan esos nombres; una página nueva no debe crear clases `.vc-*` propias.
+
+### Cabecera y pie
+
+El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas deben pedir `main.css?v=15` (la versión de los `@import` cambió).
+
+### El cielo del hero (`assets/js/shared/site-sky.js`)
+
+Monta el motor del login (`features/aurora-sky.js`, `LoginSky`) en el hero de cualquier página:
+
+```html
+<head>
+  …
+  <script type="module" src="../../assets/js/shared/site-sky.js?v=15"></script>
+</head>
+…
+<section class="hero" data-sky>
+  <div class="container hero-grid">
+    <div data-sky-text>            <!-- zona de calma: el cielo se serena detrás de estas letras -->
+      <p class="eyebrow"><span aria-hidden="true"></span> …</p>
+      <h1>… <span class="vc-accent">…</span></h1>
+      <p class="section-lead">…</p>
+    </div>
+    <article class="vc-glass vc-glass--accent" data-sky-card>   <!-- la luna y la cruz no se esconden detrás -->
+      <span class="vc-corners" aria-hidden="true"></span>
+      …
+    </article>
+  </div>
+</section>
+```
+
+- **Auto-inicio** sobre el primer `[data-sky]` (salvo `data-sky="manual"`). Crea `<div class="site-sky" aria-hidden="true"><canvas></canvas></div>` como primer hijo (o usa el que ya traiga el HTML).
+- **API:** `initSiteSky(contenedor, { canvas, text, card, panel, accent, corners, onReachCard, onStorm, onActiveChange })` → `{ sky, active, refreshZones(), destroy() }`; `getSiteSky(contenedor)`. `data-sky-accent="amazonia"` cambia la paleta (pacifico, amazonia, chicha, paracas, titicaca, buganvilla).
+- **Clases que pone en el hero:** `.sky-on` (WebGL pintando), `.sky-fallback` (sin WebGL), `.sky-done` (nacimiento terminado) y la variable `--storm` (0..1).
+- **Zonas:** `setZones` con la caja real de las letras de `[data-sky-text]` (o, si no hay, el bloque del `h1`), `[data-sky-card]` y `[data-sky-panel]`; se recalculan al cambiar de tamaño, de idioma (`vc:langchange`) y al cargar la fuente.
+- **Corchetes:** `onIntroReachCard` → `.is-closed` en los `.vc-corners` del hero (+ `.is-closing` en su `.vc-glass` 1.3 s y, dentro de los corchetes, un `.vc-frame` temporal con `aria-hidden`: el borde que aparece bajo la estela y los cuatro cometas, animados solo con `transform`/`opacity`). Si el cielo no avisa, a los `SKY_INTRO_MS + 300` ms igual.
+- **Idioma:** espera a que el motor de idioma muestre la página (`html.i18n-pending`, máx. 800 ms) para no nacer a oscuras.
+
+**Reglas de rendimiento**
+
+1. Como máximo **un** canvas WebGL por página, y solo en el hero. Un segundo `[data-sky]` queda con el respaldo CSS (aviso en consola).
+2. El cielo se **detiene** (`stop()`) cuando el hero sale de la vista y con la pestaña oculta; al volver sigue donde estaba. Detenido, `--storm` vuelve a 0. «A la vista» lo decide `observeVisible` (exportado por `site-sky.js`, también lo usa Acceso): IntersectionObserver que descuenta la cabecera pegada de arriba (en escritorio tapa lo que pasa por debajo) y pide al menos 120 px del hero a la vista. Así, al bajar del todo en una página corta (Contacto), el borde del hero que asoma bajo la cabecera, casi tapado por el fundido a la noche, ya no lo mantiene animando: se queda quieto su último fotograma.
+3. El resto de fondos son CSS **estáticos**: la aurora y las estrellas del `body` son capas fijas compuestas una vez; el respaldo del hero no tiene animaciones.
+4. Nada de `backdrop-filter` grande sobre el cielo vivo en móvil: por debajo de 1024 px el vidrio baja a 12 px de desenfoque y, sobre el cielo vivo, se quita (y sube la opacidad a `--glass-fill-strong`); las tarjetas de Acceso igual. La cabecera en móvil va sin desenfoque. `.vc-glass--flat` para listas largas.
+5. Las animaciones del tema son de un solo uso y van en el compositor (`transform`, `opacity`). Única excepción: el filo de los campos al enfocar (`vc-field-edge`, `background-position` de un solo campo durante 850 ms; un `<input>` no admite pseudoelementos).
+6. **Nada que dependa de `--storm` lleva `transition`.** El cielo ya cambia `--storm` poco a poco (pasos de 0.03); una transición se relanzaba en cada paso y dejaba una animación del hilo principal repintando la página toda la subtormenta.
+
+**Rendimiento de animaciones (medido, octubre 2026).** Chrome con la GPU real del Mac (Apple M5, ANGLE Metal), escritorio 1366 × 900 @2x con CPU ×1 y teléfono 390 × 844 @2x con CPU ×4, en las 10 páginas: carga, hover/foco, ES → EN, scroll de arriba abajo y vuelta, y en Acceso la pantalla de carga del login; fotogramas por `requestAnimationFrame`, tareas largas y `page.tracing` (estilo, layout y pintado por fotograma, fotogramas del compositor). Lo que se corrigió:
+
+| Causa | Antes → después |
+| --- | --- |
+| Transiciones atadas a `--storm` (borde de `.vc-glass` y de `.acc-surface`, filo de `.button`) | 14 s en reposo: repintados de la página en Inicio 423 → 57, Acceso 379 → 56, Contacto 419 → 57 |
+| Cometas del cierre del marco con `background-position` + `border-color` | repintados durante el viaje: 68 → 2 (ahora `.vc-frame`, mismo recorrido y curva) |
+| Inter llegaba después del primer layout (segundo layout completo) | `<link rel="preload" as="font" crossorigin>` en todas las páginas: en Máquinas (teléfono ×4) 139 + 125 ms de layout → uno de ~180 ms |
+| Desenfoque de las tarjetas de Acceso sobre el cielo vivo en móvil | quitado (más opacas); contraste repetido sin fallos |
+
+Medido y aceptado: el primer layout de la carga en teléfono ×4 (100–180 ms, antes de las animaciones; en las réplicas lo domina la réplica), un fotograma de 33–50 ms al empezar la transición de vista de ES → EN, y una tarea de ~40 ms una sola vez cuando el motor del cielo cambia de programa (`aurora-sky.js` es generado: se cambia en el aplicativo). El cielo cuesta en GPU ~7.7 ms por dibujo en escritorio @2x y 0.5–1.7 ms en teléfono (30 fps, mitad de resolución), sin fotogramas perdidos; si un equipo no sostiene el ritmo, el motor baja solo la resolución. Las capas fijas de aurora y estrellas no se repintan al hacer scroll.
+
+**Accesibilidad:** canvas y decoraciones con `aria-hidden="true"`; foco visible en todo (lima; azul en campos; blanco en el botón primario); `prefers-reduced-motion` (el motor pinta una foto de larga exposición, sin entradas ni viajes de luz), `prefers-reduced-transparency` (vidrio y cabecera opacos, sin velos) y `forced-colors` (bordes del sistema, sin decoración).
+
+**Sin WebGL, sin JavaScript o con `file://`** (los módulos no cargan desde archivo): el propio `[data-sky]` lleva la noche en CSS (estrellas, cortina de aurora con los colores del logo, línea de neón del horizonte y el mar) y un velo de calma detrás de `[data-sky-text]`.
+
+**Página Acceso:** usa la cabecera, el pie, los botones (`.button` en «Abrir login oficial», `.button-secondary` en los demás), `.eyebrow`, `.vc-accent`, `.vc-num` y `.vc-checks` del sistema, y sus colores salen de los tokens. Lo propio es el escenario: sigue con su módulo (`features/acceso.js`) y no usa `data-sky`, así que no se pisan. Se evaluó pasarla a `initSiteSky` y **no encaja** sin perder nada: (1) aquí el cielo cubre solo la primera pantalla de un escenario mucho más alto, y `site-sky.js` pausa cuando sale de la vista el contenedor entero (Acceso pausa cuando sale el canvas: ahorra mientras se lee la franja de la demostración y el pie); (2) sin WebGL `site-sky.js` pone `.sky-fallback` en el contenedor y `components/sky.css` le pintaría su horizonte de neón al 72 % del escenario entero, en medio de las tarjetas (Acceso tiene su respaldo propio, `.acc-sea`, del alto de la primera pantalla); (3) su respaldo de cierre del marco (cuando el cielo no avisa o no hay WebGL) no llama a `onReachCard`, que es lo que dispara el marco completo de Acceso (corchetes que recorren el borde, chispas) y la celebración del login necesita saber si el cielo está a la vista. El motor es el mismo (`aurora-sky.js`, una sola descarga) y el arranque de los dos módulos es equivalente (espera al idioma, zonas con las cajas reales de las letras, `--storm`, pausa fuera de la vista con el mismo `observeVisible` de `site-sky.js`, que `acceso.js` importa: en Acceso no hay `[data-sky]`, así que importarlo no monta ningún cielo; la pestaña oculta la pausa el propio motor).
+
+### Páginas del equipo: Clientes, Roles y Rutas
+
+Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `rutas.css`) van en el **modo oscuro «Noche limeña» del aplicativo** (`src/theme/variables.scss` · `html.ion-palette-dark`): página `#0a1628`, barra `#0d1b30`, tarjetas `#111f36`, texto `#e2e8f0`, secundario `#cbd5e1`, apoyo `#94a3b8`, acento `#60a5fa` y los estados claros (`#4ade80`, `#fbbf24`, `#f87171`). Estructura y lógica intactas (el mismo HTML de la réplica y `rutas.js` sin cambios); todo sigue bajo su clase raíz.
+
+- **Marcado común con la demo** (el de `pages/demo/maquinas.html`): hero `<section class="demo-hero demo-hero--compact" data-sky>` con `[data-sky-text]` y el aviso como `[data-sky-card]`; la réplica es `.demo-stage` (flota sobre el mar del hero) y además `.vc-glass .vc-glass--flat` con `<span class="vc-corners">` como primer hijo; la franja final es `.access-gate.vc-glass.vc-glass--accent` con su botón `.button` (sin flecha, como en el original: toma `--btn-gradient-tight` del sistema).
+- **Marco opaco:** la superficie de la tarjeta (el `::after` de `.vc-glass`) es la noche del aplicativo y va **sin** `backdrop-filter`. Lo que toca los bordes se recorta con la misma esquina: la barra de Roles y los círculos de Clientes (`clip-path` con `var(--cut)`).
+- **Elementos fijos dentro de la réplica** (la ventana de Rutas y la notificación de Clientes, `position: fixed`): `.vc-glass` aísla su apilamiento, así que el escenario lleva `z-index: 1` (la notificación queda encima del pie) y Rutas sube a `z-index: 30` mientras su ventana está abierta (`:has(.modal.abierto)`), para que el velo tape también la cabecera fija. Nada de `transform`, `filter` ni `clip-path` en el propio escenario: crearían un bloque contenedor o recortarían la ventana.
+- **Botón primario de las réplicas:** el degradado de «Iniciar sesión» con el verde dentro del relleno de la derecha (`#0f6ef0` hasta 14 px del borde). En un botón estrecho el texto pasa del 80 % del ancho, donde `--btn-gradient` ya entra en el turquesa (medido: blanco 3.96:1 en «+ Añadir ruta»); así queda ≥ 4.66:1 bajo todo el texto.
+- **Campos:** los del login (noche hundida, borde fino, filo de aurora `vc-field-edge` una vez al enfocar, contorno azul 2 px con teclado, rojo con `:user-invalid`, autocompletado oscuro), aplicados con las clases de cada réplica (en Clientes, sobre su `.input-box`).
 
 ## Reglas del APF1
 
-- El HTML y el CSS sostienen todo el sitio por sí solos. El único JavaScript es `assets/js/shared/access-request-form.js`, que envía la solicitud de acceso al aplicativo.
-- Ese script es una **mejora progresiva**: el formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`) el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=4`, y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=15` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
 - Los selectores `.faq-section`, `.preview-dashboard`, `.preview-machines` y `.preview-workflow` de `index.html` son anclas semánticas sin estilos propios (variantes previstas para un avance posterior).
+
+## Idioma (ES | EN)
+
+El sitio se lee en español o en inglés con el selector **ES | EN** de la cabecera, igual que el aplicativo (que usa Transloco). Es el mismo patrón visual de `app-language-switch` del login: una pastilla que se desliza a la opción elegida y un fundido suave entre idiomas.
+
+### Cómo funciona
+
+```text
+<head>
+  lang-boot.js   (síncrono)  lee 'vendingcom_landing_lang', pone <html lang> y, si es 'en',
+                             oculta el contenido (html.i18n-pending) — tope de 700 ms
+  main.css
+  en/common.js   (defer) ┐
+  en/<pagina>.js (defer) ├─ diccionarios: window.VC_I18N_EN
+  core/i18n.js   (defer) ┘  motor: aplica el idioma, engancha el selector y muestra la página
+```
+
+- **El español es el HTML.** No existe un diccionario español: el motor guarda el texto original de cada nodo y atributo la primera vez y lo restaura al volver a ES, sin recargar. Así la versión en español es exactamente la de siempre (comprobado píxel a píxel).
+- **El inglés vive en `assets/i18n/en/`**: un archivo común (`common.js`: cabecera, navegación, selector, pie y avisos compartidos de la demo) y uno por página. Cada archivo hace `window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, { 'clave': 'texto' })`.
+- **Sin parpadeo:** al cargar en inglés el contenido espera oculto (`html.i18n-pending body { visibility: hidden }`, en `core/base.css`) hasta que el motor aplica la traducción; se muestra cuando ya corrieron los scripts de página con `defer`. Si algo falla, a los 700 ms se muestra igual (en español, con `<html lang="es">` para que el lector de pantalla no lo lea con voz inglesa): nunca queda en blanco. Si `i18n.js` no llega a correr (no cargó o lo bloquearon), al terminar la carga la página se muestra ya en español y el selector se oculta (no haría nada); el selector sí ocupa su sitio desde la primera pintura, para que la navegación no salte cuando el motor llega tarde.
+- **Persistencia:** la elección se guarda en `localStorage` (`vendingcom_landing_lang`) y vale para todas las páginas, al recargar y en las demás pestañas abiertas.
+- **Fundido:** el cambio usa `document.startViewTransition` si el navegador lo tiene; si no, o si la persona pide menos movimiento (`prefers-reduced-motion`), el cambio es directo y la pastilla no se desliza.
+- **CSP:** todo son scripts propios (`script-src 'self'`), sin código en línea ni `onclick`: el motor engancha los clics.
+
+### Cómo se marca un texto
+
+| Marcado | Qué traduce |
+| --- | --- |
+| `data-i18n="clave"` | El texto del elemento. Si el elemento tiene hijos (un icono, una flecha `<span>→</span>`, un `<strong>`), solo cambia **sus propios nodos de texto** y los hijos quedan intactos; con varios nodos de texto la traducción es una lista, uno por nodo y en orden (p. ej. `['Fewer isolated tasks.', 'More connected decisions.']` para un `<h2>` con `<br>`). Nunca se usa `innerHTML`. |
+| `data-i18n-attr="placeholder:clave; aria-label:clave2"` | Atributos (`placeholder`, `aria-label`, `title`, `alt`, `value`, `content`…), varios separados por `;`. |
+| `<title data-i18n="…">` y `<meta name="description" data-i18n-attr="content:…">` | Título y descripción de la página. |
+
+- **Claves:** `<pagina>.<seccion>.<clave>` (p. ej. `index.hero.title`); las comunes, `common.*`. Si falta una clave, se queda el español.
+- **Textos que genera JavaScript** (avisos del formulario, filas y ventana de rutas): `window.vcT('clave', 'Texto en español con {dato}', { dato: valor })` devuelve el texto en el idioma activo. El script escucha `document.addEventListener('vc:langchange', …)` (detalle `{ lang }`) para repintar lo que ya mostró.
+- **API global:** `vcLang()` → `'es' | 'en'`; `vcT(clave, textoEs, params)`; `vcSetLang(lang)`; `vcApplyI18n(raiz)` vuelve a aplicar el idioma a un trozo de página.
+- **Avisos de validación de los formularios:** el navegador escribe los suyos («Completa este campo») en el idioma del navegador, no en el de la página. Con la página en inglés, el motor les cambia el texto por los de `common.validation.*` (`setCustomValidity` al fallar el campo; mientras se escribe se rehace en inglés y se quita cuando el campo ya es válido, al volver a enviar y al cambiar de idioma). En español no se toca nada: quedan los del navegador. La validación sigue siendo la nativa de HTML, en todos los formularios y sin código por página.
+- **Los datos no se traducen**, igual que en el aplicativo: nombres de clientes, ubicaciones, rutas, almacenes y personas de la demostración se quedan como están; se traduce la interfaz (etiquetas, estados de catálogo, fechas, avisos). En rutas el estado se guarda en español (`Activo`) y solo se traduce la etiqueta que se ve.
+- **Terminología:** la misma del aplicativo en inglés (Dashboard, Customers, Collections, Operations, Sign in…).
+
+### El selector
+
+Va dentro de `.nav-shell`, justo antes del botón de la cabecera, con este marcado en **todas** las páginas:
+
+```html
+<div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+```
+
+Los estilos están en `components/header.css` (la cabecera es siempre la oscura del tema). La posición de la pastilla sale de `<html lang>`, que fija `lang-boot.js` antes de pintar, así que al cargar en inglés ya aparece en EN sin deslizarse. En móvil se ancla arriba a la derecha, a la altura de la marca, sin añadir alto a la cabecera. El motor pone `lang` y `title` (Español / English) en cada botón y mantiene `aria-pressed`.
+
+### Añadir una página o un texto
+
+1. En el `<head>`: `lang-boot.js` (síncrono, antes del `<link>` de estilos) y, después, `en/common.js`, `en/<pagina>.js` e `i18n.js`, los tres con `defer` y en ese orden. Los scripts propios de la página, también con `defer` y después de estos.
+2. Marca cada texto visible, título, descripción, `alt`, `aria-label`, `placeholder` y `value` de botones con `data-i18n` / `data-i18n-attr`.
+3. Escribe el inglés en `assets/i18n/en/<pagina>.js` (natural, no literal; reutiliza los términos del aplicativo).
+4. Si un `<option>` sin `value` se traduce, añádele `value` con el texto español para que lo enviado no cambie.
 
 ## Matriz de cumplimiento APF1
 
 | Requisito del entregable | Implementación en el proyecto |
 | --- | --- |
 | Página principal | `index.html` |
-| Mínimo 3 páginas internas | Se incluyen 6: soluciones, contacto, acceso, panel demo, máquinas y nueva máquina. |
-| Header con logo y navegación | Presente en las 7 páginas HTML mediante la clase `site-header`. |
+| Mínimo 3 páginas internas | Se incluyen 9: soluciones, contacto, acceso, panel demo, máquinas, nueva máquina, rutas, clientes y roles. |
+| Header con logo y navegación | Presente en las 10 páginas HTML mediante la clase `site-header`. |
 | Body estructurado | Uso de `main`, `section`, `article`, `aside`, `nav`, encabezados y contenido semántico. |
-| Footer | Presente en las 7 páginas HTML mediante la clase `site-footer`. |
+| Footer | Presente en las 10 páginas HTML mediante la clase `site-footer`. |
 | Textos, listas y enlaces | Distribuidos en inicio, soluciones, demostración, contacto y acceso. |
 | Tabla de datos | Tabla de estado operativo en `pages/demo/index.html`. |
 | Imágenes o multimedia | Logo oficial VENDINGCOM en header y footer, con texto alternativo. |
@@ -247,3 +458,15 @@ Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `corre
 - **Acceso al sistema:** explica los dos pasos y contiene el único enlace externo al aplicativo público. El login real valida si las credenciales son correctas.
 
 La URL `https://vendingcom-app.onrender.com/` aparece una sola vez en los HTML, dentro de `pages/acceso/index.html`. Así se evita que una persona intente entrar sin comprender que primero necesita autorización.
+
+### «Abrir login oficial»: misma pestaña y pantalla de carga
+
+El enlace abre el login en **la misma pestaña** (sin `target="_blank"`; la flecha es `→`). Su `href` es el de siempre: sin JavaScript (o con `file://`) navega igual, solo que sin pantalla de carga. Con JavaScript (`features/acceso.js`, estilos `.acc-launch` en `pages/access.css`, marcado al final de `pages/acceso/index.html`, oculto con `hidden`):
+
+1. **Al acercarse** al botón (puntero encima, foco o pulsación): una sola vez, `GET /actuator/health` del auth-service para **despertarlo** (Cloud Run escala a cero), con `mode: 'no-cors'`, `cache: 'no-store'`, `credentials: 'omit'`, sin referer y `keepalive` (sobrevive al cambio de página). No lleva datos y la respuesta no se lee; el origen ya estaba en `connect-src` (la CSP no cambia) y, al ser `no-cors`, no depende de `CORS_ALLOWED_ORIGINS`. Además la capa se **prepara**: se maqueta sin pintarse (`.is-primed`: `visibility: hidden`, sin puntero, fuera del árbol de accesibilidad), para que al pulsar el primer fotograma solo tenga que pintarla.
+2. **Al pulsar** (clic normal; Ctrl/Cmd/Mayús + clic o el botón del medio siguen abriendo otra pestaña o ventana, cosa del navegador): `preventDefault`, el cielo celebra y queda cargado (`boost()` + `charge(true)`, si está a la vista), y sale la **pantalla de carga**: la noche por encima de toda la página (degradado quieto, **sin `backdrop-filter`**), la luz del botón vuela al **Pulso de aurora** del login (`login-pulse.scss`: la máquina expendedora del logo dentro de sus arcos azul y lima, que respira cada 2.4 s, con ondas, un producto que cae y corchetes que laten) y la tarjeta entra en 0.7 s. Al terminar esa entrada (`animationend` de `acc-launch-in`, con 150 ms de reserva) se navega con `location.assign(href)`. **Menos movimiento:** se navega en el acto y la capa queda quieta (los arcos en la pose del logo, con un parpadeo suave de opacidad).
+3. **Si el servidor tarda**, la capa sigue animada (solo `transform`/`opacity`, en el compositor) y a los **4 s** añade «Conectando con el servidor…» y los segundos reales (`acceso.launch.*` en `assets/i18n/en/acceso.js`; la plantilla de los segundos va en `data-template`, traducida con `data-i18n-attr`).
+4. **Accesible:** es un diálogo modal (`role="dialog"`, `aria-modal`, nombre = el título); el foco entra al abrirse (anillo turquesa alrededor del halo con teclado) y el resto de la página queda `inert`. El aviso de espera va en una región viva (`role="status"`) que existe desde que se abre; los segundos no se anuncian. **Esc** cierra la capa y detiene la navegación (`window.stop()`).
+5. **Al volver con Atrás** (la página sale de la caché de ida y vuelta: `pagehide`/`pageshow` con `persisted`) la capa ya no está, nada queda inerte, el cielo deja de estar cargado y el foco vuelve al botón.
+
+**Medido** (Chrome con la GPU del equipo y con la CPU ×4, escritorio 1366 × 900 y teléfono 390 × 844; el login y el auth-service, con un doble local en el mismo nombre de host: nada llega a producción): la capa se ve en el primer fotograma tras el clic (la luz del botón a los ~7 ms; la noche al 30 % a los ~90 ms) y se navega a los ~750 ms; **60 fps sin fotogramas perdidos** durante la entrada y la espera en los cuatro casos; contraste sobre el peor fotograma (texto oculto, píxel más claro detrás de cada línea, un ciclo entero del pulso): título ≥ 16.7:1, «Conectando con el servidor…» ≥ 10.5:1 y los segundos ≥ 12.8:1, en ES y EN, escritorio y móvil, sin WebGL y con menos movimiento. Para que las ondas del pulso no bajen el contraste del título (una onda turquesa lo dejaba en 5:1), el texto va sobre una placa de noche fundida por los bordes (`.acc-launch-copy::before`).

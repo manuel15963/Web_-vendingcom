@@ -1,0 +1,161 @@
+/* =====================================================================
+   CIELO DEL HERO — el contenedor del cielo del login (assets/js/shared/site-sky.js).
+
+   Marcado (un solo hero con cielo por página):
+     <section class="hero" data-sky>
+       <div class="container"> <div data-sky-text> eyebrow + h1 + párrafo </div> … </div>
+     </section>
+   site-sky.js añade dentro, como primer hijo:
+     <div class="site-sky" aria-hidden="true"><canvas></canvas></div>
+   (o usa el que ya traiga el HTML).
+
+   Estados que pone site-sky.js en el contenedor:
+     .sky-on        el cielo WebGL está pintando (el respaldo CSS queda debajo, tapado)
+     .sky-fallback  sin WebGL (o con otro cielo ya en la página): se queda el respaldo CSS
+     .sky-done      el nacimiento terminó (los corchetes ya no esperan)
+     --storm        0..1, la subtormenta (corchetes, bordes y botones la siguen)
+
+   Respaldo sin WebGL / sin JavaScript / file:// — el propio [data-sky] lleva la noche en CSS:
+   estrellas, una cortina de aurora con los colores del logo, la línea de neón del horizonte y
+   el mar. Es un fondo ESTÁTICO (sin animaciones): no gasta nada.
+   ===================================================================== */
+[data-sky],
+.sky-fallback {
+  /* Altura del horizonte del respaldo (desde arriba). */
+  --sky-horizon: 72%;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    /* el mar: reflejo azul y franjas finas, solo bajo el horizonte */
+    linear-gradient(180deg, rgba(31, 134, 255, 0.16), transparent 70%) 0 100% / 100% calc(100% - var(--sky-horizon)) no-repeat,
+    repeating-linear-gradient(180deg, rgba(143, 196, 255, 0.06) 0 1px, transparent 1px 9px) 0 100% / 100% calc(100% - var(--sky-horizon)) no-repeat,
+    /* la cortina de aurora: lima → turquesa → azul, alta y hacia la derecha (como el cielo) */
+    radial-gradient(14% 46% at 46% 30%, rgba(140, 198, 63, 0.26), transparent 72%),
+    radial-gradient(16% 52% at 60% 34%, rgba(57, 214, 207, 0.26), transparent 72%),
+    radial-gradient(20% 56% at 76% 38%, rgba(43, 183, 255, 0.26), transparent 72%),
+    radial-gradient(24% 60% at 92% 40%, rgba(31, 134, 255, 0.3), transparent 72%),
+    radial-gradient(30% 40% at 12% 18%, rgba(57, 214, 207, 0.1), transparent 72%),
+    /* el resplandor del horizonte */
+    radial-gradient(50% 18% at 70% var(--sky-horizon), rgba(57, 214, 207, 0.18), transparent 70%),
+    /* la noche: más clara cerca del horizonte, como el cielo del login */
+    linear-gradient(180deg, #030914 0%, #051229 40%, #0a2350 calc(var(--sky-horizon) - 0.5%), #04122a calc(var(--sky-horizon) + 0.5%), #030914 100%);
+}
+
+/* Las estrellas del respaldo (solo sobre el horizonte) y la línea de neón: una capa propia,
+   detrás de todo el contenido del hero. */
+[data-sky]::before,
+.sky-fallback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, transparent, rgba(57, 214, 207, 0.85) 55%, transparent) 0 var(--sky-horizon) / 100% 2px no-repeat,
+    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255, 255, 255, 0.9), transparent) 0 0 / 290px 240px,
+    radial-gradient(1px 1px at 131px 87px, rgba(255, 255, 255, 0.7), transparent) 0 0 / 290px 240px,
+    radial-gradient(1.4px 1.4px at 211px 19px, rgba(207, 228, 255, 0.9), transparent) 0 0 / 290px 240px,
+    radial-gradient(1px 1px at 77px 163px, rgba(255, 255, 255, 0.6), transparent) 0 0 / 290px 240px,
+    radial-gradient(1.6px 1.6px at 263px 131px, rgba(255, 255, 255, 0.85), transparent) 0 0 / 290px 240px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(var(--sky-horizon) - 20%), transparent var(--sky-horizon), #000 var(--sky-horizon), #000 calc(var(--sky-horizon) + 1%), transparent calc(var(--sky-horizon) + 1%));
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(var(--sky-horizon) - 20%), transparent var(--sky-horizon), #000 var(--sky-horizon), #000 calc(var(--sky-horizon) + 1%), transparent calc(var(--sky-horizon) + 1%));
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* El borde de abajo del hero se funde con la noche de la página (con o sin cielo vivo). */
+[data-sky]::after,
+.sky-fallback::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: min(220px, 30%);
+  background: linear-gradient(180deg, rgba(3, 9, 20, 0), var(--night-950));
+  pointer-events: none;
+}
+
+/* La capa del cielo vivo: detrás del contenido, sin recibir clics. */
+.site-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.site-sky > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+[data-sky].sky-on .site-sky > canvas {
+  opacity: 1;
+}
+
+/* Con el cielo vivo, el fundido de abajo va SOBRE el canvas (el ::after queda debajo de él por
+   orden de pintado: se repite aquí, dentro de .site-sky). */
+.site-sky::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: min(220px, 30%);
+  background: linear-gradient(180deg, rgba(3, 9, 20, 0), var(--night-950));
+}
+
+/* Zona de calma del respaldo: sin el cielo WebGL (que se calma solo detrás del texto, setZones),
+   un velo de noche difuminado detrás del texto principal. */
+[data-sky]:not(.sky-on) [data-sky-text],
+.sky-fallback [data-sky-text] {
+  position: relative;
+}
+
+[data-sky]:not(.sky-on) [data-sky-text]::before,
+.sky-fallback [data-sky-text]::before {
+  content: "";
+  position: absolute;
+  inset: -36px -56px;
+  z-index: -1;
+  border-radius: 48px;
+  background: rgba(3, 9, 20, 0.72);
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  [data-sky],
+  .sky-fallback {
+    --sky-horizon: 76%;
+  }
+}
+
+/* Menos transparencia o alto contraste: noche lisa. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-sky],
+  .sky-fallback {
+    background: var(--night-950);
+  }
+}
+
+@media (forced-colors: active) {
+  [data-sky]::before,
+  [data-sky]::after,
+  .sky-fallback::before,
+  .sky-fallback::after,
+  .site-sky {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-sky > canvas {
+    transition: none;
+  }
+}

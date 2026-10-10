@@ -4,75 +4,89 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Demostración visual de la administración de roles y permisos de VENDINGCOM.">
-    <title>Roles · Demostración | VENDINGCOM</title>
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#030914">
+    <meta name="description" content="Demostración visual de la administración de roles y permisos de VENDINGCOM." data-i18n-attr="content:roles.meta.description">
+    <title data-i18n="roles.meta.title">Roles · Demostración | VENDINGCOM</title>
+    <script src="../../assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=13">
+    <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=15">
+    <script src="../../assets/i18n/en/common.js?v=14" defer></script>
+    <script src="../../assets/i18n/en/roles.js?v=14" defer></script>
+    <script src="../../assets/js/core/i18n.js?v=14" defer></script>
+    <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
+    <script type="module" src="../../assets/js/shared/site-sky.js?v=15"></script>
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
 
     <header class="site-header">
       <div class="container nav-shell">
-        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
-        <nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="../demo/index.html" aria-current="page">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li>
-            <li><a class="nav-link" href="../acceso/index.html">Acceso</a></li></ul></nav>
-        <a class="button button-small button-secondary" href="../demo/index.html">Volver al panel</a>
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria"><ul class="nav-list"><li><a class="nav-link" href="../../index.html" data-i18n="common.nav.home">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html" data-i18n="common.nav.solutions">Soluciones</a></li><li><a class="nav-link active" href="../demo/index.html" aria-current="page" data-i18n="common.nav.demo">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html" data-i18n="common.nav.contact">Contacto</a></li>
+            <li><a class="nav-link" href="../acceso/index.html" data-i18n="common.nav.access">Acceso</a></li></ul></nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+        <a class="button button-small button-secondary" href="../demo/index.html" data-i18n="common.cta.backToPanel">Volver al panel</a>
       </div>
     </header>
 
-    <div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
+    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="common.demo.ribbonText">Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
 
     <main id="contenido" class="demo-app-page">
-      <section class="container demo-context compact-context" aria-labelledby="titulo-roles">
-        <div>
-          <a class="back-link" href="../demo/index.html">← Volver al panel de demostración</a>
-          <p class="eyebrow"><span></span> Réplica del aplicativo original</p>
-          <h1 id="titulo-roles">Roles y permisos</h1>
-          <p>En VENDINGCOM los roles definen qué puede ver y hacer cada usuario: Administrador, Supervisor y Operador. Esta maqueta reproduce la pantalla de administración de roles sin conectarse al sistema.</p>
+      <!-- Hero con el cielo del login (site-sky.js); la réplica flota sobre su mar. -->
+      <section class="demo-hero demo-hero--compact" data-sky aria-labelledby="titulo-roles">
+        <div class="container demo-context compact-context">
+          <div data-sky-text>
+            <a class="back-link" href="../demo/index.html" data-i18n="common.demo.backToPanel">← Volver al panel de demostración</a>
+            <p class="eyebrow" data-i18n="common.demo.replica"><span aria-hidden="true"></span> Réplica del aplicativo original</p>
+            <h1 id="titulo-roles" data-i18n="roles.context.title">Roles y permisos</h1>
+            <p data-i18n="roles.context.text">En VENDINGCOM los roles definen qué puede ver y hacer cada usuario: Administrador, Supervisor y Operador. Esta maqueta reproduce la pantalla de administración de roles sin conectarse al sistema.</p>
+          </div>
+          <span class="demo-notice" data-sky-card data-i18n="common.demo.notice">Datos ficticios · Sin conexión al sistema</span>
         </div>
-        <span class="demo-notice">Datos ficticios · Sin conexión al sistema</span>
       </section>
 
-      <section class="container roles-stage" aria-label="Réplica del módulo de roles">
+      <section class="container roles-stage demo-stage vc-glass vc-glass--flat" aria-label="Réplica del módulo de roles" data-i18n-attr="aria-label:roles.replica.aria">
+        <span class="vc-corners" aria-hidden="true"></span>
 
         <div class="roles-header">
           <div class="logo">Vending<span>Com</span></div>
-          <nav class="roles-nav" aria-label="Navegación del aplicativo (demostrativa)">
+          <nav class="roles-nav" aria-label="Navegación del aplicativo (demostrativa)" data-i18n-attr="aria-label:common.demo.appNav">
             <ul>
-              <li><a href="../demo/index.html">Panel principal</a></li>
-              <li><a href="#">Usuarios</a></li>
+              <li><a href="../demo/index.html" data-i18n="roles.nav.dashboard">Panel principal</a></li>
+              <li><a href="#" data-i18n="roles.nav.users">Usuarios</a></li>
               <li><a href="#" class="activo" aria-current="page">Roles</a></li>
-              <li><a href="#">Auditoría</a></li>
+              <li><a href="#" data-i18n="roles.nav.audit">Auditoría</a></li>
             </ul>
           </nav>
         </div>
 
         <div class="roles-main">
 
-          <h2 class="roles-h1">Administración</h2>
-          <p class="subtitulo">Roles disponibles para asignación y permisos.</p>
+          <h2 class="roles-h1" data-i18n="roles.main.title">Administración</h2>
+          <p class="subtitulo" data-i18n="roles.main.subtitle">Roles disponibles para asignación y permisos.</p>
 
           <!-- Tarjetas de estadísticas -->
-          <section class="estadisticas" aria-label="Indicadores de roles">
+          <section class="estadisticas" aria-label="Indicadores de roles" data-i18n-attr="aria-label:roles.stats.aria">
             <div class="tarjeta-stat">
               <div class="numero">10</div>
-              <div class="descripcion">100% del sistema</div>
+              <div class="descripcion" data-i18n="roles.stats.full">100% del sistema</div>
               <div class="barra"><div class="barra-relleno" style="width:100%; background-color:#3b82f6;"></div></div>
             </div>
             <div class="tarjeta-stat">
               <div class="numero">8</div>
-              <div class="descripcion">80% del sistema</div>
+              <div class="descripcion" data-i18n="roles.stats.active">80% del sistema</div>
               <div class="barra"><div class="barra-relleno" style="width:80%; background-color:#22c55e;"></div></div>
             </div>
             <div class="tarjeta-stat">
               <div class="numero">0</div>
-              <div class="descripcion">0% del sistema</div>
+              <div class="descripcion" data-i18n="roles.stats.locked">0% del sistema</div>
               <div class="barra"><div class="barra-relleno" style="width:0%; background-color:#ef4444;"></div></div>
             </div>
             <div class="tarjeta-stat">
               <div class="numero">3</div>
-              <div class="descripcion">En el sistema</div>
+              <div class="descripcion" data-i18n="roles.stats.inSystem">En el sistema</div>
               <div class="barra"><div class="barra-relleno" style="width:60%; background-color:#8b5cf6;"></div></div>
             </div>
           </section>
@@ -81,26 +95,26 @@
           <div class="roles-titulo">
             <div>
               <h2>Roles</h2>
-              <p class="subtitulo">Roles disponibles para asignación y permisos.</p>
+              <p class="subtitulo" data-i18n="roles.main.subtitle">Roles disponibles para asignación y permisos.</p>
             </div>
             <div class="botones-filtro">
-              <a href="#" class="filtro-activo">Todos</a>
-              <a href="#" class="filtro-inactivo">Activos</a>
-              <a href="#" class="filtro-inactivo">Inactivos</a>
+              <a href="#" class="filtro-activo" data-i18n="roles.filter.all">Todos</a>
+              <a href="#" class="filtro-inactivo" data-i18n="roles.filter.active">Activos</a>
+              <a href="#" class="filtro-inactivo" data-i18n="roles.filter.inactive">Inactivos</a>
             </div>
           </div>
 
           <!-- Tarjetas de roles -->
-          <section class="tarjetas-roles" aria-label="Roles del sistema">
+          <section class="tarjetas-roles" aria-label="Roles del sistema" data-i18n-attr="aria-label:roles.cards.aria">
 
             <div class="tarjeta-rol">
               <div class="encabezado-rol">
                 <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
                 <span class="etiqueta">ADMIN</span>
               </div>
-              <h3>Administrador</h3>
-              <p>Usuario con acceso administrativo al sistema.</p>
-              <span class="estado-activo">Activo</span>
+              <h3 data-i18n="roles.role.admin">Administrador</h3>
+              <p data-i18n="roles.role.adminText">Usuario con acceso administrativo al sistema.</p>
+              <span class="estado-activo" data-i18n="roles.role.active">Activo</span>
             </div>
 
             <div class="tarjeta-rol">
@@ -109,8 +123,8 @@
                 <span class="etiqueta">SUPERVISOR</span>
               </div>
               <h3>Supervisor</h3>
-              <p>Usuario encargado de supervisar operadores.</p>
-              <span class="estado-activo">Activo</span>
+              <p data-i18n="roles.role.supText">Usuario encargado de supervisar operadores.</p>
+              <span class="estado-activo" data-i18n="roles.role.active">Activo</span>
             </div>
 
             <div class="tarjeta-rol">
@@ -118,9 +132,9 @@
                 <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
                 <span class="etiqueta">OPERATOR</span>
               </div>
-              <h3>Operador</h3>
-              <p>Usuario encargado de registrar operaciones.</p>
-              <span class="estado-activo">Activo</span>
+              <h3 data-i18n="roles.role.ope">Operador</h3>
+              <p data-i18n="roles.role.opeText">Usuario encargado de registrar operaciones.</p>
+              <span class="estado-activo" data-i18n="roles.role.active">Activo</span>
             </div>
 
           </section>
@@ -128,68 +142,68 @@
           <!-- Tabla de permisos por rol -->
           <div class="tabla-scroll">
             <table class="tabla-permisos">
-              <caption>Resumen de permisos por rol</caption>
+              <caption data-i18n="roles.table.caption">Resumen de permisos por rol</caption>
               <thead>
                 <tr>
-                  <th scope="col">Rol</th>
-                  <th scope="col">Gestionar usuarios</th>
-                  <th scope="col">Ver auditoría</th>
-                  <th scope="col">Registrar operaciones</th>
+                  <th scope="col" data-i18n="roles.table.role">Rol</th>
+                  <th scope="col" data-i18n="roles.perm.users">Gestionar usuarios</th>
+                  <th scope="col" data-i18n="roles.table.audit">Ver auditoría</th>
+                  <th scope="col" data-i18n="roles.perm.operations">Registrar operaciones</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Administrador</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
-                <tr><td>Supervisor</td><td>No</td><td>Sí</td><td>Sí</td></tr>
-                <tr><td>Operador</td><td>No</td><td>No</td><td>Sí</td></tr>
+                <tr><td data-i18n="roles.role.admin">Administrador</td><td data-i18n="roles.table.yes">Sí</td><td data-i18n="roles.table.yes">Sí</td><td data-i18n="roles.table.yes">Sí</td></tr>
+                <tr><td>Supervisor</td><td>No</td><td data-i18n="roles.table.yes">Sí</td><td data-i18n="roles.table.yes">Sí</td></tr>
+                <tr><td data-i18n="roles.role.ope">Operador</td><td>No</td><td>No</td><td data-i18n="roles.table.yes">Sí</td></tr>
               </tbody>
             </table>
           </div>
 
           <!-- Formulario para agregar un nuevo rol -->
           <section class="formulario-rol" aria-labelledby="titulo-nuevo-rol">
-            <h2 id="titulo-nuevo-rol">Agregar nuevo rol</h2>
-            <p class="subtitulo">Completa los datos para solicitar la creación de un nuevo rol.</p>
+            <h2 id="titulo-nuevo-rol" data-i18n="roles.form.title">Agregar nuevo rol</h2>
+            <p class="subtitulo" data-i18n="roles.form.subtitle">Completa los datos para solicitar la creación de un nuevo rol.</p>
 
-            <p><strong>El nuevo rol podrá incluir permisos como:</strong></p>
+            <p><strong data-i18n="roles.form.permsIntro">El nuevo rol podrá incluir permisos como:</strong></p>
             <ul class="lista-permisos">
-              <li>Gestionar usuarios</li>
-              <li>Ver auditoría del sistema</li>
-              <li>Registrar operaciones</li>
+              <li data-i18n="roles.perm.users">Gestionar usuarios</li>
+              <li data-i18n="roles.form.permAudit">Ver auditoría del sistema</li>
+              <li data-i18n="roles.perm.operations">Registrar operaciones</li>
             </ul>
 
             <form action="#rol-solicitado" method="get">
               <div class="campo">
-                <label for="nombre">Nombre del rol</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Ej: Coordinador" maxlength="60" required>
+                <label for="nombre" data-i18n="roles.form.name">Nombre del rol</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Coordinador" data-i18n-attr="placeholder:roles.form.namePlaceholder" maxlength="60" required>
               </div>
 
               <div class="campo">
-                <label for="correo">Correo del responsable</label>
-                <input type="email" id="correo" name="correo" placeholder="correo@vendingcom.com" maxlength="120" required>
+                <label for="correo" data-i18n="roles.form.email">Correo del responsable</label>
+                <input type="email" id="correo" name="correo" placeholder="correo@vendingcom.com" data-i18n-attr="placeholder:roles.form.emailPlaceholder" maxlength="120" required>
               </div>
 
               <div class="campo">
-                <label for="mensaje">Mensaje / Descripción del rol</label>
-                <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente las funciones de este rol" maxlength="500"></textarea>
+                <label for="mensaje" data-i18n="roles.form.message">Mensaje / Descripción del rol</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente las funciones de este rol" data-i18n-attr="placeholder:roles.form.messagePlaceholder" maxlength="500"></textarea>
               </div>
 
               <div class="botones-form">
-                <input type="submit" class="btn-enviar" value="Enviar solicitud">
-                <input type="reset" class="btn-reiniciar" value="Reiniciar">
+                <input type="submit" class="btn-enviar" value="Enviar solicitud" data-i18n-attr="value:roles.form.submit">
+                <input type="reset" class="btn-reiniciar" value="Reiniciar" data-i18n-attr="value:roles.form.reset">
               </div>
 
-              <p class="confirmacion" id="rol-solicitado" role="status">Validación completada. Esta maqueta no crea roles reales.</p>
+              <p class="confirmacion" id="rol-solicitado" role="status" data-i18n="roles.form.confirmation">Validación completada. Esta maqueta no crea roles reales.</p>
             </form>
           </section>
 
         </div>
 
-        <div class="roles-footer">© 2026 VendingCom. Todos los derechos reservados.</div>
+        <div class="roles-footer" data-i18n="roles.main.footer">© 2026 VendingCom. Todos los derechos reservados.</div>
       </section>
 
-      <section class="container access-gate"><div><span class="mini-label">Demostración limitada</span><h2>¿Deseas probar el sistema completo?</h2><p>La demostración abre el aplicativo real: gestionas usuarios y roles en tu propio espacio de prueba y nada queda guardado al cerrar.</p></div><a class="button button-light" href="../contacto/index.html#formulario">Pedir la demostración</a></section>
+      <section class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="common.demo.limited">Demostración limitada</span><h2 data-i18n="common.demo.tryFull">¿Deseas probar el sistema completo?</h2><p data-i18n="roles.gate.text">La demostración abre el aplicativo real: gestionas usuarios y roles en tu propio espacio de prueba y nada queda guardado al cerrar.</p></div><a class="button" href="../contacto/index.html#formulario" data-i18n="common.demo.getDemo">Pedir la demostración</a></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p>Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong>Demostración</strong><ul><li><a href="../demo/index.html">Panel general</a></li><li><a href="../demo/maquinas.html">Máquinas</a></li><li><a href="../demo/nueva-maquina.html">Registrar máquina</a></li><li><a href="../clientes/cliente.html">Registrar cliente</a></li><li><a href="../demo/rutas.html">Rutas</a></li><li><a href="roles.html">Roles y permisos</a></li><li><a href="../acceso/index.html">Acceso al sistema</a></li></ul></div><div><strong>Proyecto</strong><p>Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span>APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="../demo/index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="../demo/maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="../demo/nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="../demo/rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
   </body>
 </html>

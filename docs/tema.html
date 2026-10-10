@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#030914">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Muestrario del tema Noche del Pacífico de VENDINGCOM: tokens, componentes y cielo del hero.">
+    <title>Tema Noche del Pacífico | VENDINGCOM</title>
+    <!-- Página de documentación para el equipo (fuera de la navegación). Solo la cabecera y el pie
+         se traducen (common.*); el muestrario está en español. -->
+    <script src="../assets/js/core/lang-boot.js?v=14"></script>
+    <link rel="icon" type="image/png" href="../assets/images/brand/vendingcom-logo.png">
+    <link rel="preload" href="../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/main.css?v=15">
+    <script src="../assets/i18n/en/common.js?v=14" defer></script>
+    <script src="../assets/js/core/i18n.js?v=14" defer></script>
+    <script src="tema.js?v=15" defer></script>
+    <!-- El cielo del hero: un solo canvas WebGL, en el hero. Sin él, el respaldo CSS. -->
+    <script type="module" src="../assets/js/shared/site-sky.js?v=15"></script>
+    <style>
+      /* Maquetación propia del muestrario (todo bajo .tema-page; no se usa en el sitio). */
+      .tema-page .tema-hero { padding: clamp(72px, 9vw, 120px) 0 clamp(80px, 9vw, 120px); }
+      .tema-page .tema-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+      .tema-page .tema-hero-copy .section-lead { margin-bottom: 30px; }
+      .tema-page .tema-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      .tema-page .tema-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 34px); }
+      .tema-page .tema-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 30px); }
+      .tema-page .tema-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+      .tema-page .tema-swatch { overflow: hidden; background: var(--night-900); border: 1px solid var(--night-line); border-radius: 14px; }
+      .tema-page .tema-swatch > i { display: block; height: 64px; border-bottom: 1px solid var(--night-line); }
+      .tema-page .tema-swatch > div { padding: 10px 12px 12px; font-size: 0.78rem; line-height: 1.45; }
+      .tema-page .tema-swatch code { display: inline-block; margin-top: 2px; }
+      .tema-page .tema-swatch small { display: block; margin-top: 4px; }
+      .tema-page .tema-type > * { margin-bottom: 10px; }
+      .tema-page .tema-type small { display: block; margin-bottom: 22px; }
+      .tema-page pre { overflow-x: auto; margin: 18px 0 0; padding: 16px 18px; color: #d3dce7; background: rgba(2, 8, 20, 0.7); border: 1px solid var(--night-line); border-radius: 12px; font-size: 0.8rem; line-height: 1.6; }
+      .tema-page pre code { padding: 0; color: inherit; background: none; border: 0; font-size: inherit; }
+      .tema-page .tema-login h2 { margin: 0 0 4px; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+      .tema-page .tema-login > p { margin-bottom: 24px; color: var(--text-muted); font-size: var(--fs-small); }
+      .tema-page .tema-login form { display: grid; gap: 16px; }
+      .tema-page .tema-login .tema-options { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
+      .tema-page .tema-login .tema-options a { color: var(--link); font-size: var(--fs-label); font-weight: 600; }
+      .tema-page .tema-login .vc-divider { margin: 2px 0; }
+      .tema-page .tema-storm { display: grid; gap: 8px; max-width: 360px; margin-top: 26px; }
+      .tema-page .tema-storm input { width: 100%; accent-color: var(--blue); }
+      .tema-page .tema-island { padding: 28px; background: var(--surface); border-radius: 18px; }
+      .tema-page .tema-island h3 { margin-bottom: 6px; }
+      .tema-page .tema-island input { width: 100%; min-height: 44px; margin-top: 12px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; }
+      .tema-page .tema-note { margin-top: 14px; font-size: 0.82rem; }
+      @media (max-width: 980px) {
+        /* minmax(0, 1fr) y no 1fr: con 1fr la columna crecía hasta la línea más larga de un <pre>
+           (su mínimo es el contenido) y el muestrario se salía 460 px del ancho en el teléfono. */
+        .tema-page .tema-hero-grid, .tema-page .tema-grid-2, .tema-page .tema-grid-3 { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+  </head>
+  <body class="tema-page">
+    <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="../index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria"><img src="../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria"><ul class="nav-list"><li><a class="nav-link" href="../index.html" data-i18n="common.nav.home">Inicio</a></li><li><a class="nav-link" href="../pages/soluciones/index.html" data-i18n="common.nav.solutions">Soluciones</a></li><li><a class="nav-link" href="../pages/demo/index.html" data-i18n="common.nav.demo">Demostración</a></li><li><a class="nav-link" href="../pages/contacto/index.html" data-i18n="common.nav.contact">Contacto</a></li><li><a class="nav-link" href="../pages/acceso/index.html" data-i18n="common.nav.access">Acceso</a></li></ul></nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+        <a class="button button-small" href="../pages/acceso/index.html#ya-tengo-acceso" data-i18n="common.cta.signIn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- 1 · HERO con cielo: data-sky (site-sky.js monta el canvas), data-sky-text (zona de calma),
+           data-sky-card (la tarjeta: la luna y la cruz no se esconden detrás). -->
+      <section class="tema-hero" data-sky aria-labelledby="tema-titulo">
+        <div class="container tema-hero-grid">
+          <div class="tema-hero-copy" data-sky-text>
+            <p class="eyebrow"><span aria-hidden="true"></span> Sistema de diseño · muestrario</p>
+            <h1 id="tema-titulo">Noche del <span class="vc-accent">Pacífico.</span></h1>
+            <p class="section-lead">El tema de todo el sitio: la noche del login del aplicativo. Cielo de aurora en el hero, vidrio con esquinas cortadas, corchetes de luz y el botón azul → lima.</p>
+            <div class="tema-row">
+              <a class="button" href="#componentes">Ver componentes <span aria-hidden="true">→</span></a>
+              <a class="button button-secondary" href="#cielo">Cómo se usa el cielo <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <article class="vc-glass vc-glass--accent tema-login" data-sky-card aria-labelledby="tema-login-titulo">
+            <span class="vc-corners" aria-hidden="true"></span>
+            <h2 id="tema-login-titulo">Bienvenido de <span class="vc-accent">nuevo</span></h2>
+            <p>Campos, casilla, botón primario y secundario como en el login.</p>
+            <form class="vc-form" action="#" method="get">
+              <div class="vc-group">
+                <label class="vc-label" for="tema-usuario">Usuario</label>
+                <input id="tema-usuario" name="usuario" type="text" autocomplete="username" placeholder="Ingresa tu usuario" required>
+              </div>
+              <div class="vc-group">
+                <label class="vc-label" for="tema-clave">Contraseña</label>
+                <input id="tema-clave" name="clave" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+              </div>
+              <div class="tema-options">
+                <label class="vc-check"><input type="checkbox" name="recordar"> Recordar mi usuario</label>
+                <a href="#formularios">¿Olvidaste tu contraseña?</a>
+              </div>
+              <button class="button button-full" type="button">Iniciar sesión <span aria-hidden="true">→</span></button>
+              <p class="vc-divider" aria-hidden="true">o</p>
+              <a class="button button-secondary button-full" href="#componentes"><span aria-hidden="true">▶</span> Probar la demostración</a>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2 · Tokens -->
+      <section class="section" id="tokens" aria-labelledby="tokens-titulo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> core/tokens.css</p>
+            <h2 class="section-title" id="tokens-titulo">Colores y <span class="vc-accent">contraste medido</span></h2>
+            <p class="section-lead">Contraste WCAG sobre la noche (#030914). Texto normal ≥ 4.5:1; títulos apuntan a ≥ 7:1.</p>
+          </div>
+          <ul class="tema-swatches">
+            <li class="tema-swatch"><i style="background:#030914"></i><div><strong>Noche 950</strong><br><code>--night-950</code><small>#030914 · fondo</small></div></li>
+            <li class="tema-swatch"><i style="background:#071021"></i><div><strong>Noche 900</strong><br><code>--night-900</code><small>#071021 · bandas</small></div></li>
+            <li class="tema-swatch"><i style="background:#0b1424"></i><div><strong>Noche 850</strong><br><code>--night-850</code><small>#0b1424 · elevado</small></div></li>
+            <li class="tema-swatch"><i style="background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%),rgba(7,16,33,.62)"></i><div><strong>Vidrio</strong><br><code>--glass-fill</code><small>rgba(7,16,33,.62) + brillo</small></div></li>
+            <li class="tema-swatch"><i style="background:#f8fafc"></i><div><strong>Texto fuerte</strong><br><code>--text-strong</code><small>#f8fafc · 19.1:1</small></div></li>
+            <li class="tema-swatch"><i style="background:#e2e8f0"></i><div><strong>Texto</strong><br><code>--text</code><small>#e2e8f0 · 16.2:1</small></div></li>
+            <li class="tema-swatch"><i style="background:#c3cfdc"></i><div><strong>Texto suave</strong><br><code>--text-soft</code><small>#c3cfdc · 12.6:1</small></div></li>
+            <li class="tema-swatch"><i style="background:#94a3b8"></i><div><strong>Texto tenue</strong><br><code>--text-muted</code><small>#94a3b8 · 7.8:1</small></div></li>
+            <li class="tema-swatch"><i style="background:#1f86ff"></i><div><strong>Azul</strong><br><code>--blue</code><small>#1f86ff · marca, no texto</small></div></li>
+            <li class="tema-swatch"><i style="background:#8cc63f"></i><div><strong>Lima</strong><br><code>--lime</code><small>#8cc63f · marca, checks</small></div></li>
+            <li class="tema-swatch"><i style="background:#8fc4ff"></i><div><strong>Enlace</strong><br><code>--link</code><small>#8fc4ff · 10.9:1</small></div></li>
+            <li class="tema-swatch"><i style="background:#b9dc89"></i><div><strong>Lima suave</strong><br><code>--lime-soft</code><small>#b9dc89 · 13.0:1</small></div></li>
+            <li class="tema-swatch"><i style="background:linear-gradient(100deg,#0a55c9 0%,#0d68e6 66%,#0f6ef0 80%,#1a9be0 90%,#6cc23f 100%)"></i><div><strong>Botón</strong><br><code>--btn-gradient</code><small>blanco ≥ 4.7:1</small></div></li>
+            <li class="tema-swatch"><i style="background:linear-gradient(90deg,#5aa9ff,#a9d56d)"></i><div><strong>Acento de título</strong><br><code>--accent-text</code><small>≥ 7.6:1 en la noche</small></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3 · Tipografía -->
+      <section class="section section-muted" aria-labelledby="tipo-titulo">
+        <div class="container tema-grid-2">
+          <div class="section-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> Inter · escala del login</p>
+            <h2 class="section-title" id="tipo-titulo">Tipografía</h2>
+            <p class="section-lead">Títulos en 800 y apretados (−0.035em), cuerpo de 16 px con interlineado 1.65. Inter variable autoalojada.</p>
+          </div>
+          <div class="tema-type">
+            <p class="h1-sample" style="margin:0;color:var(--text-strong);font-size:var(--fs-display);font-weight:800;line-height:1.04;letter-spacing:-0.035em">Título h1</p>
+            <small><code>h1</code> · <code>--fs-display</code> clamp(40 → 66 px) · 800</small>
+            <p style="margin:0;color:var(--text-strong);font-size:var(--fs-h2);font-weight:780;line-height:1.08;letter-spacing:-0.03em">Título de sección</p>
+            <small><code>h2</code> / <code>.section-title</code> · <code>--fs-h2</code> · 780</small>
+            <p style="margin:0;color:var(--text-strong);font-size:var(--fs-h3);font-weight:760">Título de tarjeta</p>
+            <small><code>h3</code> · 20 px · 760</small>
+            <p class="section-lead" style="margin:0">Entradilla: texto suave para presentar una sección.</p>
+            <small><code>.section-lead</code> · 17 px · <code>--text-soft</code></small>
+            <p style="margin:0">Párrafo normal sobre la noche.</p>
+            <small><code>p</code> · 16 px · <code>--text-soft</code></small>
+            <p class="mini-label" style="margin:0">Etiqueta pequeña</p>
+            <small><code>.mini-label</code> · 12 px · 800 · mayúsculas</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Botones, chips y listas -->
+      <section class="section" id="componentes" aria-labelledby="comp-titulo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> components/buttons.css · content.css</p>
+            <h2 class="section-title" id="comp-titulo">Botones, chips y listas</h2>
+          </div>
+          <div class="tema-grid-2">
+            <div class="vc-glass vc-glass--sm">
+              <span class="vc-corners" aria-hidden="true"></span>
+              <p class="mini-label">Botones</p>
+              <div class="tema-row">
+                <a class="button" href="#componentes">Primario <span aria-hidden="true">→</span></a>
+                <a class="button button-secondary" href="#componentes">Secundario <span aria-hidden="true">→</span></a>
+                <a class="button button-light" href="#componentes">Claro</a>
+              </div>
+              <div class="tema-row" style="margin-top:14px">
+                <a class="button button-small" href="#componentes">Pequeño</a>
+                <a class="button button-secondary button-small" href="#componentes">Pequeño secundario</a>
+                <a class="text-link" href="#componentes">Enlace de texto <span aria-hidden="true">→</span></a>
+              </div>
+<pre><code>&lt;a class="button" href="…"&gt;Texto &lt;span aria-hidden="true"&gt;→&lt;/span&gt;&lt;/a&gt;
+&lt;a class="button button-secondary" href="…"&gt;…&lt;/a&gt;
+&lt;a class="button button-light button-small" href="…"&gt;…&lt;/a&gt;
+&lt;a class="text-link" href="…"&gt;… &lt;span aria-hidden="true"&gt;→&lt;/span&gt;&lt;/a&gt;</code></pre>
+            </div>
+            <div class="vc-glass vc-glass--sm">
+              <span class="vc-corners" aria-hidden="true"></span>
+              <p class="mini-label">Chips y lista con check</p>
+              <ul class="vc-chips" aria-label="Estados de ejemplo">
+                <li class="vc-chip vc-chip--lime"><i aria-hidden="true"></i>Activa</li>
+                <li class="vc-chip vc-chip--blue"><i aria-hidden="true"></i>En ruta</li>
+                <li class="vc-chip vc-chip--warn"><i aria-hidden="true"></i>Mantenimiento</li>
+                <li class="vc-chip vc-chip--danger"><i aria-hidden="true"></i>Fuera de servicio</li>
+                <li class="vc-chip">Neutro</li>
+              </ul>
+              <ul class="vc-checks">
+                <li>Acceso por roles</li>
+                <li>Operación web y móvil</li>
+                <li>Asistente IA integrado</li>
+              </ul>
+<pre><code>&lt;ul class="vc-chips"&gt;&lt;li class="vc-chip vc-chip--lime"&gt;&lt;i aria-hidden="true"&gt;&lt;/i&gt;Activa&lt;/li&gt;&lt;/ul&gt;
+&lt;ul class="vc-checks"&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · Vidrio y corchetes -->
+      <section class="section section-muted" id="vidrio" aria-labelledby="vidrio-titulo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> components/glass.css</p>
+            <h2 class="section-title" id="vidrio-titulo">Vidrio con <span class="vc-accent">esquinas cortadas</span></h2>
+            <p class="section-lead">Mueve la subtormenta: el borde, los corchetes y el filo del botón reaccionan a <code>--storm</code> (en el hero lo escribe el cielo).</p>
+          </div>
+          <div class="tema-grid-3" id="tema-storm-zona">
+            <article class="vc-glass">
+              <span class="vc-corners" aria-hidden="true"></span>
+              <span class="vc-num">01</span>
+              <p class="mini-label">.vc-glass</p>
+              <h3>Tarjeta de vidrio</h3>
+              <p>Esquinas cortadas, borde fino, brillo interior y sombra fuera del recorte.</p>
+            </article>
+            <article class="vc-glass vc-glass--accent">
+              <span class="vc-corners" aria-hidden="true"></span>
+              <span class="vc-num vc-num--lime">02</span>
+              <p class="mini-label" style="color:var(--lime-soft)">.vc-glass--accent</p>
+              <h3>La principal</h3>
+              <p>Con el velo de aurora lima en su esquina, como «Ya tengo acceso».</p>
+              <a class="button button-small" href="#vidrio">Acción <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="vc-glass vc-glass--flat vc-glass--sm">
+              <span class="vc-num">03</span>
+              <p class="mini-label">.vc-glass--flat --sm</p>
+              <h3>Sin desenfoque</h3>
+              <p>Para listas largas de tarjetas: el mismo aspecto, sin backdrop-filter. Sin corchetes.</p>
+            </article>
+          </div>
+          <div class="tema-storm vc-group">
+            <label class="vc-label" for="tema-storm">Subtormenta (--storm): <output id="tema-storm-valor" for="tema-storm">0</output></label>
+            <input id="tema-storm" type="range" min="0" max="1" step="0.05" value="0">
+          </div>
+<pre><code>&lt;article class="vc-glass vc-glass--accent"&gt;
+  &lt;span class="vc-corners" aria-hidden="true"&gt;&lt;/span&gt;
+  …
+&lt;/article&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 6 · Formularios -->
+      <section class="section" id="formularios" aria-labelledby="form-titulo">
+        <div class="container tema-grid-2">
+          <div class="section-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> components/forms.css</p>
+            <h2 class="section-title" id="form-titulo">Campos oscuros</h2>
+            <p class="section-lead">Al enfocar, una banda azul → blanco → lima recorre el borde una vez. Tras tocar un campo inválido, borde rojo. Autocompletado en azul noche.</p>
+<pre><code>&lt;form class="vc-form"&gt; … controles nativos … &lt;/form&gt;
+&lt;!-- o por control: --&gt;
+&lt;input class="vc-input"&gt;  &lt;select class="vc-input"&gt;  &lt;textarea class="vc-input"&gt;
+&lt;div class="vc-group"&gt;&lt;label class="vc-label"&gt;…&lt;/label&gt;…&lt;p class="vc-hint"&gt;…&lt;/p&gt;&lt;/div&gt;</code></pre>
+          </div>
+          <form class="vc-glass vc-form" action="#" method="get" style="display:grid;gap:16px">
+            <span class="vc-corners" aria-hidden="true"></span>
+            <div class="vc-group">
+              <label class="vc-label" for="tema-nombre">Nombre completo</label>
+              <input id="tema-nombre" type="text" placeholder="Ana Pérez" required>
+            </div>
+            <div class="vc-group">
+              <label class="vc-label" for="tema-correo">Correo</label>
+              <input id="tema-correo" type="email" placeholder="ana@empresa.pe" value="correo-no-valido" required>
+              <p class="vc-hint">Escribe y sal del campo: si no es un correo, se marca en rojo.</p>
+            </div>
+            <div class="vc-group">
+              <label class="vc-label" for="tema-motivo">Motivo</label>
+              <select id="tema-motivo"><option>Quiero el sistema para mi negocio</option><option>Solo una consulta</option></select>
+            </div>
+            <div class="vc-group">
+              <label class="vc-label" for="tema-mensaje">Mensaje</label>
+              <textarea id="tema-mensaje" placeholder="Cuéntanos cuántas máquinas operas"></textarea>
+            </div>
+            <label class="vc-check"><input type="checkbox" checked> Acepto ser contactado</label>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7 · Tabla -->
+      <section class="section section-muted" aria-labelledby="tabla-titulo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span aria-hidden="true"></span> .vc-table</p>
+            <h2 class="section-title" id="tabla-titulo">Tabla oscura</h2>
+          </div>
+          <div class="vc-table-wrap">
+            <table class="vc-table">
+              <caption>Estado operativo (datos ficticios)</caption>
+              <thead><tr><th scope="col">Máquina</th><th scope="col">Ubicación</th><th scope="col">Estado</th><th scope="col" class="is-num">Llenado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">VEND-000001</th><td>Mall Plaza Norte</td><td><span class="vc-chip vc-chip--lime"><i aria-hidden="true"></i>Activa</span></td><td class="is-num">82 %</td></tr>
+                <tr><th scope="row">VEND-000002</th><td>Universidad · Pabellón B</td><td><span class="vc-chip vc-chip--warn"><i aria-hidden="true"></i>Mantenimiento</span></td><td class="is-num">41 %</td></tr>
+                <tr><th scope="row">VEND-000003</th><td>Clínica San Felipe</td><td><span class="vc-chip vc-chip--danger"><i aria-hidden="true"></i>Fuera de servicio</span></td><td class="is-num">12 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · Cielo e isla clara -->
+      <section class="section" id="cielo" aria-labelledby="cielo-titulo">
+        <div class="container tema-grid-2">
+          <div>
+            <div class="section-head">
+              <p class="eyebrow"><span aria-hidden="true"></span> assets/js/shared/site-sky.js</p>
+              <h2 class="section-title" id="cielo-titulo">El cielo del hero</h2>
+              <p class="section-lead">Un solo canvas WebGL por página, en el hero. Se detiene fuera de la vista y con la pestaña oculta. Sin WebGL, respaldo CSS.</p>
+            </div>
+<pre><code>&lt;script type="module" src="…/assets/js/shared/site-sky.js?v=15"&gt;&lt;/script&gt;
+
+&lt;section class="hero" data-sky&gt;
+  &lt;div class="container"&gt;
+    &lt;div data-sky-text&gt; eyebrow · h1 · párrafo &lt;/div&gt;
+    &lt;article class="vc-glass" data-sky-card&gt;
+      &lt;span class="vc-corners" aria-hidden="true"&gt;&lt;/span&gt; …
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+          <div>
+            <div class="section-head">
+              <p class="eyebrow"><span aria-hidden="true"></span> core/base.css · .vc-light</p>
+              <h2 class="section-title">Isla clara</h2>
+              <p class="section-lead">Para las réplicas del aplicativo (que es claro): dentro vuelven la paleta clara y los controles nativos en claro.</p>
+            </div>
+            <div class="vc-light tema-island">
+              <h3>Réplica del aplicativo</h3>
+              <p>Tinta y grises de la app sobre blanco.</p>
+              <input type="text" aria-label="Campo de ejemplo en la isla clara" placeholder="Campo nativo en claro">
+            </div>
+            <p class="tema-note">Hoy ninguna página la usa: las seis réplicas (<code>.vd-replica</code>, <code>.vc-app-replica</code>, <code>.vc-modal-stage</code>, <code>.clientes-stage</code>, <code>.roles-stage</code>, <code>.rutas-stage</code>) van en el modo oscuro «Noche limeña» del aplicativo.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand brand-footer" href="../index.html"><img src="../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+          <p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p>
+        </div>
+        <div>
+          <strong data-i18n="common.footer.navigation">Navegación</strong>
+          <ul><li><a href="../pages/soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="../pages/demo/index.html" data-i18n="common.footer.preview">Vista previa</a></li><li><a href="../pages/contacto/index.html" data-i18n="common.footer.contact">Contacto</a></li><li><a href="../pages/acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul>
+        </div>
+        <div>
+          <strong data-i18n="common.footer.project">Proyecto</strong>
+          <p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p>
+        </div>
+      </div>
+      <div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div>
+    </footer>
+  </body>
+</html>

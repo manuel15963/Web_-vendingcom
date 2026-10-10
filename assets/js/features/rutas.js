@@ -2,7 +2,11 @@
    y baja de rutas sobre una copia en memoria.
    Los datos se guardan en sessionStorage: sobreviven a un refresco y
    desaparecen al cerrar la pestaña, igual que el modo demostración del
-   aplicativo. Nada sale del navegador. */
+   aplicativo. Nada sale del navegador.
+   Idioma: los textos que pinta este archivo pasan por vcT (assets/js/core/i18n.js)
+   y se repintan con el evento 'vc:langchange'. Los datos de las rutas (nombres,
+   lugares, responsables) no se traducen, igual que en el aplicativo; el estado se
+   guarda en español y solo se traduce la etiqueta que se ve. */
 (function () {
   'use strict';
 
@@ -28,6 +32,18 @@
   var CAMPOS = ['codigo', 'nombre', 'origen', 'destino', 'responsable', 'estado'];
   var rutas = leer();
   var editando = null;
+
+  /* Texto en el idioma elegido; sin el motor de idioma, el español de siempre. */
+  function t(clave, textoEs, params) {
+    if (window.vcT) { return window.vcT(clave, textoEs, params); }
+    return textoEs.replace(/\{(\w+)\}/g, function (marca, nombre) {
+      return params && params[nombre] != null ? params[nombre] : marca;
+    });
+  }
+
+  function etiquetaEstado(estado) {
+    return t('rutas.status.' + estado, estado);
+  }
 
   function leer() {
     try {
@@ -80,15 +96,15 @@
       var tdEstado = document.createElement('td');
       var pastilla = document.createElement('span');
       pastilla.className = 'estado ' + ruta.estado.toLowerCase();
-      pastilla.textContent = ruta.estado;
+      pastilla.textContent = etiquetaEstado(ruta.estado);
       tdEstado.appendChild(pastilla);
       fila.appendChild(tdEstado);
 
       var tdAcciones = document.createElement('td');
       var grupo = document.createElement('div');
       grupo.className = 'acciones';
-      grupo.appendChild(boton('editar', 'Editar', 'editar', ruta.codigo));
-      grupo.appendChild(boton('eliminar', 'Eliminar', 'eliminar', ruta.codigo));
+      grupo.appendChild(boton('editar', t('rutas.row.edit', 'Editar'), 'editar', ruta.codigo));
+      grupo.appendChild(boton('eliminar', t('rutas.row.delete', 'Eliminar'), 'eliminar', ruta.codigo));
       tdAcciones.appendChild(grupo);
       fila.appendChild(tdAcciones);
 
@@ -103,14 +119,18 @@
     mostrar(rutas.filter(function (ruta) {
       var coincideTexto = !texto || CAMPOS.some(function (campo) {
         return String(ruta[campo]).toLowerCase().indexOf(texto) !== -1;
-      });
+      }) || etiquetaEstado(ruta.estado).toLowerCase().indexOf(texto) !== -1;
       return coincideTexto && (!estado || ruta.estado === estado);
     }));
   }
 
+  function pintarTitulo() {
+    tituloModal.textContent = editando ? t('rutas.form.editTitle', 'Editar ruta') : t('rutas.form.addTitle', 'Añadir ruta');
+  }
+
   function abrirModal(codigo) {
     editando = codigo || null;
-    tituloModal.textContent = editando ? 'Editar ruta' : 'Añadir ruta';
+    pintarTitulo();
 
     if (editando) {
       var ruta = rutas.find(function (r) { return r.codigo === editando; });
@@ -133,10 +153,12 @@
     var ruta = rutas.find(function (r) { return r.codigo === codigo; });
     if (!ruta) { return; }
 
-    var confirmado = window.confirm(
-      'Deseas eliminar la ruta "' + ruta.nombre + '" (' + ruta.codigo + ')?\n\n' +
-      'Es solo la demostración: la ruta vuelve al recargar la página.'
-    );
+    var confirmado = window.confirm(t(
+      'rutas.confirm.delete',
+      '¿Deseas eliminar la ruta "{nombre}" ({codigo})?\n\n' +
+      'Es solo la demostración: la ruta vuelve al cerrar la pestaña.',
+      { nombre: ruta.nombre, codigo: ruta.codigo }
+    ));
     if (!confirmado) { return; }
 
     rutas = rutas.filter(function (r) { return r.codigo !== codigo; });
@@ -181,7 +203,7 @@
       rutas[indice] = ruta;
     } else {
       if (rutas.some(function (r) { return r.codigo === ruta.codigo; })) {
-        window.alert('Ese código de ruta ya existe.');
+        window.alert(t('rutas.alert.duplicate', 'Ese código de ruta ya existe.'));
         return;
       }
       rutas.push(ruta);
@@ -190,6 +212,12 @@
     guardar();
     cerrarModal();
     filtrar();
+  });
+
+  /* Cambio de idioma: se repintan la tabla y, si está abierta, el título de la ventana. */
+  document.addEventListener('vc:langchange', function () {
+    filtrar();
+    if (modal.classList.contains('abierto')) { pintarTitulo(); }
   });
 
   filtrar();

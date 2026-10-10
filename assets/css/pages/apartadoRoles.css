@@ -1,37 +1,89 @@
 /* ================================================================
    VENDINGCOM — Feature Roles (réplica de la pantalla de administración
-   de roles del aplicativo).
+   de roles del aplicativo), en el modo oscuro «Noche limeña» del
+   aplicativo (src/theme/variables.scss · html.ion-palette-dark):
+   página #0a1628, barra #0d1b30, tarjetas #111f36, texto #e2e8f0,
+   acento azul claro #60a5fa y estados claros (#4ade80…).
    Todas las reglas viven dentro de .roles-stage para que esta hoja no
    afecte al resto del sitio: main.css la importa en todas las páginas.
+
+   Marco: el escenario es una tarjeta de vidrio del sitio
+   (.vc-glass .vc-glass--flat + .vc-corners, components/glass.css), con
+   las dos esquinas cortadas y los corchetes de luz del login. Opaca: sin
+   desenfoque. La barra superior se recorta con la misma esquina.
+
+   Contraste (WCAG 2.x) sobre las tarjetas #111f36: títulos #f8fafc
+   15.6:1 · texto #cbd5e1 11.1:1 · secundario #94a3b8 6.4:1 (7.1:1 sobre
+   la página) · etiqueta #c7d2fe 8.7:1 · «Activo» #4ade80 7.0:1. Barra:
+   enlaces #cbd5e1 11.6:1, el activo #60a5fa 6.8:1. Filtro activo: navy
+   sobre #60a5fa 7.1:1. Botón: blanco sobre el azul del login ≥ 4.66:1.
    ================================================================ */
 
-/* Escenario: marco con el fondo gris del aplicativo. */
+/* Escenario: la pantalla del aplicativo en oscuro dentro del vidrio del sitio. */
 .roles-stage {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background-color: #f3f4f6;
-  color: #1f2937;
-  box-shadow: var(--shadow);
+  --rl-page: #0a1628;
+  --rl-toolbar: #0d1b30;
+  --rl-surface: #111f36;
+  --rl-surface-2: #16243d;
+  --rl-text: #e2e8f0;
+  --rl-text-2: #cbd5e1;
+  --rl-muted: #94a3b8;
+  --rl-hairline: rgba(148, 163, 184, 0.18);
+  --rl-accent: #60a5fa;
+  --rl-ok: #4ade80;
+  --rl-danger: #f87171;
+  /* El degradado de «Iniciar sesión» (--btn-gradient) con el verde dentro del relleno de la
+     derecha: en un botón estrecho el texto pasa del 80 % del ancho, donde --btn-gradient ya entra
+     en el turquesa (medido: blanco 3.96:1 en «+ Añadir ruta»). Aquí el azul #0f6ef0 llega hasta
+     14 px del borde (blanco ≥ 4.66:1 bajo todo el texto: los rellenos son ≥ 14 px) y el verde
+     vive en el relleno. */
+  --rl-btn: linear-gradient(100deg, #0a55c9 0%, #0d68e6 55%, #0f6ef0 calc(100% - 14px), #1a9be0 calc(100% - 7px), #6cc23f 100%);
+
+  z-index: 1;
+  /* 1 px: deja ver el filo de la tarjeta alrededor de la barra superior. */
+  padding: 1px;
+  color: var(--rl-text);
+  color-scheme: dark;
+}
+
+.roles-stage.vc-glass::after {
+  background:
+    radial-gradient(50% 32% at 100% 0%, rgba(31, 134, 255, 0.1), transparent 70%),
+    radial-gradient(46% 30% at 0% 100%, rgba(140, 198, 63, 0.05), transparent 70%),
+    var(--rl-page);
+  border-color: var(--rl-hairline);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Un resplandor de horizonte bajo el marco (como .demo-frame en demo.css): lo despega del mar
+   del hero, sobre el que flota (.demo-stage). */
+.roles-stage.vc-glass::before {
+  background: radial-gradient(60% 70% at 50% 0%, rgba(31, 134, 255, 0.22), rgba(0, 0, 0, 0.55) 70%);
 }
 
 /* ---------- Barra superior del módulo ---------- */
 .roles-stage .roles-header {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 15px 40px;
-  background-color: #0f172a;
+  background: var(--rl-toolbar);
+  border-bottom: 1px solid var(--rl-hairline);
+  /* La misma esquina cortada que la tarjeta (arriba a la izquierda). */
+  clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 1px));
 }
 
 .roles-stage .logo {
-  color: #fff;
+  color: #f8fafc;
   font-size: 24px;
-  font-weight: bold;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .roles-stage .logo span {
-  color: #3b82f6;
+  color: var(--rl-accent);
 }
 
 .roles-stage .roles-nav ul {
@@ -46,15 +98,26 @@
 }
 
 .roles-stage .roles-nav a {
-  color: #cbd5e1;
+  color: var(--rl-text-2);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
+  transition: color .18s ease;
+}
+
+.roles-stage .roles-nav a:hover {
+  color: #fff;
 }
 
 .roles-stage .roles-nav a.activo {
-  color: #3b82f6;
-  border-bottom: 2px solid #3b82f6;
+  color: var(--rl-accent);
+  border-bottom: 2px solid var(--rl-accent);
   padding-bottom: 5px;
+}
+
+.roles-stage .roles-nav a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 
 /* ---------- Contenido principal ---------- */
@@ -66,11 +129,13 @@
 
 .roles-stage .roles-h1 {
   margin: 0 0 5px;
+  color: #f8fafc;
   font-size: 30px;
+  font-weight: 800;
 }
 
 .roles-stage .subtitulo {
-  color: #6b7280;
+  color: var(--rl-muted);
   margin-bottom: 25px;
 }
 
@@ -81,34 +146,44 @@
   margin-bottom: 35px;
 }
 
+.roles-stage .tarjeta-stat,
+.roles-stage .tarjeta-rol,
+.roles-stage .formulario-rol {
+  border: 1px solid var(--rl-hairline);
+  border-radius: 14px;
+  background: var(--rl-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
 .roles-stage .tarjeta-stat {
   width: 23%;
   padding: 20px;
-  border-radius: 10px;
-  background-color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
 }
 
 .roles-stage .tarjeta-stat .numero {
+  color: #f8fafc;
   font-size: 30px;
-  font-weight: bold;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .roles-stage .tarjeta-stat .descripcion {
   margin: 5px 0 10px;
-  color: #6b7280;
+  color: var(--rl-muted);
   font-size: 14px;
 }
 
 .roles-stage .barra {
   height: 6px;
   border-radius: 5px;
-  background-color: #e5e7eb;
+  background-color: rgba(148, 163, 184, 0.18);
 }
 
+/* El color de cada barra viene en el HTML (style); aquí, solo un brillo suave. */
 .roles-stage .barra-relleno {
   height: 6px;
   border-radius: 5px;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
 }
 
 /* ---------- Sección de roles ---------- */
@@ -121,7 +196,9 @@
 
 .roles-stage .roles-titulo h2,
 .roles-stage .formulario-rol h2 {
+  color: #f8fafc;
   font-size: 24px;
+  font-weight: 780;
 }
 
 .roles-stage .roles-titulo h2 {
@@ -136,21 +213,35 @@
   display: inline-block;
   margin-left: 10px;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 8px;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 14px;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
 
+/* Activo: el tono claro del acento con texto navy, como los botones rellenos del oscuro. */
 .roles-stage .filtro-activo {
-  background-color: #3b82f6;
-  color: #fff;
+  border: 1px solid var(--rl-accent);
+  background-color: var(--rl-accent);
+  color: var(--rl-page);
 }
 
 .roles-stage .filtro-inactivo {
-  background-color: #fff;
-  color: #1f2937;
-  border: 1px solid #d1d5db;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--rl-text);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.roles-stage .filtro-inactivo:hover {
+  background-color: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #fff;
+}
+
+.roles-stage .botones-filtro a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 /* ---------- Tarjetas de rol ---------- */
@@ -163,9 +254,12 @@
 .roles-stage .tarjeta-rol {
   width: 31%;
   padding: 25px;
-  border-radius: 10px;
-  background-color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.roles-stage .tarjeta-rol:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  transform: translateY(-2px);
 }
 
 .roles-stage .encabezado-rol {
@@ -175,84 +269,126 @@
   margin-bottom: 15px;
 }
 
+/* El escudo (SVG con trazo índigo oscuro) se aclara para la noche (invertir + girar el tono:
+   conserva el índigo, en claro) y va en una pastilla del mismo tono. Es decorativo (alt=""). */
 .roles-stage .icono-escudo {
   width: 45px;
   height: 45px;
+  padding: 9px;
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  border-radius: 12px;
+  background: rgba(129, 140, 248, 0.14);
+  filter: invert(1) hue-rotate(180deg) brightness(1.15);
 }
 
 .roles-stage .etiqueta {
   padding: 4px 10px;
+  border: 1px solid rgba(165, 180, 252, 0.3);
   border-radius: 20px;
-  background-color: #eef2ff;
-  color: #4338ca;
+  background-color: rgba(129, 140, 248, 0.16);
+  color: #c7d2fe;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .roles-stage .tarjeta-rol h3 {
   margin: 0 0 8px;
+  color: #f8fafc;
 }
 
 .roles-stage .tarjeta-rol p {
   margin-bottom: 15px;
-  color: #6b7280;
+  color: var(--rl-muted);
   font-size: 14px;
 }
 
 .roles-stage .estado-activo {
   display: inline-block;
   padding: 4px 12px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
   border-radius: 20px;
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: rgba(74, 222, 128, 0.14);
+  color: var(--rl-ok);
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
-/* ---------- Tabla de permisos ---------- */
+/* ---------- Tabla de permisos ----------
+   Todo explícito: así no le afectan las reglas generales de tabla de otras hojas. */
 .roles-stage .tabla-scroll {
   margin-bottom: 40px;
   overflow-x: auto;
+  border: 1px solid var(--rl-hairline);
+  border-radius: 14px;
+  background: var(--rl-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
 .roles-stage .tabla-permisos {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #fff;
+  background: transparent;
+  text-align: left;
 }
 
 .roles-stage .tabla-permisos caption {
-  margin-bottom: 10px;
-  text-align: left;
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  caption-side: top;
+  padding: 18px 16px 6px;
+  color: #f8fafc;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 700;
+  text-align: left;
+}
+
+.roles-stage .tabla-permisos th,
+.roles-stage .tabla-permisos td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--rl-hairline);
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  text-align: left;
 }
 
 .roles-stage .tabla-permisos th {
-  padding: 12px;
-  background-color: #0f172a;
-  color: #fff;
-  text-align: left;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--rl-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .roles-stage .tabla-permisos td {
-  padding: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--rl-text-2);
+  background: transparent;
+}
+
+.roles-stage .tabla-permisos td:first-child {
+  color: #f8fafc;
+  font-weight: 650;
+}
+
+.roles-stage .tabla-permisos tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .roles-stage .tabla-permisos tr:hover {
-  background-color: #f9fafb;
+  background-color: rgba(96, 165, 250, 0.06);
 }
 
 /* ---------- Formulario ---------- */
 .roles-stage .formulario-rol {
   margin-bottom: 40px;
   padding: 25px;
-  border-radius: 10px;
-  background-color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
 }
 
 .roles-stage .formulario-rol h2 {
@@ -263,6 +399,10 @@
   margin-bottom: 20px;
 }
 
+.roles-stage .formulario-rol strong {
+  color: var(--rl-text);
+}
+
 .roles-stage .campo {
   margin-bottom: 15px;
 }
@@ -270,18 +410,78 @@
 .roles-stage .campo label {
   display: block;
   margin-bottom: 6px;
-  font-weight: bold;
+  color: var(--rl-text-2);
+  font-weight: 600;
   font-size: 14px;
 }
 
+/* Campos oscuros del sistema (los del login), con el filo de aurora al enfocar. */
 .roles-stage .campo input,
 .roles-stage .campo textarea {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background: #fff;
+  padding: 11px 13px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: rgba(2, 8, 20, 0.42);
+  color: #f1f5f9;
+  color-scheme: dark;
+  caret-color: #1f86ff;
   font: inherit;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.roles-stage .campo input::placeholder,
+.roles-stage .campo textarea::placeholder {
+  color: var(--rl-muted);
+  opacity: 1;
+}
+
+.roles-stage .campo input:hover,
+.roles-stage .campo textarea:hover {
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+.roles-stage .campo input:focus,
+.roles-stage .campo textarea:focus {
+  outline: none;
+  border-color: transparent;
+  background:
+    linear-gradient(#050d1d, #050d1d) padding-box,
+    linear-gradient(90deg, #1f86ff 0 38%, #ffffff 50%, #8cc63f 62%, #1f86ff 74% 100%) border-box;
+  background-size: 100% 100%, 300% 100%;
+  background-position: 0 0, 0 0;
+  box-shadow: 0 0 0 4px rgba(31, 134, 255, 0.16), 0 0 24px rgba(31, 134, 255, 0.12);
+  animation: vc-field-edge 850ms cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+
+.roles-stage .campo input:focus-visible,
+.roles-stage .campo textarea:focus-visible {
+  outline: 2px solid #8fc4ff;
+  outline-offset: 2px;
+}
+
+.roles-stage .campo input:user-invalid,
+.roles-stage .campo textarea:user-invalid {
+  border-color: var(--rl-danger);
+  background: rgba(2, 8, 20, 0.42);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
+  animation: none;
+}
+
+.roles-stage .campo input:user-invalid:focus,
+.roles-stage .campo textarea:user-invalid:focus {
+  border-color: var(--rl-danger);
+  background: #050d1d;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.18);
+}
+
+.roles-stage .campo input:-webkit-autofill,
+.roles-stage .campo input:-webkit-autofill:hover,
+.roles-stage .campo input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f1f5f9;
+  -webkit-box-shadow: 0 0 0 40px #050d1d inset;
+  box-shadow: 0 0 0 40px #050d1d inset;
+  transition: background-color 600000s 0s, color 600000s 0s;
 }
 
 .roles-stage .campo textarea {
@@ -291,28 +491,60 @@
 
 .roles-stage .lista-permisos {
   margin: 10px 0 20px 20px;
-  color: #4b5563;
+  color: var(--rl-text-2);
   font-size: 14px;
+}
+
+.roles-stage .lista-permisos li::marker {
+  color: var(--lime);
 }
 
 .roles-stage .botones-form input[type="submit"],
 .roles-stage .botones-form input[type="reset"] {
   margin-right: 10px;
   padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .2s ease, color .18s ease;
 }
 
+/* Enviar: el botón del login (degradado azul → lima). */
 .roles-stage .btn-enviar {
-  background-color: #3b82f6;
+  border: 0;
+  background: var(--rl-btn);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.35);
+}
+
+.roles-stage .btn-enviar:hover {
+  box-shadow: var(--shadow-btn-hover);
+}
+
+/* Reiniciar: el secundario del sistema (vidrio con filo). */
+.roles-stage .btn-reiniciar {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--rl-text);
+}
+
+.roles-stage .btn-reiniciar:hover {
+  border-color: var(--lime);
+  background-color: rgba(140, 198, 63, 0.12);
   color: #fff;
 }
 
-.roles-stage .btn-reiniciar {
-  background-color: #e5e7eb;
-  color: #1f2937;
+.roles-stage .btn-enviar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.roles-stage .btn-reiniciar:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 /* Confirmación: aparece al enviar (destino #rol-solicitado), sin JavaScript. */
@@ -320,10 +552,11 @@
   display: none;
   margin: 16px 0 0;
   padding: 12px 16px;
-  border-radius: 8px;
-  background-color: #dcfce7;
-  color: #166534;
-  font-weight: bold;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 10px;
+  background-color: rgba(74, 222, 128, 0.12);
+  color: #86efac;
+  font-weight: 700;
 }
 
 .roles-stage .confirmacion:target {
@@ -333,8 +566,8 @@
 /* ---------- Pie del módulo ---------- */
 .roles-stage .roles-footer {
   padding: 20px;
-  border-top: 1px solid #e5e7eb;
-  color: #6b7280;
+  border-top: 1px solid var(--rl-hairline);
+  color: var(--rl-muted);
   font-size: 14px;
   text-align: center;
 }
@@ -345,7 +578,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    padding: 15px 20px;
+    padding: 15px 20px 15px 30px;
   }
 
   .roles-stage .roles-nav ul {
@@ -379,5 +612,35 @@
 
   .roles-stage .botones-filtro a {
     margin: 0 8px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roles-stage .roles-nav a,
+  .roles-stage .botones-filtro a,
+  .roles-stage .tarjeta-rol,
+  .roles-stage .campo input,
+  .roles-stage .campo textarea,
+  .roles-stage .botones-form input {
+    transition: none;
+  }
+
+  .roles-stage .campo input:focus,
+  .roles-stage .campo textarea:focus {
+    animation: none;
+  }
+
+  .roles-stage .tarjeta-rol:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .roles-stage .icono-escudo {
+    filter: none;
+  }
+
+  .roles-stage .barra-relleno {
+    forced-color-adjust: none;
   }
 }
