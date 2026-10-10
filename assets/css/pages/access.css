@@ -9,6 +9,13 @@
    solo tiene esta página. Los nombres .acc-* no coinciden con las reglas antiguas .access-* de
    core/responsive.css, que así no se cuelan aquí.
 
+   Tema «Noche del Pacífico» (el del sitio entero, ver docs/ARQUITECTURA.md): esta página usa la
+   cabecera, el pie, los botones (.button / .button-secondary), el antetítulo, el acento
+   (.vc-accent), el número de paso (.vc-num) y la lista con check (.vc-checks) del sistema, con
+   sus tokens (core/tokens.css). Lo propio de Acceso es el escenario: el cielo detrás de toda la
+   primera pantalla y el marco de luz completo de sus tarjetas (corchetes que recorren el borde,
+   chispas y la celebración del login), más rico que el .vc-glass genérico.
+
    Contraste medido sobre el peor fotograma del cielo (61 fotos en 30 s, subtormenta incluida;
    píxel más claro detrás de cada línea, ES y EN, 1366 × 900 y 390 × 844): títulos blancos
    ≥ 15:1, grises ≥ 8:1, acento del título ≥ 6.4:1 y el botón del login 4.7:1. Sin WebGL, igual
@@ -16,79 +23,21 @@
    ===================================================================== */
 
 .access-shell {
-  /* Colores del logo (los mismos del login): azul eléctrico y verde lima. */
-  --silk-a: #1f86ff;
-  --silk-b: #8cc63f;
-  --silk-c: #39d6cf;
-  --acc-night: #030914;
-  --acc-link: #8fc4ff;
-  --acc-text: #e2e8f0;
+  /* Colores del logo (los mismos del login), desde los tokens del sistema. */
+  --silk-a: var(--blue);
+  --silk-b: var(--lime);
+  --silk-c: var(--teal);
+  --acc-night: var(--night-950);
+  --acc-link: var(--link);
+  --acc-text: var(--text);
+  /* Grises propios de las tarjetas, medidos sobre el peor fotograma del cielo (ver arriba). */
   --acc-muted: #b6c3d3;
   --acc-soft: #a3b1c2;
-  --acc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  /* El verde entra después del texto: hasta el 80 % el blanco del botón tiene ≥ 4.5:1. */
-  --acc-btn: linear-gradient(100deg, #0a55c9 0%, #0d68e6 66%, #0f6ef0 80%, #1a9be0 90%, #6cc23f 100%);
-
-  color: var(--acc-text);
-  background: var(--acc-night);
-  /* Siempre de noche: barras de desplazamiento y controles del navegador también. */
-  color-scheme: dark;
+  --acc-ease: var(--ease-out);
 }
 
-/* ---- Cabecera oscura de vidrio (solo en esta página) ----
-   Mismo marcado y navegación que el resto del sitio; deja ver el cielo al desplazarse. */
-.access-shell .site-header--dark {
-  background: rgba(3, 9, 20, 0.7);
-  border-bottom-color: rgba(148, 163, 184, 0.14);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-}
-
-.access-shell .site-header--dark .nav-link {
-  color: var(--acc-muted);
-}
-
-.access-shell .site-header--dark .nav-link:hover,
-.access-shell .site-header--dark .nav-link.active,
-.access-shell .site-header--dark .nav-link:focus-visible {
-  color: #f8fafc;
-}
-
-.access-shell .site-header--dark .nav-link:focus-visible {
-  outline: 2px solid var(--acc-link);
-  outline-offset: 6px;
-}
-
-.access-shell .site-header--dark .button-small {
-  color: #f1f5f9;
-  background: rgba(31, 134, 255, 0.16);
-  border-color: rgba(143, 196, 255, 0.42);
-}
-
-.access-shell .site-header--dark .button-small:hover {
-  color: #fff;
-  background: var(--silk-a);
-  border-color: var(--silk-a);
-}
-
-.access-shell .skip-link {
-  border: 1px solid rgba(143, 196, 255, 0.5);
-}
-
-/* La cabecera fija no tapa lo que recibe el foco con el teclado ni el destino de un enlace
-   (#ya-tengo-acceso). Solo en esta página (en móvil la cabecera no es fija: ver abajo). */
-html:has(> body.access-shell) {
-  scroll-padding-top: 96px;
-}
-
-/* Foco visible en toda la página: blanco sobre la noche. */
-.access-shell .button:focus-visible,
-.access-shell .brand:focus-visible,
-.access-shell .site-footer a:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
+/* La cabecera (oscura de vidrio), el enlace de salto, el margen para la cabecera fija
+   (scroll-padding) y el foco visible son los del sistema: components/header.css y core/base.css. */
 
 /* ---- El escenario: el cielo detrás de todo el contenido ---- */
 /* El cielo ocupa la primera pantalla (como el login) y se funde con la noche hacia abajo: así el
@@ -271,33 +220,14 @@ html:has(> body.access-shell) {
   pointer-events: none;
 }
 
+/* El antetítulo (.eyebrow), el h1 y su acento (.vc-accent, ≥ 4.5:1 sobre el cielo calmado) son
+   los del sistema (content.css, base.css); aquí, solo la entrada escalonada. */
 .access-shell .acc-hero .eyebrow {
-  color: #b9dc89;
   animation: acc-rise-in 0.7s var(--acc-ease) both;
 }
 
-.access-shell .acc-hero .eyebrow > span:first-child {
-  background: linear-gradient(90deg, var(--silk-a), var(--silk-b));
-}
-
 .access-shell .acc-hero h1 {
-  margin-bottom: 22px;
-  color: #f8fafc;
-  max-width: 780px;
-  font-size: clamp(2.5rem, 4.7vw, 4.15rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
   animation: acc-rise-in 0.7s var(--acc-ease) 0.08s both;
-}
-
-/* El acento del título, con el degradado del logo (aclarado: ≥ 4.5:1 sobre el cielo calmado). */
-.access-shell .acc-accent {
-  background: linear-gradient(90deg, #5aa9ff, #a9d56d);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .access-shell .acc-hero-text {
@@ -373,7 +303,9 @@ html:has(> body.access-shell) {
   backdrop-filter: blur(22px) saturate(150%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-  transition: border-color 0.4s ease;
+  /* Sin transition de border-color: el borde sigue a --storm, que el cielo ya cambia poco a poco,
+     y una transición se relanzaba en cada paso de la subtormenta (estilo + repintado del
+     escenario entero en cada fotograma, medido). El fundido queda solo para :target (abajo). */
 }
 
 /* Con la subtormenta (--storm, 0..1, lo escribe el cielo) el borde vira hacia el azul. */
@@ -394,6 +326,12 @@ html:has(> body.access-shell) {
 /* El destino de «Ya tengo acceso» (botón de la cabecera): sus esquinas se encienden. */
 .access-shell .acc-card:target {
   --storm: 1;
+}
+
+/* Al llegar por el enlace el borde vira al azul con un fundido (aquí --storm es fijo: el cielo no
+   relanza esta transición). */
+.access-shell .acc-card:target .acc-surface {
+  transition: border-color 0.4s ease;
 }
 
 /* Línea brillante sobre cada corte y un pequeño corchete, como en una pieza de metal. */
@@ -677,26 +615,12 @@ html:has(> body.access-shell) {
   --storm: 1;
 }
 
-/* ---- Contenido de las tarjetas ---- */
-.access-shell .acc-num {
+/* ---- Contenido de las tarjetas ----
+   Número de paso: .vc-num (y .vc-num--lime en «Ya tengo acceso»), de content.css; aquí solo
+   el aire bajo él, que crece con la tarjeta. */
+.access-shell .acc-card .vc-num {
   display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
   margin-bottom: clamp(22px, 2.6vw, 30px);
-  color: #cfe4ff;
-  background: rgba(31, 134, 255, 0.16);
-  border: 1px solid rgba(143, 196, 255, 0.28);
-  border-radius: 13px;
-  font-size: 0.78rem;
-  font-weight: 850;
-  letter-spacing: 0.04em;
-}
-
-.access-shell .acc-card--login .acc-num {
-  color: #e3f3cf;
-  background: rgba(140, 198, 63, 0.16);
-  border-color: rgba(185, 220, 137, 0.32);
 }
 
 .access-shell .acc-card .mini-label {
@@ -705,12 +629,12 @@ html:has(> body.access-shell) {
 }
 
 .access-shell .acc-card--login .mini-label {
-  color: #b9dc89;
+  color: var(--lime-soft);
 }
 
 .access-shell .acc-card h2 {
   margin: 8px 0 14px;
-  color: #f8fafc;
+  color: var(--text-strong);
   font-size: clamp(1.7rem, 2.8vw, 2.4rem);
   font-weight: 780;
   letter-spacing: -0.03em;
@@ -721,24 +645,13 @@ html:has(> body.access-shell) {
   color: var(--acc-muted);
 }
 
-.access-shell .acc-checks {
+/* La lista con check lima es .vc-checks (content.css); aquí, su aire dentro de la tarjeta. */
+.access-shell .acc-card .vc-checks {
   margin: 24px 0 30px;
-  padding: 0;
-  list-style: none;
 }
 
-.access-shell .acc-checks li {
-  padding: 10px 0;
-  color: #d3dce7;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+.access-shell .acc-card .vc-checks li {
   font-size: 0.86rem;
-}
-
-.access-shell .acc-checks li::before {
-  margin-right: 10px;
-  color: var(--silk-b);
-  content: "✓";
-  font-weight: 900;
 }
 
 .access-shell .acc-note {
@@ -773,73 +686,13 @@ html:has(> body.access-shell) {
   line-height: 1.55;
 }
 
-/* ---- Botones ---- */
-/* El único brillante: el del login oficial (el degradado del botón «Iniciar sesión»). */
+/* ---- Botones ----
+   Son los del sistema (components/buttons.css): «Abrir login oficial» es el primario .button
+   (el degradado de «Iniciar sesión», su filo de luz que se aviva con --storm y el destello al
+   pasar) y los demás, .button-secondary (vidrio con filo y flecha lima). .acc-btn-aurora queda
+   como gancho de acceso.js (la celebración) y para el ancho mínimo. */
 .access-shell .acc-btn-aurora {
-  position: relative;
   min-width: 240px;
-  overflow: hidden;
-  color: #ffffff;
-  background: var(--acc-btn);
-  border: 0;
-  border-radius: 12px;
-  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.35);
-  box-shadow: 0 12px 30px rgba(15, 110, 240, 0.32);
-}
-
-/* Filo de luz de 1 px que se aviva con la subtormenta. */
-.access-shell .acc-btn-aurora::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.08) 68%, rgba(255, 255, 255, 0.45));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: calc(0.4 + var(--storm, 0) * 0.6);
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-/* Destello que cruza el botón al pasar el ratón. */
-.access-shell .acc-btn-aurora::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-120%);
-  pointer-events: none;
-}
-
-.access-shell .acc-btn-aurora:hover {
-  color: #ffffff;
-  background: var(--acc-btn);
-  box-shadow: 0 16px 38px rgba(15, 110, 240, 0.42);
-}
-
-.access-shell .acc-btn-aurora:hover::after {
-  transform: translateX(120%);
-  transition: transform 0.9s ease;
-}
-
-/* Secundarios: vidrio con filo, como «Probar la demostración» del login. */
-.access-shell .acc-btn-glass {
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  border-radius: 12px;
-}
-
-.access-shell .acc-btn-glass > span[aria-hidden] {
-  color: var(--silk-b);
-}
-
-.access-shell .acc-btn-glass:hover {
-  color: #ffffff;
-  background: rgba(140, 198, 63, 0.12);
-  border-color: var(--silk-b);
 }
 
 /* ---- Demostración: una franja de vidrio con el botón a la derecha ---- */
@@ -866,11 +719,651 @@ html:has(> body.access-shell) {
   line-height: 1.6;
 }
 
-/* ---- Pie: continúa la noche ---- */
-.access-shell .site-footer {
-  background: linear-gradient(180deg, #030914, var(--navy-950) 140px);
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+/* =====================================================================
+   PANTALLA DE CARGA de «Abrir login oficial» (.acc-launch, la mueve acceso.js)
+   El login se abre en esta misma pestaña; mientras llega, la tarjeta del login con su PULSO DE
+   AURORA (login-pulse.scss del aplicativo): la máquina expendedora del logo dentro de sus dos
+   arcos (azul por fuera, lima por dentro) que giran como cometas, el halo y las ondas que
+   respiran, un producto que cae a la bandeja en cada respiración y los corchetes que laten. El
+   ciclo es --breath = 2.4 s, el mismo con el que respira el cielo cargado (charge).
+
+   Rendimiento: solo se animan transform y opacity (compositor). La noche de la capa es un
+   degradado quieto, SIN backdrop-filter (el cielo vivo sigue detrás y no se recalcula ningún
+   desenfoque por fotograma); las máscaras y el desenfoque de los arcos son fijos: gira la capa.
+   Contraste (medido sobre el peor fotograma del cielo y sobre las tarjetas): ver docs.
+   ===================================================================== */
+.access-shell .acc-launch {
+  /* Los tonos del pulso con el acento del logo (Pacífico), calculados como en login-pulse.scss. */
+  --breath: 2.4s;
+  --pulse-a: var(--blue);
+  --pulse-b: var(--lime);
+  --pulse-c: var(--teal);
+  --pulse-a-tail: rgba(31, 134, 255, 0.4);
+  --pulse-b-tail: rgba(140, 198, 63, 0.4);
+  --pulse-glow-a: rgba(31, 134, 255, 0.34);
+  --pulse-glow-c: rgba(57, 214, 207, 0.12);
+  --pulse-screen: rgba(57, 214, 207, 0.7);
+  --pulse-head-a: #88e6e2;
+  --pulse-head-b: #cbe5a9;
+  --pulse-frame: #62aaff;
+  --pulse-b-70: rgba(140, 198, 63, 0.7);
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--text);
+  text-align: center;
 }
+
+.access-shell .acc-launch[hidden] {
+  display: none;
+}
+
+/* Preparada (al acercarse al botón, acceso.js): maquetada pero sin pintar, sin puntero y fuera
+   del árbol de accesibilidad. Al abrirse (.is-open) se ve. */
+.access-shell .acc-launch.is-primed:not(.is-open) {
+  visibility: hidden;
+}
+
+/* La noche por encima de la página: más cerrada en el centro (detrás de la tarjeta) y abierta
+   arriba, donde se adivina la aurora viva que celebra. Quieta: solo entra fundiéndose. */
+.access-shell .acc-launch::before,
+.access-shell .acc-launch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.access-shell .acc-launch::before {
+  background:
+    radial-gradient(50% 46% at 50% 50%, rgba(3, 9, 20, 0.7), rgba(3, 9, 20, 0) 100%),
+    radial-gradient(48% 34% at 16% 0%, rgba(140, 198, 63, 0.1), transparent 72%),
+    radial-gradient(44% 34% at 50% 0%, rgba(57, 214, 207, 0.09), transparent 72%),
+    radial-gradient(52% 38% at 86% 0%, rgba(31, 134, 255, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(3, 9, 20, 0.82) 0%, rgba(3, 9, 20, 0.9) 45%, rgba(3, 9, 20, 0.95) 100%);
+}
+
+/* Unas estrellas quietas (una baldosa de puntos) y la línea de neón del horizonte abajo. */
+.access-shell .acc-launch::after {
+  background:
+    linear-gradient(90deg, transparent, rgba(57, 214, 207, 0.55) 50%, transparent) 50% 86% / 100% 1px no-repeat,
+    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 131px 87px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 211px 19px, rgba(207, 228, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 77px 163px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.6px 1.6px at 263px 131px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: auto, 290px 240px, 290px 240px, 290px 240px, 290px 240px, 290px 240px;
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.4) 60%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.4) 60%, transparent 88%);
+  opacity: 0.55;
+}
+
+/* ---- La tarjeta del login (vidrio sin desenfoque, dos esquinas cortadas) ---- */
+.access-shell .acc-launch-card {
+  --cut: 30px;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  width: min(400px, 100%);
+  padding: 46px 28px 34px;
+  outline: none;
+}
+
+/* El foco del diálogo no rodea la tarjeta: se dibuja un anillo alrededor del halo (abajo). */
+.access-shell .acc-launch-card:focus-visible {
+  outline: none;
+}
+
+/* La superficie: el vidrio del login, casi opaco (sobre él va el texto). */
+.access-shell .acc-launch-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background:
+    radial-gradient(90% 55% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
+    radial-gradient(80% 45% at 0% 100%, rgba(31, 134, 255, 0.05), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
+    rgba(7, 16, 33, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+/* Su sombra, fuera del recorte. */
+.access-shell .acc-launch-card::after {
+  content: "";
+  position: absolute;
+  inset: 22px 12px -14px;
+  z-index: -2;
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.6);
+  filter: blur(30px);
+}
+
+/* Las esquinas: la línea de luz sobre el corte y el corchete (lima arriba, azul abajo, como en
+   el login), que late con el pulso; al abrirse, de cada una sale una onda. */
+.access-shell .acc-launch-corner {
+  position: absolute;
+  z-index: 3;
+  width: var(--cut);
+  height: var(--cut);
+  background: linear-gradient(to top left, transparent calc(50% - 1px), var(--pulse-a) 50%, transparent calc(50% + 1px));
+  filter: drop-shadow(0 0 2px var(--pulse-a)) drop-shadow(0 0 8px rgba(31, 134, 255, 0.6));
+  pointer-events: none;
+}
+
+.access-shell .acc-launch-corner--tl {
+  top: 0;
+  left: 0;
+}
+
+.access-shell .acc-launch-corner--br {
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top left, transparent calc(50% - 1px), var(--pulse-b) 50%, transparent calc(50% + 1px));
+  filter: drop-shadow(0 0 2px var(--pulse-b)) drop-shadow(0 0 8px rgba(140, 198, 63, 0.6));
+}
+
+.access-shell .acc-launch-corner::after,
+.access-shell .acc-launch-corner::before {
+  content: "";
+  position: absolute;
+}
+
+/* El corchete. */
+.access-shell .acc-launch-corner::after {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--pulse-b);
+}
+
+.access-shell .acc-launch-corner--tl::after {
+  top: -9px;
+  left: -9px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.access-shell .acc-launch-corner--br::after {
+  right: -9px;
+  bottom: -9px;
+  border-top: 0;
+  border-left: 0;
+  border-color: var(--pulse-a);
+}
+
+/* La onda de la esquina. */
+.access-shell .acc-launch-corner::before {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--pulse-a);
+  opacity: 0;
+}
+
+.access-shell .acc-launch-corner--tl::before {
+  top: -12px;
+  left: -12px;
+}
+
+.access-shell .acc-launch-corner--br::before {
+  right: -12px;
+  bottom: -12px;
+  color: var(--pulse-b);
+}
+
+/* ---- El pulso ---- */
+.access-shell .acc-pulse {
+  --stage: 184px;
+
+  position: relative;
+  width: var(--stage);
+  height: var(--stage);
+}
+
+.access-shell .acc-pulse > *,
+.access-shell .acc-pulse-core > *,
+.access-shell .acc-pulse-waves > i {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Velo oscuro tras el halo. */
+.access-shell .acc-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: radial-gradient(closest-side, rgba(5, 12, 27, 0.8), rgba(5, 12, 27, 0.45) 55%, transparent);
+}
+
+/* Foco a la vista (teclado): un anillo turquesa alrededor del halo (≥ 7:1 sobre la tarjeta). */
+.access-shell .acc-launch-card:focus-visible .acc-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--pulse-c), 0 0 0 5px rgba(5, 12, 27, 0.8);
+}
+
+.access-shell .acc-pulse-core,
+.access-shell .acc-pulse-waves {
+  inset: 0;
+}
+
+/* Resplandor de aurora detrás del emblema: respira. */
+.access-shell .acc-pulse-glow {
+  inset: -42%;
+  background: radial-gradient(closest-side, var(--pulse-glow-a), var(--pulse-glow-c) 55%, transparent 76%);
+  opacity: 0.55;
+  transform: scale(0.9);
+}
+
+/* Ondas concéntricas: nacen dentro de los arcos y se abren por el vidrio de la tarjeta. */
+.access-shell .acc-pulse-waves > i {
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border: 1.5px solid currentColor;
+  box-shadow: 0 0 14px -2px currentColor, inset 0 0 14px -2px currentColor;
+  color: var(--pulse-a);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.access-shell .acc-pulse-waves > i:nth-child(2) {
+  color: var(--pulse-c);
+}
+
+.access-shell .acc-pulse-waves > i:nth-child(3) {
+  color: var(--pulse-b);
+}
+
+/* Los dos arcos del logo como cometas de aurora: la cabeza, casi blanca, va delante. */
+.access-shell .acc-pulse-track,
+.access-shell .acc-pulse-orbit {
+  inset: 10%;
+}
+
+.access-shell .acc-pulse-track {
+  border: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.access-shell .acc-pulse-orbit > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0turn, var(--pulse-a-tail) 0.12turn, var(--pulse-a) 0.34turn, var(--pulse-head-a) 0.405turn, transparent 0.41turn);
+}
+
+/* El arco lima, media vuelta por detrás (la pose del logo) y un poco más adentro. */
+.access-shell .acc-pulse-orbit--inner {
+  inset: 16.5%;
+  transform: rotate(0.5turn);
+}
+
+.access-shell .acc-pulse-orbit--inner > i {
+  background: conic-gradient(transparent 0turn, var(--pulse-b-tail) 0.12turn, var(--pulse-b) 0.34turn, var(--pulse-head-b) 0.405turn, transparent 0.41turn);
+}
+
+.access-shell .acc-arc {
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
+}
+
+.access-shell .acc-arc--glow {
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 8px), #000 calc(100% - 1px), transparent);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 8px), #000 calc(100% - 1px), transparent);
+  filter: blur(7px);
+}
+
+/* El emblema: la máquina expendedora del logo, en líneas. */
+.access-shell .acc-pm {
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 64px;
+  margin: -32px 0 0 -23px;
+  border: 2px solid var(--pulse-frame);
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 0 18px -6px var(--pulse-a), inset 0 0 10px -6px var(--pulse-a);
+}
+
+.access-shell .acc-pm-window {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2px;
+  width: 25px;
+  height: 39px;
+  padding: 2.5px;
+  border: 1px solid rgba(226, 232, 240, 0.26);
+  border-radius: 2.5px;
+}
+
+.access-shell .acc-pm-window i {
+  border-radius: 2px 2px 1px 1px;
+  background: var(--pulse-b);
+  opacity: 0.3;
+}
+
+.access-shell .acc-pm-window i:nth-child(3n + 2) {
+  background: var(--pulse-c);
+}
+
+.access-shell .acc-pm-window i:nth-child(3n + 3) {
+  background: var(--pulse-a);
+}
+
+.access-shell .acc-pm-screen {
+  position: absolute;
+  top: 4px;
+  right: 3.5px;
+  width: 7px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--pulse-screen);
+}
+
+.access-shell .acc-pm-keys {
+  position: absolute;
+  top: 13px;
+  right: 4px;
+  width: 6px;
+  height: 12px;
+  background: radial-gradient(circle, rgba(226, 232, 240, 0.55) 0.9px, transparent 1.2px) 0 0 / 3px 3px;
+}
+
+.access-shell .acc-pm-tray {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 25px;
+  height: 8px;
+  border: 1px solid rgba(226, 232, 240, 0.32);
+  border-radius: 2px;
+}
+
+/* Se ilumina al recibir el producto. */
+.access-shell .acc-pm-tray::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  background: var(--pulse-b);
+  opacity: 0;
+}
+
+/* El producto que cae: sale de la fila de abajo (columna lima) y rebota en la bandeja. */
+.access-shell .acc-pm-drop {
+  position: absolute;
+  top: 34px;
+  left: 7px;
+  width: 6px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--pulse-b);
+  box-shadow: 0 0 6px var(--pulse-b-70);
+  opacity: 0;
+}
+
+/* ---- El texto: la fase (título del diálogo), el aviso de espera y los segundos ---- */
+.access-shell .acc-launch-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  /* Reservado para el aviso y los segundos: la tarjeta no crece al aparecer. */
+  min-height: 92px;
+  margin-top: 20px;
+}
+
+/* Una placa de noche, fundida por los bordes, detrás de las letras: las ondas del pulso pasan por
+   debajo del texto y no por encima (sin ella, una onda turquesa bajaba el título a 5:1). Quieta;
+   sin desenfoque (máscara). */
+.access-shell .acc-launch-copy::before {
+  content: "";
+  position: absolute;
+  inset: -16px -24px 0;
+  z-index: -1;
+  background: rgba(7, 16, 33, 0.95);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent),
+    linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 16px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent),
+    linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 16px), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.access-shell .acc-launch-title {
+  max-width: 30ch;
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.access-shell .acc-launch-phase {
+  margin: 0;
+}
+
+.access-shell .acc-launch-slow {
+  display: block;
+  max-width: 34ch;
+  color: #b6c3d3;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.access-shell .acc-launch-slow[hidden] {
+  display: none;
+}
+
+.access-shell .acc-launch-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  background: rgba(2, 8, 20, 0.5);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.access-shell .acc-launch-clock[hidden] {
+  display: none;
+}
+
+.access-shell .acc-launch-clock svg {
+  width: 13px;
+  height: 13px;
+  color: var(--pulse-c);
+}
+
+/* ---- La luz del botón que vuela al pulso (la mueve acceso.js con WAAPI) ---- */
+.access-shell .acc-launch-morph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.access-shell .acc-launch-morph i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.access-shell .acc-morph-rect {
+  border-radius: var(--radius-control);
+  background: var(--btn-gradient);
+  box-shadow: 0 0 22px var(--pulse-glow-a);
+}
+
+.access-shell .acc-morph-disc {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff, var(--pulse-c) 30%, var(--pulse-a) 56%, var(--pulse-glow-a) 76%, transparent);
+}
+
+/* ---- Abierta: entrada (0.7 s; al terminar, acceso.js navega) y el ciclo del pulso ---- */
+.access-shell .acc-launch.is-open::before,
+.access-shell .acc-launch.is-open::after {
+  animation: acc-launch-fade 0.3s ease-out both;
+}
+
+/* acc-launch-in: su nombre y su duración total (0.12 + 0.58 s = LAUNCH_ENTER_MS) los usa acceso.js. */
+.access-shell .acc-launch.is-open .acc-launch-card {
+  animation: acc-launch-in 0.58s var(--ease-out) 0.12s both;
+}
+
+.access-shell .acc-launch.is-open .acc-launch-title {
+  animation: acc-launch-copy-in 0.5s var(--ease-out) 0.3s both;
+}
+
+.access-shell .acc-launch.is-slow .acc-launch-slow,
+.access-shell .acc-launch.is-slow .acc-launch-clock {
+  animation: acc-launch-copy-in 0.5s var(--ease-out) both;
+}
+
+.access-shell .acc-launch.is-open .acc-launch-corner::before {
+  animation: acc-corner-ping 0.75s ease-out 0.45s both;
+}
+
+.access-shell .acc-launch.is-open .acc-launch-corner--tl::after {
+  animation: acc-launch-bracket-tl var(--breath) ease-in-out 0.7s infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-launch-corner--br::after {
+  animation: acc-launch-bracket-br var(--breath) ease-in-out 0.7s infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-glow {
+  animation: acc-pulse-glow var(--breath) ease-in-out infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-core {
+  animation: acc-pulse-core var(--breath) ease-in-out infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-waves > i {
+  animation: acc-pulse-wave var(--breath) cubic-bezier(0.2, 0.55, 0.35, 1) infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-waves > i:nth-child(2) {
+  animation-delay: calc(var(--breath) / -3);
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-waves > i:nth-child(3) {
+  animation-delay: calc(var(--breath) / -1.5);
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-orbit--outer {
+  animation: acc-pulse-spin calc(var(--breath) / 2) linear infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pulse-orbit--inner {
+  animation: acc-pulse-spin-half calc(var(--breath) / 2) linear infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pm-window i {
+  animation: acc-pulse-slot var(--breath) ease-in-out infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pm-window i:nth-child(n + 4) {
+  animation-delay: -0.15s;
+}
+
+.access-shell .acc-launch.is-open .acc-pm-window i:nth-child(n + 7) {
+  animation-delay: -0.3s;
+}
+
+.access-shell .acc-launch.is-open .acc-pm-window i:nth-child(n + 10) {
+  animation-delay: -0.45s;
+}
+
+/* Cae al 67 % del ciclo: justo cuando nace la onda turquesa. */
+.access-shell .acc-launch.is-open .acc-pm-drop {
+  animation: acc-pulse-drop var(--breath) linear infinite;
+}
+
+.access-shell .acc-launch.is-open .acc-pm-tray::after {
+  animation: acc-pulse-tray var(--breath) ease-out infinite;
+}
+
+/* Pantallas bajas (móvil apaisado): el pulso más pequeño para que la tarjeta quepa entera. */
+@media (max-height: 520px) {
+  .access-shell .acc-launch-card {
+    padding: 28px 24px 20px;
+  }
+
+  .access-shell .acc-pulse {
+    --stage: 132px;
+  }
+
+  .access-shell .acc-launch-copy {
+    min-height: 84px;
+    margin-top: 12px;
+  }
+}
+
+/* Sin transparencias (macOS/iOS «Reducir transparencia»): la noche de la capa, opaca. */
+@media (prefers-reduced-transparency: reduce) {
+  .access-shell .acc-launch::before {
+    background: var(--night-950);
+  }
+}
+
+/* Alto contraste del sistema: fondo y borde del sistema; lo decorativo sobra. */
+@media (forced-colors: active) {
+  .access-shell .acc-launch::before {
+    background: Canvas;
+  }
+
+  .access-shell .acc-launch::after,
+  .access-shell .acc-launch-corner,
+  .access-shell .acc-launch-morph {
+    display: none;
+  }
+
+  .access-shell .acc-launch-card::before {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}
+
+/* ---- Pie: el del sistema (components/footer.css), con la línea de neón del horizonte ---- */
 
 /* ---- Responsive ---- */
 @media (max-width: 1023px) {
@@ -879,20 +1372,23 @@ html:has(> body.access-shell) {
     --acc-horizon: 70%;
   }
 
-  /* El vidrio con menos desenfoque (el móvil lo recalcula en cada fotograma) y algo más opaco. */
+  /* Sobre el cielo vivo en tableta y móvil: vidrio sin desenfoque y más opaco (--glass-fill-strong),
+     como .vc-glass en glass.css. Con desenfoque, el compositor lo recalculaba en cada fotograma del
+     cielo (30 por segundo en el móvil) sobre tres tarjetas casi del ancho de la pantalla; el más
+     opaco además sube el contraste del texto. */
   .access-shell .sky-on .acc-surface {
     background:
       linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 40%),
-      rgba(7, 16, 33, 0.74);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    backdrop-filter: blur(12px) saturate(140%);
+      var(--glass-fill-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .access-shell .sky-on .acc-card--login .acc-surface {
     background:
       radial-gradient(90% 60% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
       linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
-      rgba(7, 16, 33, 0.76);
+      var(--glass-fill-strong);
   }
 }
 
@@ -910,10 +1406,6 @@ html:has(> body.access-shell) {
   .access-shell .acc-demo {
     grid-template-columns: 1fr;
     gap: 22px;
-  }
-
-  html:has(> body.access-shell) {
-    scroll-padding-top: 0;
   }
 }
 
@@ -937,11 +1429,25 @@ html:has(> body.access-shell) {
   }
 }
 
-/* Alto contraste del sistema: el acento del título vuelve a texto normal. */
-@media (forced-colors: active) {
-  .access-shell .acc-accent {
-    background: none;
-    color: CanvasText;
+@media (max-width: 480px) {
+  .access-shell .acc-launch-card {
+    --cut: 22px;
+
+    padding: 40px 20px 28px;
+  }
+
+  .access-shell .acc-pulse {
+    --stage: 160px;
+  }
+
+  .access-shell .acc-launch-copy::before {
+    inset: -16px -16px 0;
+  }
+
+  .access-shell .acc-pulse-waves > i {
+    width: 270px;
+    height: 270px;
+    margin: -135px 0 0 -135px;
   }
 }
 
@@ -958,16 +1464,66 @@ html:has(> body.access-shell) {
   }
 
   .access-shell .acc-frame,
-  .access-shell .acc-ping,
-  .access-shell .acc-btn-aurora::after {
+  .access-shell .acc-ping {
     display: none;
   }
 
   .access-shell .acc-surface,
+  .access-shell .acc-card:target .acc-surface,
   .access-shell .acc-corner,
-  .access-shell .acc-sea,
-  .access-shell .acc-btn-aurora::before {
+  .access-shell .acc-sea {
     transition: none;
+  }
+}
+
+/* Menos movimiento en la pantalla de carga: sin vuelo, entrada, ondas, giros, latidos ni caída
+   (acceso.js navega en el acto). Aparece con un fundido corto y los arcos quedan quietos en la
+   pose del logo con un parpadeo suave de opacidad: se nota que sigue viva. */
+@media (prefers-reduced-motion: reduce) {
+  .access-shell .acc-launch-morph,
+  .access-shell .acc-pulse-waves,
+  .access-shell .acc-pm-drop,
+  .access-shell .acc-launch-corner::before {
+    display: none;
+  }
+
+  .access-shell .acc-launch.is-open .acc-launch-card,
+  .access-shell .acc-launch.is-open::before,
+  .access-shell .acc-launch.is-open::after {
+    animation: acc-launch-fade 0.2s linear both;
+  }
+
+  .access-shell .acc-launch.is-open .acc-launch-title,
+  .access-shell .acc-launch.is-slow .acc-launch-slow,
+  .access-shell .acc-launch.is-slow .acc-launch-clock,
+  .access-shell .acc-launch.is-open .acc-launch-corner::after,
+  .access-shell .acc-launch.is-open .acc-pulse-glow,
+  .access-shell .acc-launch.is-open .acc-pulse-core,
+  .access-shell .acc-launch.is-open .acc-pm-window i,
+  .access-shell .acc-launch.is-open .acc-pm-tray::after {
+    animation: none;
+  }
+
+  .access-shell .acc-pulse-glow {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .access-shell .acc-launch.is-open .acc-pulse-orbit--outer,
+  .access-shell .acc-launch.is-open .acc-pulse-orbit--inner {
+    animation: acc-pulse-soft-blink calc(var(--breath) * 1.5) ease-in-out infinite;
+  }
+
+  .access-shell .acc-pulse-orbit--outer {
+    transform: rotate(0.6turn);
+  }
+
+  .access-shell .acc-pulse-orbit--inner {
+    transform: rotate(0.1turn);
+  }
+
+  .access-shell .acc-pm-window i {
+    opacity: 0.75;
   }
 }
 
@@ -1042,4 +1598,96 @@ html:has(> body.access-shell) {
 @keyframes acc-corner-ping {
   from { opacity: 0.9; transform: scale(0.6); }
   to { opacity: 0; transform: scale(2.2); }
+}
+
+/* ---- La pantalla de carga (los tiempos y la caída, los mismos de login-pulse.scss) ---- */
+@keyframes acc-launch-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes acc-launch-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes acc-launch-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes acc-launch-bracket-tl {
+  0%, 100% { transform: none; }
+  50% { transform: translate(-3px, -3px); }
+}
+
+@keyframes acc-launch-bracket-br {
+  0%, 100% { transform: none; }
+  50% { transform: translate(3px, 3px); }
+}
+
+@keyframes acc-pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes acc-pulse-core {
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes acc-pulse-wave {
+  0% { opacity: 0; transform: scale(0.4); }
+  12% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes acc-pulse-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes acc-pulse-spin-half {
+  from { transform: rotate(0.5turn); }
+  to { transform: rotate(1.5turn); }
+}
+
+@keyframes acc-pulse-slot {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
+}
+
+/* Aparece en su sitio, espera, cae con gravedad, rebota 2 px en la bandeja y se funde. */
+@keyframes acc-pulse-drop {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  12% { opacity: 1; transform: translateY(0) scale(1); }
+  40% { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  67% { opacity: 1; transform: translateY(15px); animation-timing-function: ease-out; }
+  72% { transform: translateY(13px); animation-timing-function: ease-in; }
+  77% { opacity: 1; transform: translateY(15px); }
+  92%, 100% { opacity: 0; transform: translateY(15px); }
+}
+
+@keyframes acc-pulse-tray {
+  0%, 64% { opacity: 0; }
+  70% { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+@keyframes acc-pulse-soft-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }

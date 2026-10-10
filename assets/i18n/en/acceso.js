@@ -31,6 +31,11 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'acceso.login.cta': 'Open the official login',
   'acceso.login.note': 'Your username and password are entered only in the official app.',
 
+  /* Pantalla de carga al abrir el login (acceso.js). {s}: segundos de espera reales. */
+  'acceso.launch.title': 'Opening the official sign-in…',
+  'acceso.launch.slow': 'Connecting to the server…',
+  'acceso.launch.seconds': '{s} s',
+
   /* Demostración */
   'acceso.demo.label': 'No account',
   'acceso.demo.title': 'Try it before you decide',

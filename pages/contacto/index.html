@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#030914">
     <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM." data-i18n-attr="content:contacto.meta.description">
     <title data-i18n="contacto.meta.title">Contacto | VENDINGCOM</title>
     <script src="../../assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=14">
+    <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=15">
     <script src="../../assets/i18n/en/common.js?v=14" defer></script>
     <script src="../../assets/i18n/en/contacto.js?v=14" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
+    <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
+    <script type="module" src="../../assets/js/shared/site-sky.js?v=15"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
@@ -25,11 +30,13 @@
     </header>
 
     <main id="contenido">
-      <section class="contact-section section">
+      <!-- Hero con el cielo del login (site-sky.js): el texto es la zona de calma y el formulario
+           es la tarjeta de vidrio con corchetes, que se cierran cuando llega la luz. -->
+      <section class="contact-section" data-sky aria-labelledby="contacto-titulo">
         <div class="container contact-grid">
-          <div class="contact-copy">
-            <p class="eyebrow" data-i18n="contacto.hero.eyebrow"><span></span> Hablemos del proyecto</p>
-            <h1 data-i18n="contacto.hero.title">Conoce una forma más clara de gestionar el vending.</h1>
+          <div class="contact-copy" data-sky-text>
+            <p class="eyebrow" data-i18n="contacto.hero.eyebrow"><span aria-hidden="true"></span> Hablemos del proyecto</p>
+            <h1 id="contacto-titulo" data-i18n="contacto.hero.title">Conoce una forma más clara de gestionar el vending.</h1>
             <p data-i18n="contacto.hero.text">Completa el formulario para solicitar información sobre la propuesta, sus módulos o la demostración académica.</p>
             <dl class="contact-details">
               <div><dt data-i18n="contacto.details.project">Proyecto</dt><dd data-i18n="contacto.details.projectValue">Sistema web interactivo para la gestión de máquinas expendedoras</dd></div>
@@ -38,28 +45,29 @@
             </dl>
           </div>
 
-          <div class="form-card" id="formulario">
+          <div class="form-card vc-glass vc-glass--accent" id="formulario" data-sky-card>
+            <span class="vc-corners" aria-hidden="true"></span>
             <div class="form-heading"><span class="mini-label" data-i18n="contacto.form.label">Demostración gratuita</span><h2 data-i18n="contacto.form.title">Prueba VENDINGCOM ahora</h2><p data-i18n="contacto.form.text">Déjanos tu nombre y tu correo y te mandamos el acceso al instante. Entras al aplicativo real, sin cuenta y sin compromiso.</p></div>
-            <form action="#confirmacion" method="get">
-              <div class="form-group">
-                <label for="nombre" data-i18n="contacto.form.name">Nombre completo *</label>
+            <form class="vc-form" action="#confirmacion" method="get">
+              <div class="form-group vc-group">
+                <label class="vc-label" for="nombre" data-i18n="contacto.form.name">Nombre completo *</label>
                 <input id="nombre" name="nombre" type="text" placeholder="Ej. María Torres" data-i18n-attr="placeholder:contacto.form.namePlaceholder" autocomplete="name" minlength="3" required>
               </div>
-              <div class="form-group">
-                <label for="correo" data-i18n="contacto.form.email">Correo electrónico *</label>
+              <div class="form-group vc-group">
+                <label class="vc-label" for="correo" data-i18n="contacto.form.email">Correo electrónico *</label>
                 <input id="correo" name="correo" type="email" placeholder="nombre@empresa.com" data-i18n-attr="placeholder:contacto.form.emailPlaceholder" autocomplete="email" required>
-                <small class="field-hint" data-i18n="contacto.form.emailHint">Aquí te llega el enlace para entrar.</small>
+                <small class="field-hint vc-hint" data-i18n="contacto.form.emailHint">Aquí te llega el enlace para entrar.</small>
               </div>
-              <div class="form-group">
-                <label for="telefono" data-i18n="contacto.form.phone">Teléfono</label>
+              <div class="form-group vc-group">
+                <label class="vc-label" for="telefono" data-i18n="contacto.form.phone">Teléfono</label>
                 <input id="telefono" name="telefono" type="tel" placeholder="987654321" autocomplete="tel" pattern="[0-9]{9}" inputmode="numeric">
-                <small class="field-hint" data-i18n="contacto.form.phoneHint">Opcional. Solo si prefieres que te escribamos por WhatsApp.</small>
+                <small class="field-hint vc-hint" data-i18n="contacto.form.phoneHint">Opcional. Solo si prefieres que te escribamos por WhatsApp.</small>
               </div>
-              <div class="form-group form-group-full">
-                <label for="mensaje" data-i18n="contacto.form.message">¿Qué te gustaría ver?</label>
+              <div class="form-group form-group-full vc-group">
+                <label class="vc-label" for="mensaje" data-i18n="contacto.form.message">¿Qué te gustaría ver?</label>
                 <textarea id="mensaje" name="mensaje" rows="3" placeholder="Opcional. Por ejemplo: tengo 12 máquinas de snacks y quiero controlar las recaudaciones." data-i18n-attr="placeholder:contacto.form.messagePlaceholder"></textarea>
               </div>
-              <label class="consent"><input type="checkbox" name="acepta" required><span data-i18n="contacto.form.consent">Acepto que mis datos sean utilizados para enviarme el acceso y contactarme. *</span></label>
+              <label class="consent vc-check"><input type="checkbox" name="acepta" required><span data-i18n="contacto.form.consent">Acepto que mis datos sean utilizados para enviarme el acceso y contactarme. *</span></label>
               <button class="button button-full" type="submit" data-i18n="contacto.form.submit">Enviarme el acceso a la demostración <span aria-hidden="true">→</span></button>
               <p class="form-status" id="estado-envio" role="status" aria-live="polite" hidden></p>
               <p class="form-after" data-i18n="contacto.form.after">¿Ya la probaste y lo quieres para tu negocio? <a href="https://vendingcom-app.onrender.com/planes" target="_blank" rel="noopener" data-i18n="contacto.form.plans">Mira los planes y contrátalo ↗</a></p>
@@ -73,7 +81,7 @@
         </div>
       </section>
 
-      <section class="section section-muted"><div class="container contact-support"><div><span class="mini-label" data-i18n="contacto.steps.label">Respuesta organizada</span><h2 data-i18n="contacto.steps.title">Una consulta, un siguiente paso claro.</h2></div><ul class="plain-list"><li data-i18n="contacto.steps.s1"><strong>01</strong> Recibimos tu solicitud</li><li data-i18n="contacto.steps.s2"><strong>02</strong> Revisamos la necesidad</li><li data-i18n="contacto.steps.s3"><strong>03</strong> Coordinamos la demostración</li></ul></div></section>
+      <section class="section section-muted contact-steps-section"><div class="container contact-support"><div><span class="mini-label" data-i18n="contacto.steps.label">Respuesta organizada</span><h2 data-i18n="contacto.steps.title">Una consulta, un siguiente paso claro.</h2></div><ol class="plain-list contact-steps"><li class="vc-glass vc-glass--sm vc-glass--flat" data-i18n="contacto.steps.s1"><span class="vc-corners" aria-hidden="true"></span><strong>01</strong> Recibimos tu solicitud</li><li class="vc-glass vc-glass--sm vc-glass--flat" data-i18n="contacto.steps.s2"><span class="vc-corners" aria-hidden="true"></span><strong>02</strong> Revisamos la necesidad</li><li class="vc-glass vc-glass--sm vc-glass--flat" data-i18n="contacto.steps.s3"><span class="vc-corners" aria-hidden="true"></span><strong>03</strong> Coordinamos la demostración</li></ol></div></section>
     </main>
 
     <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="../../index.html" data-i18n="common.footer.home">Inicio</a></li><li><a href="../soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="../demo/index.html" data-i18n="common.footer.preview">Vista previa</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>

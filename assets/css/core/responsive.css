@@ -1,4 +1,8 @@
-/* Responsive */
+/* ================================================================
+   Responsive global — cortes de 980, 760 y 520 px.
+   Incluye adaptaciones heredadas de páginas (.hero-grid, .stat-row…) que cada página puede
+   ir moviendo a su propia hoja. Los separadores usan --night-line (tema «Noche del Pacífico»).
+   ================================================================ */
 @media (max-width: 980px) {
   .site-header .button-small {
     display: none;
@@ -26,10 +30,6 @@
 
   .hero-copy {
     max-width: 720px;
-  }
-
-  .dashboard-metrics {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .dashboard-content {
@@ -74,6 +74,7 @@
       padding: 16px 0 14px;
   }
 
+  /* En móvil la cabecera no es fija (y por eso va sin desenfoque, ver header.css). */
   .site-header {
       position: relative;
   }
@@ -136,7 +137,7 @@
 
   .request-step {
       border-right: 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--night-line);
   }
 
   .stat-row {
@@ -147,7 +148,7 @@
   .stat-row div:first-child {
       padding: 18px 0;
       border-right: 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--night-line);
   }
 
   .section-heading {
@@ -207,8 +208,7 @@
       gap: 8px;
   }
 
-  .metric-grid,
-  .dashboard-metrics {
+  .metric-grid {
       grid-template-columns: 1fr;
   }
 
@@ -297,12 +297,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* En móvil la cabecera no es fija: el destino de un ancla no necesita margen. */
+@media (max-width: 760px) {
   html {
-      scroll-behavior: auto;
-  }
-
-  .button {
-      transition: none;
+      scroll-padding-top: 0;
   }
 }

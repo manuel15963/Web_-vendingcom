@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#030914">
     <meta name="description" content="Demostración visual del panel de VENDINGCOM con datos ficticios." data-i18n-attr="content:demo.meta.description">
     <title data-i18n="demo.meta.title">Demostración | VENDINGCOM</title>
     <script src="../../assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
-    <link rel="stylesheet" href="../../assets/css/main.css?v=14">
+    <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=15">
     <script src="../../assets/i18n/en/common.js?v=14" defer></script>
     <script src="../../assets/i18n/en/demo.js?v=14" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
+    <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
+    <script type="module" src="../../assets/js/shared/site-sky.js?v=15"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
@@ -28,16 +33,21 @@
     <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="common.demo.ribbonText">Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
 
     <main id="contenido">
-      <section class="container demo-context" aria-labelledby="titulo-panel">
-        <div>
-          <p class="eyebrow" data-i18n="common.demo.replica"><span></span> Réplica del aplicativo original</p>
-          <h1 id="titulo-panel" data-i18n="demo.context.title">Panel principal</h1>
-          <p data-i18n="demo.context.text">Esta maqueta reproduce el panel real de VENDINGCOM —barra superior, menú lateral, indicadores y actividad— usando únicamente HTML y CSS.</p>
+      <!-- Hero con el cielo del login (site-sky.js); la réplica flota sobre su mar. -->
+      <section class="demo-hero" data-sky aria-labelledby="titulo-panel">
+        <div class="container demo-context">
+          <div data-sky-text>
+            <p class="eyebrow" data-i18n="common.demo.replica"><span aria-hidden="true"></span> Réplica del aplicativo original</p>
+            <h1 id="titulo-panel" data-i18n="demo.context.title">Panel principal</h1>
+            <p data-i18n="demo.context.text">Esta maqueta reproduce el panel real de VENDINGCOM —barra superior, menú lateral, indicadores y actividad— usando únicamente HTML y CSS.</p>
+          </div>
+          <span class="demo-notice" data-i18n="common.demo.notice" data-sky-card>Datos ficticios · Sin conexión al sistema</span>
         </div>
-        <span class="demo-notice" data-i18n="common.demo.notice">Datos ficticios · Sin conexión al sistema</span>
       </section>
 
-      <section class="container" aria-label="Réplica visual del panel principal" data-i18n-attr="aria-label:demo.replica.aria">
+      <section class="container demo-stage" aria-label="Réplica visual del panel principal" data-i18n-attr="aria-label:demo.replica.aria">
+        <div class="demo-frame vc-glass vc-glass--flat">
+        <span class="vc-corners" aria-hidden="true"></span>
         <div class="vd-replica">
           <header class="vd-topbar">
             <span class="vd-brand"><img src="../../assets/images/app-icons/dashboard.svg" alt=""><strong>VendingCom</strong></span>
@@ -128,9 +138,10 @@
           </div>
           <span class="vd-fab" aria-hidden="true">✨</span>
         </div>
+        </div>
       </section>
 
-      <section class="section"><div class="container module-grid"><div class="module-preview module-card"><div><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span></span> Módulo disponible</p><h2 data-i18n="demo.modules.machinesTitle">Explora la gestión de máquinas.</h2><p data-i18n="demo.modules.machinesText">Consulta estados, niveles de llenado y mantenimiento. También puedes revisar el formulario utilizado para registrar una nueva máquina.</p></div><a class="button" href="maquinas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card"><div><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span></span> Módulo disponible</p><h2 data-i18n="demo.modules.customersTitle">Registra un cliente.</h2><p data-i18n="demo.modules.customersText">Empresa, institución o persona: el formulario replica la ventana modal del módulo Clientes del aplicativo, con validación HTML y sin guardar datos.</p></div><a class="button" href="../clientes/cliente.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card"><div><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span></span> Módulo disponible</p><h2 data-i18n="demo.modules.rolesTitle">Administra los roles.</h2><p data-i18n="demo.modules.rolesText">Administrador, Supervisor y Operador: la pantalla replica el módulo de roles y permisos del aplicativo, con sus indicadores, tarjetas y solicitud de nuevo rol.</p></div><a class="button" href="../apartadoRoles/roles.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card"><div><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span></span> Módulo disponible</p><h2 data-i18n="demo.modules.routesTitle">Planifica las rutas.</h2><p data-i18n="demo.modules.routesText">Busca, filtra por estado, crea y edita rutas con su origen, destino y responsable, igual que en el módulo de rutas del aplicativo.</p></div><a class="button" href="rutas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div></div><div class="container access-gate"><div><span class="mini-label" data-i18n="demo.gate.label">Acceso ampliado</span><h2 data-i18n="common.demo.tryFull">¿Quieres probar el sistema completo?</h2><p data-i18n="demo.gate.text">Esta vista es una maqueta de seis pantallas. La demostración abre el aplicativo real, con inventario, rutas, recaudaciones y reportes. Pídela en el formulario y te mandamos el acceso al correo al instante: no hace falta cuenta y nada de lo que hagas se guarda.</p></div><div class="button-row"><a class="button button-light" href="../contacto/index.html#formulario" data-i18n="common.demo.getDemo">Pedir la demostración <span aria-hidden="true">→</span></a></div></div></section>
+      <section class="section"><div class="container module-grid"><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/vending.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.machinesTitle">Explora la gestión de máquinas.</h2><p data-i18n="demo.modules.machinesText">Consulta estados, niveles de llenado y mantenimiento. También puedes revisar el formulario utilizado para registrar una nueva máquina.</p></div><a class="button" href="maquinas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/users.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.customersTitle">Registra un cliente.</h2><p data-i18n="demo.modules.customersText">Empresa, institución o persona: el formulario replica la ventana modal del módulo Clientes del aplicativo, con validación HTML y sin guardar datos.</p></div><a class="button" href="../clientes/cliente.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/roles.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.rolesTitle">Administra los roles.</h2><p data-i18n="demo.modules.rolesText">Administrador, Supervisor y Operador: la pantalla replica el módulo de roles y permisos del aplicativo, con sus indicadores, tarjetas y solicitud de nuevo rol.</p></div><a class="button" href="../apartadoRoles/roles.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/location.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.routesTitle">Planifica las rutas.</h2><p data-i18n="demo.modules.routesText">Busca, filtra por estado, crea y edita rutas con su origen, destino y responsable, igual que en el módulo de rutas del aplicativo.</p></div><a class="button" href="rutas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div></div><div class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="demo.gate.label">Acceso ampliado</span><h2 data-i18n="common.demo.tryFull">¿Quieres probar el sistema completo?</h2><p data-i18n="demo.gate.text">Esta vista es una maqueta de seis pantallas. La demostración abre el aplicativo real, con inventario, rutas, recaudaciones y reportes. Pídela en el formulario y te mandamos el acceso al correo al instante: no hace falta cuenta y nada de lo que hagas se guarda.</p></div><div class="button-row"><a class="button" href="../contacto/index.html#formulario" data-i18n="common.demo.getDemo">Pedir la demostración <span aria-hidden="true">→</span></a></div></div></section>
     </main>
 
     <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="../../index.html" data-i18n="common.footer.home">Inicio</a></li><li><a href="../soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="../contacto/index.html" data-i18n="common.footer.contact">Contacto</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>

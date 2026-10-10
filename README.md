@@ -17,12 +17,16 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 
 - `pages/<feature>/` — una carpeta por página/feature, con `index.html` (= `features/<x>/pages/` de la app).
 - `assets/css/core/` — tokens, base y responsive: la capa transversal (= `core/` de la app).
-- `assets/css/components/` — header y footer reutilizables (= `shared/ui`).
+- `assets/css/components/` — componentes del tema reutilizables (= `shared/ui`): cabecera, pie, botones, vidrio con esquinas cortadas, campos, tablas y el cielo del hero.
 - `assets/css/pages/` — una hoja por página/feature (= el `.scss` de cada feature).
 - `assets/js/core/` — motor de idioma (`i18n.js`) y su arranque (`lang-boot.js`) (= `core/i18n` de la app).
 - `assets/i18n/en/` — diccionarios en inglés: `common.js` y uno por página.
 - `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
 - `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real y reglas del proyecto.
+
+## Tema «Noche del Pacífico»
+
+Todo el sitio tiene la estética del login del aplicativo: noche azul marino con aurora, vidrio con esquinas cortadas, corchetes de luz, el botón azul → lima e Inter. Los tokens viven en `assets/css/core/tokens.css`; los componentes (`.button`, `.vc-glass`, `.vc-corners`, `.vc-form`, `.vc-table`, `.vc-chip`…) en `assets/css/components/`; el cielo WebGL del hero se monta con `data-sky` y `assets/js/shared/site-sky.js` (un solo canvas por página, se pausa fuera de la vista; sin WebGL, respaldo CSS). Muestrario vivo: `docs/tema.html`. Reglas, tokens, contraste medido y marcado: sección *Tema* de `docs/ARQUITECTURA.md`.
 
 ## Idioma
 
@@ -38,7 +42,7 @@ Abre `index.html` en el navegador o inicia un servidor estático en esta carpeta
 
 ## Alcance
 
-- El JavaScript (idioma, formulario de la demostración, módulo de rutas y el cielo de aurora de la página Acceso: `assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS) vive en `assets/js/` y `assets/i18n/`, es propio y no carga librerías externas; sin él, el sitio se ve completo en español.
-- Solo recuerda en el navegador el idioma elegido (localStorage) y las rutas de la demo (sessionStorage); el único envío es el formulario de solicitud al auth-service.
+- El JavaScript (idioma, formulario de la demostración, módulo de rutas, el cielo de aurora de la página Acceso, `assets/js/features/acceso*.js` + `aurora-sky.js`, y el del hero de las demás páginas, `assets/js/shared/site-sky.js`; WebGL, sin él queda el fondo CSS) vive en `assets/js/` y `assets/i18n/`, es propio y no carga librerías externas; sin él, el sitio se ve completo en español.
+- Solo recuerda en el navegador el idioma elegido (localStorage) y las rutas de la demo (sessionStorage); el único envío de datos es el formulario de solicitud al auth-service. Al acercarse a «Abrir login oficial» (página Acceso) se consulta además, una vez y sin datos ni credenciales, el estado del auth-service para despertarlo antes de entrar.
 - No contiene credenciales ni claves de servicios.
 - La demostración no se conecta con producción.
