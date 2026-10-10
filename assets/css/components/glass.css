@@ -1,0 +1,474 @@
+/* =====================================================================
+   VIDRIO CON ESQUINAS CORTADAS y CORCHETES DE LUZ — la tarjeta del login.
+
+   Marcado:
+     <article class="vc-glass">
+       <span class="vc-corners" aria-hidden="true"></span>   ← opcional: los corchetes
+       … contenido …
+     </article>
+
+   .vc-glass            Tarjeta de vidrio: esquinas superior izquierda e inferior derecha
+                        cortadas (clip-path, --cut), borde fino, brillo interior y la sombra
+                        FUERA del recorte (clip-path se come el box-shadow: va en ::before).
+                        La superficie es ::after; el contenido va encima, sin recortar.
+   .vc-glass--accent    Con el velo de aurora lima en su esquina (la tarjeta principal).
+   .vc-glass--sm        Corte pequeño (22 px) y menos relleno: franjas, notas, celdas.
+   .vc-glass--flat      Sin desenfoque (barato): para listas largas de tarjetas.
+   .vc-corners          Corchetes de luz en las dos esquinas cortadas: diagonal azul + corchete
+                        lima arriba a la izquierda, diagonal lima + corchete azul abajo a la
+                        derecha. Reaccionan a --storm (0..1, lo escribe el cielo: halo de neón).
+   .vc-corners.is-closed  Marco cerrado. Dentro de un hero con cielo ([data-sky]) los corchetes
+                        empiezan «abiertos» (tenues) y se cierran cuando la luz del cielo llega
+                        (site-sky.js añade .is-closed y, durante el viaje, .is-closing al
+                        .vc-glass: la luz azul y la lima recorren el borde y se encuentran).
+                        Fuera de un hero con cielo, siempre cerrados. Sin JavaScript, se
+                        cierran solos a los 3.2 s. Con menos movimiento, cerrados desde el inicio.
+
+   Variables: --cut (corte), --glass-pad (relleno), --storm (subtormenta, heredada del hero).
+   Rendimiento: el desenfoque (backdrop-filter) baja a 12 px por debajo de 1024 px y desaparece
+   dentro del cielo vivo en móvil (se sube la opacidad): nada de vidrio grande recalculando el
+   cielo animado en cada fotograma de un teléfono.
+   ===================================================================== */
+.vc-glass {
+  --cut: 30px;
+  --glass-pad: clamp(28px, 3.6vw, 44px);
+
+  position: relative;
+  isolation: isolate;
+  padding: var(--glass-pad);
+  color: var(--text);
+}
+
+/* La sombra, fuera del recorte. */
+.vc-glass::before {
+  content: "";
+  position: absolute;
+  inset: 18px 10px -10px;
+  z-index: -2;
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+/* La superficie de vidrio, recortada. */
+.vc-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-inset);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  /* Sin transition: el borde sigue a --storm, que el cielo ya cambia poco a poco (pasos de 0.03).
+     Una transición aquí se relanzaba en cada paso y dejaba una animación de border-color (hilo
+     principal: estilo + repintado en cada fotograma) corriendo toda la subtormenta, ~16 s de
+     cada ~25 s (medido; ver docs/ARQUITECTURA.md · Rendimiento de animaciones). */
+  pointer-events: none;
+}
+
+/* Con la subtormenta el borde vira hacia el azul. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .vc-glass::after {
+    border-color: color-mix(in srgb, var(--blue) calc(var(--storm, 0) * 40%), var(--glass-border));
+  }
+}
+
+.vc-glass > :first-child:not(.vc-corners),
+.vc-glass > .vc-corners + * {
+  margin-top: 0;
+}
+
+.vc-glass > :last-child {
+  margin-bottom: 0;
+}
+
+.vc-glass--accent::after {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
+    rgba(7, 16, 33, 0.64);
+}
+
+.vc-glass--sm {
+  --cut: 22px;
+  --glass-pad: clamp(20px, 2.6vw, 30px);
+}
+
+.vc-glass--flat::after {
+  background: var(--glass-sheen), rgba(9, 18, 36, 0.86);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---- Los corchetes ----
+   Un solo <span>: ::before es la esquina de arriba a la izquierda y ::after la de abajo a la
+   derecha. Cada una dibuja con fondos (sin más elementos) la diagonal del corte y su corchete en
+   L, que sobresale 9 px de la tarjeta. */
+.vc-corners {
+  --corner-glow: transparent;
+  --corner-o: 9px;                 /* cuánto sobresale el corchete */
+  --corner-arm: 22px;              /* largo de cada brazo del corchete */
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .vc-corners {
+    --corner-glow: color-mix(in srgb, var(--blue) calc(var(--storm, 0) * 100%), transparent);
+  }
+}
+
+.vc-corners::before,
+.vc-corners::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--cut) + var(--corner-o));
+  height: calc(var(--cut) + var(--corner-o));
+  background-repeat: no-repeat;
+  /* Se encienden con la subtormenta: un filo de neón y su halo. */
+  filter:
+    drop-shadow(0 0 calc(var(--storm, 0) * 2px) var(--corner-glow))
+    drop-shadow(0 0 calc(var(--storm, 0) * 10px) var(--corner-glow));
+  opacity: 1;
+  transform-origin: var(--corner-o) var(--corner-o);
+  transition: opacity 500ms ease;
+}
+
+/* Arriba a la izquierda: corchete lima (brazos de 2 px) + diagonal azul. */
+.vc-corners::before {
+  top: calc(var(--corner-o) * -1);
+  left: calc(var(--corner-o) * -1);
+  background-image:
+    linear-gradient(var(--lime), var(--lime)),
+    linear-gradient(var(--lime), var(--lime)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--blue) 50%, transparent calc(50% + 1px));
+  background-size:
+    var(--corner-arm) 2px,
+    2px var(--corner-arm),
+    var(--cut) var(--cut);
+  background-position:
+    0 0,
+    0 0,
+    var(--corner-o) var(--corner-o);
+}
+
+/* Abajo a la derecha: corchete azul + diagonal lima. */
+.vc-corners::after {
+  right: calc(var(--corner-o) * -1);
+  bottom: calc(var(--corner-o) * -1);
+  background-image:
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--lime) 50%, transparent calc(50% + 1px));
+  background-size:
+    var(--corner-arm) 2px,
+    2px var(--corner-arm),
+    var(--cut) var(--cut);
+  background-position:
+    100% 100%,
+    100% 100%,
+    0 0;
+  transform-origin: calc(100% - var(--corner-o)) calc(100% - var(--corner-o));
+}
+
+/* ---- Marco abierto mientras nace el cielo ----
+   Solo dentro de un hero con cielo y hasta que llega la luz (.is-closed). La animación sostiene
+   el estado abierto 3.2 s y se acaba sola: sin JavaScript (o si el cielo no avisa) el marco se
+   cierra igual. Con el marco abierto la tarjeta no tiene borde: lo dibujan los corchetes. */
+[data-sky]:not(.sky-done) .vc-corners:not(.is-closed)::before,
+[data-sky]:not(.sky-done) .vc-corners:not(.is-closed)::after {
+  animation: vc-corners-wait 3.2s steps(1, end) both;
+}
+
+[data-sky]:not(.sky-done) .vc-glass:has(> .vc-corners:not(.is-closed))::after {
+  animation: vc-border-wait 3.2s steps(1, end) both;
+}
+
+/* Al cerrarse con la luz: el corchete se enciende (pequeño salto)… */
+.vc-glass.is-closing > .vc-corners::before,
+.vc-glass.is-closing > .vc-corners::after {
+  animation: vc-bracket-on 550ms var(--ease-out) both;
+}
+
+/* …y mientras dura .is-closing (site-sky.js, ~1.3 s) la luz recorre el borde: el azul sale del
+   corchete de arriba a la izquierda por el borde de arriba y el de la izquierda; el lima, del de
+   abajo a la derecha por el de abajo y el de la derecha. site-sky.js pone dentro de los
+   corchetes (.vc-corners, que cubre el vidrio entero) un .vc-frame temporal con el borde que
+   aparece bajo la estela (.vc-frame-edge) y cuatro cometas, cada uno en su carril recortado
+   (overflow: hidden) que empieza después del corte. Los carriles no tocan los corchetes.
+   Solo se animan transform y opacity: van en el compositor. Antes los cometas eran fondos de la
+   superficie con background-position (y el borde, border-color): eso repintaba el vidrio y la
+   página entera en cada fotograma del viaje (medido: 65 repintados en 1.1 s).
+   Mismo recorrido que entonces: cada cometa mide el 45 % del lado y va de -100.2 % a 222.4 % de
+   su largo (= de -45.1 % a 100.1 % del lado), con la curva --ease-draw. */
+.vc-glass.is-closing::after {
+  border-color: transparent;
+}
+
+.vc-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* El borde de siempre, que aparece bajo la estela (55 % → 100 % del viaje), recortado igual que
+   la superficie. Al quitar .is-closing la superficie recupera su borde en el mismo fotograma. */
+.vc-frame-edge {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--glass-border);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  animation: vc-frame-edge 1.1s var(--ease-draw) both;
+}
+
+/* Carriles: 2 px sobre cada lado, sin el tramo del corte. */
+.vc-frame > i {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* La pista de cada carril mide el lado entero (vuelve atrás lo que mide el corte). */
+.vc-frame > i > b {
+  position: absolute;
+  inset: 0;
+}
+
+/* Longhands: el nombre de cada cometa lo pone su carril (el atajo animation lo borraría). */
+.vc-frame > i > b::before {
+  content: "";
+  position: absolute;
+  animation-duration: 1.1s;
+  animation-timing-function: var(--ease-draw);
+  animation-fill-mode: both;
+}
+
+.vc-frame-t {
+  top: 0;
+  right: 0;
+  left: var(--cut);
+  height: 2px;
+}
+
+.vc-frame > .vc-frame-t > b {
+  left: calc(var(--cut) * -1);
+}
+
+.vc-frame > .vc-frame-t > b::before {
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(31, 134, 255, 0.9) 70%, #ffffff);
+  animation-name: vc-comet-x;
+}
+
+.vc-frame-l {
+  top: var(--cut);
+  bottom: 0;
+  left: 0;
+  width: 2px;
+}
+
+.vc-frame > .vc-frame-l > b {
+  top: calc(var(--cut) * -1);
+}
+
+.vc-frame > .vc-frame-l > b::before {
+  inset: 0 0 auto;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(31, 134, 255, 0.9) 70%, #ffffff);
+  animation-name: vc-comet-y;
+}
+
+.vc-frame-r {
+  top: 0;
+  right: 0;
+  bottom: var(--cut);
+  width: 2px;
+}
+
+.vc-frame > .vc-frame-r > b {
+  bottom: calc(var(--cut) * -1);
+}
+
+.vc-frame > .vc-frame-r > b::before {
+  inset: 0 0 auto;
+  height: 45%;
+  background: linear-gradient(0deg, transparent, rgba(140, 198, 63, 0.9) 70%, #ffffff);
+  animation-name: vc-comet-y-back;
+}
+
+.vc-frame-b {
+  right: var(--cut);
+  bottom: 0;
+  left: 0;
+  height: 2px;
+}
+
+.vc-frame > .vc-frame-b > b {
+  right: calc(var(--cut) * -1);
+}
+
+.vc-frame > .vc-frame-b > b::before {
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(270deg, transparent, rgba(140, 198, 63, 0.9) 70%, #ffffff);
+  animation-name: vc-comet-x-back;
+}
+
+/* Sobre el cielo vivo del hero el vidrio es un poco más opaco: el texto tenue (#94a3b8) sigue
+   ≥ 4.5:1 en el peor fotograma de la aurora (medido: 4.55 con 0.62; ≥ 5 con 0.7). */
+[data-sky] .vc-glass:not(.vc-glass--flat)::after {
+  background-color: rgba(7, 16, 33, 0.7);
+}
+
+/* ---- Responsive y rendimiento ---- */
+@media (max-width: 1023px) {
+  /* :where() mantiene la especificidad de .vc-glass::after y deja fuera al --flat (que ya va sin
+     desenfoque y más opaco): sin él, esta regla, que va después, le devolvía el desenfoque. */
+  .vc-glass:where(:not(.vc-glass--flat))::after {
+    background: var(--glass-sheen), rgba(7, 16, 33, 0.74);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  /* Sobre el cielo vivo (WebGL) en tableta y móvil: sin desenfoque, más opaco. */
+  [data-sky].sky-on .vc-glass::after {
+    background: var(--glass-sheen), var(--glass-fill-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Aquí los cometas nunca se vieron (la regla de arriba pisaba los fondos que los pintaban):
+     se queda solo el borde que aparece, como hasta ahora. */
+  [data-sky].sky-on .vc-frame > i {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .vc-glass {
+    --cut: 22px;
+    --glass-pad: 26px 22px;
+  }
+}
+
+/* Menos transparencia: vidrio opaco. */
+@media (prefers-reduced-transparency: reduce) {
+  .vc-glass::after {
+    background: var(--night-900);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Alto contraste: el vidrio pasa a un borde de sistema; los corchetes sobran. */
+@media (forced-colors: active) {
+  .vc-glass::after {
+    border-color: CanvasText;
+  }
+
+  .vc-glass::before,
+  .vc-corners,
+  .vc-frame {
+    display: none;
+  }
+}
+
+/* Menos movimiento: el marco ya cerrado, sin viaje de luz ni saltos. */
+@media (prefers-reduced-motion: reduce) {
+  .vc-glass::after,
+  .vc-corners::before,
+  .vc-corners::after,
+  .vc-glass.is-closing > .vc-corners::before,
+  .vc-glass.is-closing > .vc-corners::after,
+  [data-sky]:not(.sky-done) .vc-corners:not(.is-closed)::before,
+  [data-sky]:not(.sky-done) .vc-corners:not(.is-closed)::after,
+  [data-sky]:not(.sky-done) .vc-glass:has(> .vc-corners:not(.is-closed))::after {
+    animation: none;
+    transition: none;
+  }
+
+  /* site-sky.js ni lo crea con menos movimiento; por si cambia la preferencia a mitad. */
+  .vc-frame {
+    display: none;
+  }
+
+  .vc-glass.is-closing::after {
+    border-color: var(--glass-border);
+  }
+}
+
+@keyframes vc-corners-wait {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vc-border-wait {
+  0% {
+    border-color: transparent;
+  }
+
+  100% {
+    border-color: var(--glass-border);
+  }
+}
+
+@keyframes vc-bracket-on {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Los cometas (transform, en el compositor) y el borde que aparece bajo la estela (opacity). El
+   borde, como antes: apagado hasta el 55 % del viaje y encendido al final (la curva se aplica en
+   cada tramo, igual que el border-color de entonces). */
+@keyframes vc-comet-x {
+  from { transform: translateX(-100.2%); }
+  to { transform: translateX(222.4%); }
+}
+
+@keyframes vc-comet-x-back {
+  from { transform: translateX(222.4%); }
+  to { transform: translateX(-100.2%); }
+}
+
+@keyframes vc-comet-y {
+  from { transform: translateY(-100.2%); }
+  to { transform: translateY(222.4%); }
+}
+
+@keyframes vc-comet-y-back {
+  from { transform: translateY(222.4%); }
+  to { transform: translateY(-100.2%); }
+}
+
+@keyframes vc-frame-edge {
+  0% { opacity: 0; }
+  55% { opacity: 0; }
+  100% { opacity: 1; }
+}

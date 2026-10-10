@@ -1,19 +1,27 @@
 /* Punto de entrada del sistema visual VENDINGCOM (manifiesto, espejo de app.routes.ts).
+   Tema del sitio: «Noche del Pacífico» (la noche del login del aplicativo).
    Cada @import lleva ?v= porque la version del <link> NO invalida los importados.
-   Cascada: core (tokens + base) → components (= shared/ui) → pages (= features) → core/responsive. */
+   Cascada: core (tokens + base) → components (= shared/ui) → pages (= features) → core/responsive.
+   Las páginas se cargan DESPUÉS de los componentes: una página puede afinar un componente con
+   su clase raíz sin pelear especificidad. */
 
-@import url("core/tokens.css?v=13");
-@import url("core/base.css?v=13");
-@import url("components/header.css?v=13");
-@import url("components/footer.css?v=13");
-@import url("pages/home.css?v=13");
-@import url("pages/solutions.css?v=13");
-@import url("pages/demo.css?v=13");
-@import url("pages/app-replica.css?v=13");
-@import url("pages/app-dashboard.css?v=13");
-@import url("pages/cliente.css?v=13");
-@import url("pages/apartadoRoles.css?v=13");
-@import url("pages/rutas.css?v=13");
-@import url("pages/contact.css?v=13");
-@import url("pages/access.css?v=13");
-@import url("core/responsive.css?v=13");
+@import url("core/tokens.css?v=15");
+@import url("core/base.css?v=15");
+@import url("components/header.css?v=15");
+@import url("components/footer.css?v=15");
+@import url("components/buttons.css?v=15");
+@import url("components/content.css?v=15");
+@import url("components/glass.css?v=15");
+@import url("components/forms.css?v=15");
+@import url("components/sky.css?v=15");
+@import url("pages/home.css?v=15");
+@import url("pages/solutions.css?v=15");
+@import url("pages/demo.css?v=15");
+@import url("pages/app-replica.css?v=15");
+@import url("pages/app-dashboard.css?v=15");
+@import url("pages/cliente.css?v=15");
+@import url("pages/apartadoRoles.css?v=15");
+@import url("pages/rutas.css?v=15");
+@import url("pages/contact.css?v=15");
+@import url("pages/access.css?v=15");
+@import url("core/responsive.css?v=15");

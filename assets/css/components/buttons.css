@@ -1,0 +1,257 @@
+/* =====================================================================
+   BOTONES y ENLACES DE TEXTO — los del login del aplicativo.
+
+   .button              primario: el degradado de «Iniciar sesión» (azul → lima), filo de luz
+                        de 1 px que se aviva con --storm y destello al pasar el ratón.
+   .button-secondary    vidrio con filo, como «Probar la demostración» (icono/flecha en lima).
+   .button-light        claro: blanco con tinta navy (sobre bandas de color o el cielo).
+   .button-small        compacto (cabecera, filas de tabla).
+   .button-full         ancho completo.
+   .text-link           enlace de texto con flecha: blanco → lima.
+
+   Marcado: <a class="button" href="…">Texto <span aria-hidden="true">→</span></a>
+   La flecha (último <span aria-hidden>) se desplaza 4 px al pasar el ratón.
+   Contraste: blanco sobre el degradado ≥ 4.66:1 donde va el texto (con flecha, el verde entra al
+   80 %, bajo la flecha; sin flecha, --btn-gradient-tight: el verde solo en el relleno derecho).
+   ===================================================================== */
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--btn-gradient);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  font-size: 0.97rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 20, 60, 0.35);
+  transition: transform 150ms ease, box-shadow 200ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+/* Sin flecha final, el texto llega hasta el relleno derecho: el verde entra solo en el relleno.
+   :where() deja la especificidad en la de .button (las variantes y las páginas siguen ganando).
+   Sin :has() (navegadores antiguos) la regla se ignora y queda el degradado de siempre. */
+.button:where(:not(:has(> span[aria-hidden="true"]:last-child))) {
+  background: var(--btn-gradient-tight);
+}
+
+/* Filo de luz de 1 px (máscara de anillo) que se aviva con la subtormenta (--storm, 0..1). */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.08) 68%, rgba(255, 255, 255, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: calc(0.4 + var(--storm, 0) * 0.6);
+  /* Sin transition: --storm ya llega suave desde el cielo; con una transición, cada paso de la
+     subtormenta relanzaba una animación en el hilo principal y repintaba la página (medido). */
+  pointer-events: none;
+}
+
+/* Destello que cruza el botón al pasar el ratón. */
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.button > span[aria-hidden="true"]:last-child {
+  transition: transform 200ms var(--ease-out);
+}
+
+.button:hover {
+  color: #ffffff;
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.button:hover::after {
+  transform: translateX(120%);
+  transition: transform 900ms ease;
+}
+
+.button:hover > span[aria-hidden="true"]:last-child {
+  transform: translateX(4px);
+}
+
+.button:active {
+  transform: scale(0.985);
+}
+
+.button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.button[disabled],
+.button[aria-disabled="true"] {
+  cursor: default;
+  filter: saturate(0.6) brightness(0.8);
+  box-shadow: none;
+}
+
+.button-small {
+  min-height: 42px;
+  padding-inline: 18px;
+  font-size: 0.86rem;
+}
+
+.button-full {
+  width: 100%;
+}
+
+/* Secundario: vidrio con filo. */
+.button-secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.button-secondary::before,
+.button-secondary::after {
+  display: none;
+}
+
+.button-secondary > span[aria-hidden="true"] {
+  color: var(--lime);
+}
+
+.button-secondary:hover {
+  color: #ffffff;
+  background: rgba(140, 198, 63, 0.12);
+  border-color: var(--lime);
+  box-shadow: none;
+}
+
+.button-secondary:focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+/* Claro: blanco con tinta navy (17.6:1). */
+.button-light {
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  text-shadow: none;
+}
+
+.button-light::before {
+  display: none;
+}
+
+.button-light::after {
+  background: linear-gradient(110deg, transparent 30%, rgba(31, 134, 255, 0.16) 50%, transparent 70%);
+}
+
+.button-light:hover {
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(140, 198, 63, 0.35), 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.button-light:focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+/* Enlaces de texto: blanco → lima, con flecha. */
+.text-link,
+.feature-card a {
+  color: var(--text-strong);
+  font-weight: 760;
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+.text-link:hover,
+.feature-card a:hover {
+  color: var(--lime-soft);
+}
+
+.text-link > span[aria-hidden="true"] {
+  display: inline-block;
+  color: var(--lime);
+  transition: transform 200ms var(--ease-out);
+}
+
+.text-link:hover > span[aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+/* Enlaces dentro de un texto del contenido (no los del pie ni de la navegación): azul claro
+   (10.9:1), subrayado tenue que se aviva al pasar. */
+main :is(p, li) a:not([class]) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: rgba(143, 196, 255, 0.4);
+  text-underline-offset: 3px;
+}
+
+main :is(p, li) a:not([class]):hover {
+  text-decoration-color: var(--blue);
+}
+
+/* Una isla clara (.vc-light) no hereda los enlaces de la noche. */
+:where(.vc-light) :is(p, li) a:not([class]),
+main :where(.vc-light) :is(p, li) a:not([class]) {
+  color: var(--blue-700);
+}
+
+@media (max-width: 520px) {
+  .button-row .button,
+  .button-stack .button {
+    width: 100%;
+  }
+}
+
+/* Alto contraste del sistema: botones con borde visible (el degradado desaparece). */
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+  }
+
+  .button::before,
+  .button::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before,
+  .button > span[aria-hidden="true"]:last-child,
+  .text-link,
+  .text-link > span[aria-hidden="true"] {
+    transition: none;
+  }
+
+  .button::after {
+    display: none;
+  }
+
+  .button:hover > span[aria-hidden="true"]:last-child,
+  .text-link:hover > span[aria-hidden="true"] {
+    transform: none;
+  }
+}

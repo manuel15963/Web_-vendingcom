@@ -1,8 +1,29 @@
-/* Footer */
+/* =====================================================================
+   PIE — la noche continúa (tema «Noche del Pacífico»). Mismo marcado en todas las páginas.
+   Un filo de luz azul → lima arriba (el horizonte del login) y un resplandor muy tenue.
+   Contraste sobre #030914: textos #b6c3d3 (11.1:1), pie inferior #94a3b8 (7.8:1).
+   ===================================================================== */
 .site-footer {
+  position: relative;
   padding: 70px 0 24px;
-  color: #dce6ed;
-  background: var(--navy-950);
+  color: var(--text);
+  background:
+    radial-gradient(50% 120% at 85% 0%, rgba(31, 134, 255, 0.08), transparent 70%),
+    radial-gradient(40% 100% at 10% 0%, rgba(140, 198, 63, 0.05), transparent 70%),
+    var(--night-950);
+  border-top: 1px solid var(--night-line);
+}
+
+/* El horizonte: una línea de neón que se apaga hacia los lados. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(31, 134, 255, 0.7) 35%, rgba(57, 214, 207, 0.7) 55%, rgba(140, 198, 63, 0.6) 70%, transparent);
+  box-shadow: 0 0 12px rgba(57, 214, 207, 0.35);
 }
 
 .footer-grid {
@@ -25,16 +46,17 @@
 .footer-grid p {
   max-width: 360px;
   margin: 20px 0 0;
-  color: #93a7b9;
+  color: #b6c3d3;
   font-size: 0.86rem;
 }
 
 .footer-grid > div > strong {
   display: block;
   margin-bottom: 17px;
-  color: #fff;
-  font-size: 0.8rem;
-  letter-spacing: 0.09em;
+  color: var(--lime-soft);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
@@ -48,16 +70,41 @@
   margin-bottom: 9px;
 }
 
+.footer-grid a:not(.brand) {
+  color: var(--text);
+  transition: color 180ms ease;
+}
+
 .footer-grid a:not(.brand):hover {
-  color: var(--green-300);
+  color: var(--lime-soft);
+}
+
+.footer-grid p b {
+  color: var(--text-strong);
 }
 
 .footer-bottom {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding-top: 22px;
-  color: #7f94a7;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  border-top: 1px solid var(--night-line);
   font-size: 0.74rem;
 }
 
+/* Tableta (761–980 px): tres columnas más estrechas; con el hueco de escritorio la del medio no
+   dejaba sitio a «Acceso al sistema» y se partía en dos líneas. (≤ 760 px: una columna,
+   core/responsive.css.) */
+@media (min-width: 761px) and (max-width: 980px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr 0.9fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-grid a:not(.brand) {
+    transition: none;
+  }
+}

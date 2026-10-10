@@ -1,0 +1,65 @@
+/* Diccionario inglés de pages/apartadoRoles/roles.html (features/admin del aplicativo). */
+window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
+  'roles.meta.title': 'Roles · Demo | VENDINGCOM',
+  'roles.meta.description': 'Visual demo of VENDINGCOM roles and permissions management.',
+
+  'roles.context.title': 'Roles and permissions',
+  'roles.context.text': 'In VENDINGCOM, roles define what each user can see and do: Administrator, Supervisor and Operator. This mockup reproduces the role administration screen without connecting to the system.',
+
+  'roles.replica.aria': 'Replica of the roles module',
+
+  'roles.nav.dashboard': 'Dashboard',
+  'roles.nav.users': 'Users',
+  'roles.nav.audit': 'Audit',
+
+  'roles.main.title': 'Administration',
+  'roles.main.subtitle': 'Roles available for assignment and permissions.',
+
+  'roles.stats.aria': 'Role metrics',
+  'roles.stats.full': '100% of the system',
+  'roles.stats.active': '80% of the system',
+  'roles.stats.locked': '0% of the system',
+  'roles.stats.inSystem': 'In the system',
+
+  'roles.filter.all': 'All',
+  'roles.filter.active': 'Active',
+  'roles.filter.inactive': 'Inactive',
+
+  'roles.cards.aria': 'System roles',
+
+  'roles.role.admin': 'Administrator',
+  'roles.role.adminText': 'User with administrative access to the system.',
+  'roles.role.supText': 'User in charge of supervising operators.',
+  'roles.role.ope': 'Operator',
+  'roles.role.opeText': 'User in charge of recording operations.',
+  'roles.role.active': 'Active',
+
+  'roles.table.caption': 'Permissions summary by role',
+  'roles.table.role': 'Role',
+
+  'roles.perm.users': 'Manage users',
+
+  'roles.table.audit': 'View audit log',
+
+  'roles.perm.operations': 'Record operations',
+
+  'roles.table.yes': 'Yes',
+
+  'roles.form.title': 'Add a new role',
+  'roles.form.subtitle': 'Fill in the details to request a new role.',
+  'roles.form.permsIntro': 'The new role can include permissions such as:',
+  'roles.form.permAudit': 'View the system audit log',
+  'roles.form.name': 'Role name',
+  'roles.form.namePlaceholder': 'e.g. Coordinator',
+  'roles.form.email': 'Email of the person in charge',
+  'roles.form.emailPlaceholder': 'email@vendingcom.com',
+  'roles.form.message': 'Message / Role description',
+  'roles.form.messagePlaceholder': "Briefly describe this role's duties",
+  'roles.form.submit': 'Send request',
+  'roles.form.reset': 'Reset',
+  'roles.form.confirmation': "Validation complete. This mockup doesn't create real roles.",
+
+  'roles.main.footer': '© 2026 VendingCom. All rights reserved.',
+
+  'roles.gate.text': 'The demo opens the real app: you manage users and roles in your own test workspace and nothing is saved when you close it.'
+});

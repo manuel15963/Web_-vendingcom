@@ -1,198 +1,180 @@
-/* Demo */
+/* =====================================================================
+   DEMOSTRACIÓN — la noche del login del aplicativo (tema «Noche del Pacífico»).
+
+   Las páginas de la demo (pages/demo/index.html, maquinas.html, nueva-maquina.html) abren con
+   el cielo del login en el hero (.demo-hero[data-sky], assets/js/shared/site-sky.js) y la réplica
+   del aplicativo flota sobre su mar, dentro de un marco de vidrio con corchetes (.demo-frame).
+   Las réplicas van en el modo oscuro «Noche limeña» del aplicativo (app-dashboard.css .vd-*,
+   app-replica.css .vc-*).
+
+   Clases compartidas con las páginas del equipo (clientes, roles y rutas): .demo-ribbon,
+   .demo-notice (dentro de .demo-context), .demo-context, .compact-context, .back-link,
+   .demo-app-page y .access-gate. Aquí quedan en su versión de noche para todas; los extras del
+   tema (cielo, vidrio y corchetes) solo se activan con su marcado (data-sky, .vc-glass,
+   .vc-corners), así que ninguna de esas páginas cambia de estructura.
+
+   Todo va bajo clases propias de la demo: esta hoja se carga en todas las páginas (main.css).
+   (Las reglas globales de table/caption/th/td que había aquí se quitaron junto con el panel
+   antiguo que las usaba: se filtraban a otras páginas.)
+
+   Contraste (WCAG 2.x) sobre la noche: títulos #f8fafc, entradillas #c3cfdc, enlaces #8fc4ff,
+   aviso ámbar #fcd34d sobre vidrio sólido; medido además en pantalla sobre el cielo (ver el
+   informe de la migración).
+   ===================================================================== */
+
+/* ---- Cinta «Entorno demostrativo» (bajo la cabecera) ---- */
 .demo-ribbon {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 10px 20px;
-  color: #664609;
-  background: var(--demo-amber-bg);
-  border-bottom: 1px solid #efd795;
+  padding: 9px 20px;
+  color: var(--text-soft);
+  background:
+    linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.09) 28%, rgba(251, 191, 36, 0.09) 72%, transparent),
+    var(--night-900);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.22);
   font-size: 0.78rem;
+  line-height: 1.5;
   text-align: center;
 }
 
 .demo-ribbon strong {
-  color: #704a00;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.demo-intro .demo-notice {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--demo-amber-ink);
-  background: var(--demo-amber-bg);
-}
-
-.dashboard-frame {
-  padding: 34px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-}
-
-.dashboard-topbar {
-  margin-bottom: 28px;
-}
-
-.dashboard-topbar h2 {
-  margin: 4px 0 0;
-  font-size: 2rem;
-}
-
-.dashboard-metrics {
-  grid-template-columns: repeat(4, 1fr);
-  margin-bottom: 22px;
-}
-
-.dashboard-metrics article {
-  padding: 22px;
-}
-
-.dashboard-metrics strong {
-  margin: 9px 0 4px;
-  color: var(--navy-950);
-  font-size: 1.65rem;
-}
-
-.dashboard-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 285px;
-  gap: 20px;
-}
-
-.table-card,
-.activity-card {
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-
-.table-card {
-  min-width: 0;
-}
-
-.card-heading {
-  margin-bottom: 20px;
-}
-
-.card-heading h3,
-.activity-card h3 {
-  margin: 3px 0 0;
-}
-
-.card-heading a {
-  font-size: 0.8rem;
-}
-
-.table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-caption {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-th,
-td {
-  padding: 15px 12px;
-  border-bottom: 1px solid #e8eef1;
-  font-size: 0.83rem;
-  white-space: nowrap;
-}
-
-th {
-  color: #718092;
-  background: #f8fafb;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  color: var(--warn);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.table-status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 750;
+/* ---- Hero de la demo con el cielo del login ----
+   El relleno de abajo deja ver el mar: la réplica (.demo-stage) sube y flota sobre él. */
+.demo-hero {
+  padding: clamp(56px, 6vw, 92px) 0 clamp(150px, 13vw, 196px);
 }
 
-.table-status.good {
-  color: var(--success-ink);
-  background: #dff7ee;
+.demo-hero--compact {
+  padding: clamp(40px, 4.6vw, 68px) 0 clamp(140px, 12vw, 176px);
 }
 
-.table-status.attention {
-  color: #936007;
-  background: #fff2cf;
+/* Las páginas de la demo sin hero (clientes, roles, rutas) conservan su respiro arriba; con hero,
+   el cielo empieza pegado a la cinta. */
+.demo-app-page {
+  padding: 62px 0 100px;
 }
 
-.table-status.critical {
-  color: #a23232;
-  background: #fde7e7;
+.demo-app-page > .demo-hero:first-child {
+  margin-top: -62px;
 }
 
-.activity-list {
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.activity-list li {
+.demo-context {
   display: flex;
-  gap: 13px;
-  padding: 14px 0;
-  border-bottom: 1px solid #edf1f3;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+  margin-bottom: 34px;
 }
 
-.activity-list i {
-  flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
-  margin-top: 8px;
-  background: var(--cyan-500);
-  border-radius: 50%;
+.demo-hero .demo-context {
+  margin-bottom: 0;
 }
 
-.activity-list strong,
-.activity-list span {
-  display: block;
+.demo-context > div {
+  max-width: 780px;
 }
 
-.activity-list strong {
+.demo-context h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.45rem, 5vw, 4.15rem);
+}
+
+.demo-context > div > p:not(.eyebrow) {
+  max-width: 660px;
+  margin-bottom: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+}
+
+.compact-context h1 {
+  font-size: clamp(2.35rem, 4vw, 3.55rem);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 26px;
+  color: var(--link);
   font-size: 0.84rem;
+  font-weight: 750;
+  transition: color 180ms ease;
 }
 
-.activity-list span {
-  color: var(--muted);
-  font-size: 0.73rem;
+.back-link:hover {
+  color: #ffffff;
 }
 
-/* Enlace desde el panel hacia un módulo realista del aplicativo. */
+/* Aviso «Datos ficticios»: píldora ámbar sobre vidrio casi sólido (legible sobre la aurora). */
+.demo-context .demo-notice {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  color: #fcd34d;
+  background: rgba(7, 16, 33, 0.82);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.demo-context .demo-notice::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--warn);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+/* ---- Escenario de la réplica: un marco de vidrio (con corchetes) que flota sobre el mar ---- */
+.demo-stage {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * clamp(96px, 9vw, 128px));
+}
+
+.demo-frame {
+  --glass-pad: 14px;
+
+  padding: var(--glass-pad);
+}
+
+/* Máquinas: la réplica mide 900 px, como la pantalla del aplicativo. */
+.demo-frame--app {
+  max-width: calc(900px + 2 * 14px);
+  margin-inline: auto;
+}
+
+/* Un resplandor de horizonte bajo el marco: lo despega del mar. */
+.demo-frame::before {
+  background: radial-gradient(60% 70% at 50% 0%, rgba(31, 134, 255, 0.22), rgba(0, 0, 0, 0.55) 70%);
+}
+
+/* ---- Tarjetas de los módulos (panel) ---- */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 26px;
+}
+
 .module-preview {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 54px;
-  padding: 52px;
-  background: var(--brand-gradient-soft);
-  border: 1px solid #dbe7f5;
-  border-radius: var(--radius-lg);
 }
 
 .module-preview > div {
@@ -207,22 +189,40 @@ th {
   margin-bottom: 0;
 }
 
-/* Dos módulos lado a lado (Máquinas y Clientes). */
-.module-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 24px;
-}
-
 .module-preview.module-card {
+  --glass-pad: clamp(28px, 3vw, 36px);
+
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
-  padding: 36px;
+  padding: var(--glass-pad);
 }
 
 .module-preview.module-card h2 {
   font-size: clamp(24px, 2.3vw, 30px);
+}
+
+/* El borde se aviva al pasar: la tarjeta entera es una invitación al módulo. */
+.module-preview.module-card:hover::after {
+  border-color: rgba(143, 196, 255, 0.34);
+}
+
+/* El icono del módulo (el mismo del menú del aplicativo), en una cajita de luz. */
+.module-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
+  background: rgba(31, 134, 255, 0.12);
+  border: 1px solid rgba(143, 196, 255, 0.24);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.module-icon img {
+  width: 28px;
+  height: 28px;
 }
 
 @media (max-width: 900px) {
@@ -231,58 +231,25 @@ th {
   }
 }
 
-/* Miniaplicación demostrativa: feature Machines. */
-.demo-app-page {
-  padding: 62px 0 100px;
-  background: var(--surface-soft);
-}
-
-.demo-context {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 50px;
-  margin-bottom: 34px;
-}
-
-.demo-context > div {
-  max-width: 780px;
-}
-
-.demo-context h1 {
-  margin: 0 0 14px;
-  font-size: clamp(2.45rem, 5vw, 4.15rem);
-}
-
-.demo-context p:last-child {
-  margin-bottom: 0;
-}
-
-.compact-context h1 {
-  font-size: clamp(2.35rem, 4vw, 3.55rem);
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 28px;
-  color: var(--blue-700);
-  font-size: 0.82rem;
-  font-weight: 750;
-}
-
-.back-link:hover {
-  color: var(--blue-hover);
-}
-
+/* ---- Ficha de la máquina (máquinas) ---- */
 .machine-detail-note {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
   gap: 55px;
-  margin-top: 28px;
+  margin-top: 34px;
   padding: 32px;
-  background: #fff;
-  border: 1px solid var(--line);
+  background: var(--night-900);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
+}
+
+.machine-detail-note.vc-glass {
+  --glass-pad: 30px 34px;
+
+  padding: var(--glass-pad);
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 
 .machine-detail-note h2 {
@@ -298,16 +265,17 @@ th {
 }
 
 .machine-detail-note dt {
-  color: var(--muted);
-  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
   font-weight: 750;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .machine-detail-note dd {
   margin: 3px 0 0;
-  color: var(--ink);
-  font-size: 0.82rem;
+  color: var(--text-strong);
+  font-size: 0.86rem;
   font-weight: 650;
 }
 
@@ -315,7 +283,9 @@ th {
   grid-column: 1 / -1;
 }
 
-/* Límite de la vista pública: el resto de módulos requiere acceso. */
+/* ---- Límite de la vista pública: el resto de módulos requiere acceso ----
+   Sin vidrio (páginas del equipo): banda de noche con un velo de aurora. Con .vc-glass (las de
+   la demo): la tarjeta de vidrio con velo lima y corchetes, como la del login. */
 .access-gate {
   display: flex;
   align-items: center;
@@ -323,10 +293,23 @@ th {
   gap: 48px;
   margin-top: 28px;
   padding: 34px 38px;
-  color: #fff;
-  background: var(--navy-950);
-  border: 1px solid var(--navy-800);
+  color: var(--text);
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
+    radial-gradient(60% 120% at 0% 100%, rgba(31, 134, 255, 0.12), transparent 62%),
+    var(--night-900);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
+}
+
+.access-gate.vc-glass {
+  --glass-pad: clamp(30px, 3.6vw, 44px) clamp(28px, 3.6vw, 46px);
+
+  margin-top: 34px;
+  padding: var(--glass-pad);
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 
 .access-gate > div {
@@ -334,22 +317,23 @@ th {
 }
 
 .access-gate .mini-label {
-  color: var(--green-300);
+  color: var(--lime-soft);
 }
 
 .access-gate h2 {
   margin: 5px 0 9px;
-  color: #fff;
+  color: var(--text-strong);
   font-size: clamp(1.55rem, 3vw, 2.25rem);
 }
 
 .access-gate p {
   margin-bottom: 0;
-  color: #b8c6d3;
+  color: var(--text-soft);
 }
 
-/* Los botones de este bloque van sobre fondo oscuro: el enlace secundario hereda
-   el azul marino del resto de la web y ahi resulta invisible. */
+/* Su botón sin flecha («Solicitar acceso», «Pedir la demostración» de las réplicas del equipo)
+   lleva el degradado ajustado del sistema (--btn-gradient-tight, components/buttons.css). */
+
 .access-gate .button-row {
   display: flex;
   flex-wrap: wrap;
@@ -358,89 +342,61 @@ th {
 }
 
 .access-gate .text-link {
-  color: var(--green-300);
+  color: var(--lime-soft);
 }
 
 .access-gate .text-link:hover {
-  color: #fff;
+  color: #ffffff;
 }
 
-/* =====================================================================
-   FORMULARIO DE LA DEMOSTRACION
-   Va sobre el bloque oscuro del final de la maqueta. Solo dos campos:
-   cada uno de mas es gente que se va sin llegar a probar el producto.
-   ===================================================================== */
+/* ---- Responsive ----
+   ≤ 760 px: core/responsive.css apila .demo-context, .access-gate y .machine-detail-note. */
+@media (max-width: 760px) {
+  .demo-context {
+    gap: 22px;
+  }
 
-.demo-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: min(320px, 100%);
+  .demo-hero {
+    padding: 44px 0 128px;
+  }
+
+  .demo-hero--compact {
+    padding: 34px 0 120px;
+  }
+
+  .demo-stage {
+    margin-top: -84px;
+  }
+
+  .demo-frame {
+    --glass-pad: 8px;
+  }
+
+  .demo-frame--app {
+    max-width: none;
+  }
+
+  .back-link {
+    margin-bottom: 20px;
+  }
 }
 
-.demo-form-fields {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+@media (max-width: 520px) {
+  .access-gate.vc-glass {
+    --glass-pad: 28px 22px;
+  }
+
+  .machine-detail-note.vc-glass {
+    --glass-pad: 26px 22px;
+  }
+
+  .module-preview.module-card {
+    --glass-pad: 26px 22px;
+  }
 }
 
-.demo-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1 1 190px;
-}
-
-.demo-field span {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--green-300);
-}
-
-.demo-field input {
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  font: inherit;
-  font-size: 0.95rem;
-}
-
-.demo-field input::placeholder {
-  color: rgba(255, 255, 255, 0.42);
-}
-
-.demo-field input:focus {
-  outline: 2px solid var(--green-300);
-  outline-offset: 1px;
-}
-
-.demo-form-note {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #b8c6d3;
-}
-
-/* Vacio no ocupa sitio: sin esto el bloque se mueve al aparecer el mensaje. */
-.demo-form-status {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.demo-form-status:empty {
-  display: none;
-}
-
-.demo-form-status.is-ok {
-  color: var(--green-300);
-  font-weight: 600;
-}
-
-.demo-form-status.is-error {
-  color: #fca5a5;
-  font-weight: 600;
+@media (prefers-reduced-motion: reduce) {
+  .back-link {
+    transition: none;
+  }
 }

@@ -1,100 +1,463 @@
-/* Internal pages */
-.page-hero {
-  padding: 90px 0 80px;
-  background: linear-gradient(180deg, #fff, var(--surface-soft));
-  border-bottom: 1px solid var(--line);
+/* =====================================================================
+   PÁGINA SOLUCIONES — el catálogo de módulos con la noche del login (tema «Noche del Pacífico»).
+
+   Esta hoja se carga en todas las páginas (main.css): TODO vive bajo body.solutions-page, que
+   solo tiene pages/soluciones/index.html (sin reglas sueltas: el título de Contacto vive en
+   pages/contact.css).
+
+   Ritmo: hero con el cielo del login (título a la izquierda; a la derecha una tarjeta de vidrio
+   con el ciclo del negocio y sus corchetes, que se cierran cuando llega la luz) → los cuatro
+   módulos en vidrio sin desenfoque, subiendo sobre el mar del hero → banda de roles → cierre.
+
+   Las reglas con clase raíz ganan a las heredadas de core/responsive.css (.page-hero-grid,
+   .solution-row, .split-panel…): los cortes de esta página están al final de esta hoja.
+   ===================================================================== */
+
+/* ---- Títulos: la última línea con el degradado del logo (igual que en Inicio) ----
+   Sin tocar textos ni claves de idioma: fondo recortado al texto, blanco de base y el degradado
+   azul → lima solo en la última línea (1lh desde abajo). El tono más oscuro (#5aa9ff): 7.9:1. */
+.solutions-page :is(.page-hero h1, .cta-panel h2) {
+  color: var(--text-strong);
 }
 
-.page-hero-grid {
+@supports ((-webkit-background-clip: text) or (background-clip: text)) and (height: 1lh) {
+  .solutions-page :is(.page-hero h1, .cta-panel h2) {
+    background: linear-gradient(90deg, #5aa9ff 0, #8fc4ff 2.6em, #a9d56d 7.4em) 0 100% / 100% calc(1lh + 0.1em) no-repeat var(--text-strong);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* El relleno de cada vidrio sale siempre de --glass-pad: core/responsive.css todavía fija rellenos
+   para .cta-panel (regla vieja de la página clara). */
+.solutions-page .vc-glass {
+  padding: var(--glass-pad);
+}
+
+/* =====================================================================
+   HERO con el cielo del login
+   ===================================================================== */
+.solutions-page .page-hero {
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 74vh, 700px);
+  padding: clamp(64px, 9vh, 104px) 0 clamp(150px, 18vh, 190px);
+}
+
+.solutions-page .page-hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.65fr;
-  align-items: end;
-  gap: 90px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 90px);
 }
 
-.page-hero h1,
-.contact-copy h1 {
+.solutions-page .page-hero h1 {
+  max-width: 700px;
   margin-bottom: 0;
-  font-size: clamp(2.7rem, 5vw, 4.6rem);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
 }
 
-.page-hero-grid > p,
-.page-hero-grid > div:last-child > p {
-  margin-bottom: 0;
-  font-size: 1.08rem;
+/* La tarjeta: el ciclo del negocio (cuatro nodos de luz, uno por módulo) y la entradilla. */
+.solutions-page .page-hero-card {
+  --glass-pad: clamp(26px, 3vw, 36px);
+
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
 }
 
-.solution-stack {
-  border-top: 1px solid var(--line);
+.solutions-page .page-hero-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 1.04rem;
+  line-height: 1.7;
 }
 
-.solution-row {
+.solutions-page .hero-cycle {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.solutions-page .hero-cycle i {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  background: var(--blue);
+  border: 3px solid rgba(2, 8, 20, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(143, 196, 255, 0.5), 0 0 14px var(--blue);
+}
+
+.solutions-page .hero-cycle i:nth-of-type(2) {
+  background: var(--teal);
+  box-shadow: 0 0 0 1px rgba(57, 214, 207, 0.5), 0 0 14px var(--teal);
+}
+
+.solutions-page .hero-cycle i:nth-of-type(3) {
+  background: #6fd17a;
+  box-shadow: 0 0 0 1px rgba(111, 209, 122, 0.5), 0 0 14px #6fd17a;
+}
+
+.solutions-page .hero-cycle i:nth-of-type(4) {
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(185, 220, 137, 0.5), 0 0 14px var(--lime);
+}
+
+.solutions-page .hero-cycle b {
+  flex: 1 1 auto;
+  height: 2px;
+  margin: 0 6px;
+  background: linear-gradient(90deg, rgba(31, 134, 255, 0.7), rgba(57, 214, 207, 0.7));
+  border-radius: 2px;
+}
+
+.solutions-page .hero-cycle b:nth-of-type(2) {
+  background: linear-gradient(90deg, rgba(57, 214, 207, 0.7), rgba(111, 209, 122, 0.7));
+}
+
+.solutions-page .hero-cycle b:nth-of-type(3) {
+  background: linear-gradient(90deg, rgba(111, 209, 122, 0.7), rgba(140, 198, 63, 0.7));
+}
+
+/* =====================================================================
+   LOS CUATRO MÓDULOS — suben sobre el mar del hero
+   ===================================================================== */
+.solutions-page .solution-section {
+  z-index: 2;
+  margin-top: -96px;
+  padding-top: 0;
+}
+
+.solutions-page .solution-stack {
   display: grid;
-  grid-template-columns: 70px 0.8fr 1fr;
-  gap: 42px;
-  padding: 52px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 18px;
 }
 
-.solution-index {
-  color: var(--cyan-500);
-  font-size: 0.8rem;
-  font-weight: 850;
+.solutions-page .solution-row {
+  --glass-pad: clamp(26px, 3.4vw, 44px);
+
+  display: grid;
+  grid-template-columns: 64px minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(22px, 3.4vw, 42px);
+  scroll-margin-top: 110px;
 }
 
-.solution-row h2 {
-  margin: 7px 0 0;
-  font-size: 2rem;
+/* El primero sube sobre el fundido del cielo animado: por eso ninguno lleva desenfoque
+   (.vc-glass--flat, relleno casi opaco): nada de vidrio recalculando el canvas en cada fotograma.
+   Al pasar el ratón o al llegar por un enlace (#inventario, #analitica…) el borde se enciende. */
+.solutions-page .solution-row::after {
+  transition: border-color 220ms ease;
 }
 
-.solution-row p {
+.solutions-page .solution-row:hover::after,
+.solutions-page .solution-row:target::after {
+  border-color: rgba(143, 196, 255, 0.38);
+}
+
+.solutions-page .solution-index {
+  margin: 4px 0 0;
+}
+
+.solutions-page .solution-row:nth-child(even) .solution-index {
+  color: #e3f3cf;
+  background: rgba(140, 198, 63, 0.16);
+  border-color: rgba(185, 220, 137, 0.32);
+}
+
+.solutions-page .solution-row .mini-label {
+  margin-bottom: 0;
+}
+
+.solutions-page .solution-row:nth-child(even) .mini-label {
+  color: var(--lime-soft);
+}
+
+.solutions-page .solution-row h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.solutions-page .solution-row p:not(.mini-label) {
   margin-bottom: 20px;
+  color: var(--text-soft);
+  font-size: 1.02rem;
 }
 
-.check-list {
+/* Las capacidades: píldoras de noche con un check lima (decorativo). Pueden partirse en dos
+   líneas: los textos largos no desbordan en móvil. */
+.solutions-page .check-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.check-list li {
-  padding: 7px 12px;
-  color: #475e70;
-  background: #fff;
-  border: 1px solid var(--line);
+.solutions-page .check-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 13px 7px 11px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 650;
+  line-height: 1.4;
 }
 
-.split-panel {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 90px;
+.solutions-page .check-list li::before {
+  flex: 0 0 auto;
+  color: var(--lime);
+  content: "✓";
+  content: "✓" / "";
+  font-weight: 900;
 }
 
-.role-grid {
+/* =====================================================================
+   ROLES (banda)
+   ===================================================================== */
+/* La banda .section-muted (filos de luz arriba y abajo) con velos de aurora fijos, sin animación:
+   lima arriba a la derecha (sobre las tarjetas de rol) y azul abajo a la izquierda. */
+.solutions-page .roles-band {
+  background:
+    linear-gradient(90deg, transparent, rgba(57, 214, 207, 0.35) 50%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(143, 196, 255, 0.08), transparent) bottom / 100% 1px no-repeat,
+    radial-gradient(40% 55% at 100% 0%, rgba(140, 198, 63, 0.07), transparent 72%),
+    radial-gradient(45% 60% at 0% 100%, rgba(31, 134, 255, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(7, 16, 33, 0.72), rgba(11, 20, 36, 0.72));
+}
+
+.solutions-page .split-panel {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 90px);
+}
+
+.solutions-page .split-panel > div:first-child > p:not(.eyebrow) {
+  margin-bottom: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-lead);
+}
+
+.solutions-page .role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
-.role-grid article {
-  padding: 28px 22px;
-  background: var(--surface-soft);
-  border-radius: var(--radius-sm);
+.solutions-page .role-grid article {
+  --glass-pad: 28px 22px;
 }
 
-.role-grid strong,
-.role-grid span {
+.solutions-page .role-grid strong,
+.solutions-page .role-grid span {
   display: block;
 }
 
-.role-grid span {
+/* Un punto de luz antes de cada rol: azul, turquesa, lima. */
+.solutions-page .role-grid strong {
+  color: var(--text-strong);
+  font-size: 1.05rem;
+}
+
+.solutions-page .role-grid strong::before {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin-bottom: 16px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--blue);
+  content: "";
+}
+
+.solutions-page .role-grid article:nth-child(2) strong::before {
+  background: var(--teal);
+  box-shadow: 0 0 12px var(--teal);
+}
+
+.solutions-page .role-grid article:nth-child(3) strong::before {
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+}
+
+.solutions-page .role-grid span {
   margin-top: 8px;
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* =====================================================================
+   CIERRE
+   ===================================================================== */
+.solutions-page .cta-section {
+  padding-top: 64px;
+}
+
+.solutions-page .cta-panel {
+  --glass-pad: clamp(32px, 4vw, 48px) clamp(28px, 4.4vw, 56px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.solutions-page .cta-panel h2 {
+  max-width: 720px;
+  margin-bottom: 0;
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+}
+
+.solutions-page .cta-panel .button {
+  flex: 0 0 auto;
+}
+
+/* =====================================================================
+   CORTES
+   ===================================================================== */
+/* Las tres tarjetas de rol necesitan el ancho completo antes que el resto. */
+@media (max-width: 1100px) {
+  .solutions-page .split-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 980px) {
+  .solutions-page .page-hero {
+    min-height: 0;
+    padding: 64px 0 160px;
+  }
+
+  .solutions-page .page-hero-grid,
+  .solutions-page .split-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .solutions-page .page-hero-card {
+    justify-self: start;
+    max-width: 560px;
+  }
+
+  .solutions-page .solution-row {
+    grid-template-columns: 50px minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .solutions-page .section {
+    padding: 76px 0;
+  }
+
+  .solutions-page .page-hero {
+    padding: 56px 0 150px;
+  }
+
+  .solutions-page .solution-section {
+    padding-top: 0;
+  }
+
+  .solutions-page .solution-row {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 14px 18px;
+  }
+
+  .solutions-page .solution-row > div:last-child {
+    grid-column: 2;
+  }
+
+  .solutions-page .role-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solutions-page .cta-section {
+    padding-top: 24px;
+  }
+
+  .solutions-page .cta-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .solutions-page .page-hero {
+    padding-top: 72px;
+  }
+
+  .solutions-page .solution-row {
+    --glass-pad: 24px 20px;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .solutions-page .solution-row > div:last-child {
+    grid-column: auto;
+  }
+
+  .solutions-page .solution-index {
+    margin: 0;
+  }
+}
+
+/* Tableta y móvil: el vidrio sin desenfoque. Detrás solo está la noche (las capas fijas de aurora y
+   estrellas, que se mueven al desplazarse): el desenfoque no se ve y obligaría a recalcularlo en
+   cada fotograma del desplazamiento. Un poco más opaco, así el texto gana contraste; el --flat
+   conserva su relleno, algo más opaco todavía. El hero queda fuera: su vidrio ya lo resuelve
+   glass.css sobre el cielo vivo, y así no se pisa el viaje de la luz por el borde (.is-closing). */
+@media (max-width: 1023px) {
+  .solutions-page section:not([data-sky]) .vc-glass::after {
+    background: var(--glass-sheen), rgba(7, 16, 33, 0.8);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .solutions-page section:not([data-sky]) .vc-glass--flat::after {
+    background: var(--glass-sheen), rgba(9, 18, 36, 0.86);
+  }
+
+  .solutions-page section:not([data-sky]) .vc-glass--accent::after {
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgba(140, 198, 63, 0.1), transparent 60%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 40%),
+      rgba(7, 16, 33, 0.8);
+  }
+}
+
+/* Menos transparencia: el vidrio de la página, opaco (va después del bloque de tableta). */
+@media (prefers-reduced-transparency: reduce) {
+  .solutions-page section:not([data-sky]) .vc-glass::after {
+    background: var(--night-900);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-page .solution-row::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .solutions-page :is(.page-hero h1, .cta-panel h2) {
+    background: none;
+    color: CanvasText;
+  }
+
+  .solutions-page .check-list li {
+    border-color: CanvasText;
+  }
 }
