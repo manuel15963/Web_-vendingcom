@@ -107,8 +107,9 @@ function start() {
   }
 
   frameTimer = window.setTimeout(closeFrames, FRAME_FALLBACK_MS);
-  watchZones();
-  pauseOffscreen();
+  // Reciben el cielo que acaba de nacer: desde aquí siempre existe (solo se descarta arriba, sin WebGL).
+  watchZones(sky);
+  pauseOffscreen(sky);
 }
 
 /**
@@ -146,7 +147,8 @@ function closeFrames() {
   }
   framesClosed = true;
   window.clearTimeout(frameTimer);
-  const cards = stage ? Array.from(stage.querySelectorAll('.acc-card')) : [];
+  // Solo se llega con escenario: desde start() o desde el cielo, que solo nacen si lo hay.
+  const cards = Array.from(stage.querySelectorAll('.acc-card'));
   const animate = root.classList.contains('acc-frames-open') && !reduceQuery.matches;
   root.classList.remove('acc-frames-open');
   if (!animate) {
@@ -167,7 +169,7 @@ function closeFrames() {
  * página, así que el desplazamiento no las cambia): se miden cuando cambian de tamaño, al
  * cambiar de idioma, al cargar la fuente y al terminar las entradas animadas.
  */
-function watchZones() {
+function watchZones(engine) {
   const copy = stage.querySelector('.acc-hero-copy');
   const flow = stage.querySelector('.acc-flow');
   const demo = stage.querySelector('.acc-card--demo');
@@ -175,12 +177,9 @@ function watchZones() {
 
   const update = () => {
     queued = 0;
-    if (!sky) {
-      return;
-    }
     // texto: el título y su párrafo (ahí se calma el cielo); tarjeta: los dos pasos; panel: la
     // demostración (ahí no se calma nada, pero la luna y la cruz no se esconden detrás).
-    sky.setZones(textRectOf(copy), rectOf(flow), rectOf(demo));
+    engine.setZones(textRectOf(copy), rectOf(flow), rectOf(demo));
   };
   const schedule = () => {
     if (!queued) {
@@ -250,16 +249,13 @@ function textRectOf(element) {
  * arriba (observeVisible, el mismo de site-sky.js): al bajar del todo, el borde del cielo que queda
  * detrás de la cabecera ya no lo mantiene animando.
  */
-function pauseOffscreen() {
+function pauseOffscreen(engine) {
   observeVisible(canvas, (visible) => {
-    if (!sky) {
-      return;
-    }
     skyInView = visible;
     if (skyInView) {
-      sky.start();
+      engine.start();
     } else {
-      sky.stop();
+      engine.stop();
       stage.style.setProperty('--storm', '0');
     }
   });
