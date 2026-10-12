@@ -53,10 +53,14 @@
     setBusy(true);
     show('', '');
 
+    /* Lo enviado se guarda: el aviso nombra el correo al que de verdad se mandó el acceso, aunque
+       el campo se cambie mientras se espera la respuesta. */
+    var payload = buildPayload();
+
     fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildPayload())
+      body: JSON.stringify(payload)
     })
       .then(function (response) {
         return response.json()
@@ -72,7 +76,7 @@
           });
       })
       .then(function () {
-        var correo = value('correo');
+        var correo = payload.email;
 
         form.reset();
         show('ok', {

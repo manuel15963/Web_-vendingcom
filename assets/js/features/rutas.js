@@ -197,15 +197,18 @@
     var ruta = {};
     CAMPOS.forEach(function (campo) { ruta[campo] = document.getElementById(campo).value.trim(); });
 
+    /* El código no puede repetirse ni al añadir ni al editar (al editar, sí puede quedarse con el
+       suyo): dos rutas con el mismo código se editaban y se borraban juntas. */
+    if (rutas.some(function (r) { return r.codigo === ruta.codigo && r.codigo !== editando; })) {
+      window.alert(t('rutas.alert.duplicate', 'Ese código de ruta ya existe.'));
+      return;
+    }
+
     if (editando) {
       var indice = rutas.findIndex(function (r) { return r.codigo === editando; });
       if (indice === -1) { return; }
       rutas[indice] = ruta;
     } else {
-      if (rutas.some(function (r) { return r.codigo === ruta.codigo; })) {
-        window.alert(t('rutas.alert.duplicate', 'Ese código de ruta ya existe.'));
-        return;
-      }
       rutas.push(ruta);
     }
 

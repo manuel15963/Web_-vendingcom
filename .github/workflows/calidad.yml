@@ -1,0 +1,113 @@
+# Calidad de la landing: pruebas (Vitest + jsdom), cobertura mínima y SonarQube Cloud.
+#   · En todas las ramas del flujo: pruebas + cobertura (mínimo 80 %; 90 % si va a main).
+#   · Solo en push a main o en un PR hacia main: análisis de SonarQube Cloud, esperando su
+#     quality gate. Si el repositorio no tiene el secreto SONAR_TOKEN, el paso se salta.
+# El sitio se sigue publicando tal cual (Render, sin build): nada de esto interviene en el deploy.
+name: Calidad
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: Pruebas, cobertura y SonarQube Cloud
+    runs-on: ubuntu-latest
+    env:
+      # Solo dice si el secreto existe; el token en sí va únicamente en el paso de Sonar.
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+        with:
+          # Historia completa: Sonar la usa para el código nuevo y la autoría de cada línea.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          # vitest 5 y jsdom 30 piden Node ^22.22 || ^24.15 || >= 26 (Node 20 ya no tiene soporte).
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --ignore-scripts
+
+      - name: Pruebas con cobertura
+        id: pruebas
+        run: npm run test:cov
+
+      - name: Comprobar la cobertura mínima
+        env:
+          MIN_COBERTURA: ${{ (github.ref == 'refs/heads/main' || github.base_ref == 'main') && '90' || '80' }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs';
+
+          const total = JSON.parse(readFileSync('coverage/coverage-summary.json', 'utf8')).total;
+          const minimo = Number(process.env.MIN_COBERTURA);
+          // La fórmula de Sonar: (líneas cubiertas + ramas cubiertas) / (líneas + ramas).
+          const cubiertas = total.lines.covered + total.branches.covered;
+          const totales = total.lines.total + total.branches.total;
+          const cobertura = totales === 0 ? 100 : (100 * cubiertas) / totales;
+          const pct = (valor) => valor.toFixed(2) + ' %';
+          const fila = (nombre, m) => '| ' + nombre + ' | ' + m.covered + ' | ' + m.total + ' | ' + pct(m.pct) + ' |';
+          const aprobada = cobertura >= minimo;
+
+          const tabla = [
+            '### Cobertura de pruebas',
+            '',
+            '| Métrica | Cubiertas | Total | % |',
+            '| --- | ---: | ---: | ---: |',
+            fila('Líneas', total.lines),
+            fila('Ramas', total.branches),
+            fila('Sentencias', total.statements),
+            fila('Funciones', total.functions),
+            '| **Cobertura (fórmula de Sonar)** | **' + cubiertas + '** | **' + totales + '** | **' + pct(cobertura) + '** |',
+            '',
+            (aprobada ? 'Cumple' : 'NO cumple') + ' el mínimo exigido: **' + minimo + ' %**.',
+            '',
+          ].join('\n');
+
+          console.log(tabla);
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, tabla + '\n');
+          }
+          if (!aprobada) {
+            console.log('::error::La cobertura es ' + pct(cobertura) + ' y el mínimo es ' + minimo + ' %.');
+            process.exit(1);
+          }
+          JS
+
+      - name: Guardar el informe de cobertura
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura
+          path: coverage/
+          if-no-files-found: warn
+          retention-days: 14
+
+      # Corre aunque falle la cobertura mínima (las pruebas sí pasaron): Sonar recibe los datos
+      # igual y el job sigue en rojo por el paso anterior.
+      - name: SonarQube Cloud
+        if: >-
+          ${{ !cancelled() && steps.pruebas.outcome == 'success' && env.HAS_SONAR_TOKEN == 'true' &&
+          ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          (github.event_name == 'pull_request' && github.base_ref == 'main')) }}
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
