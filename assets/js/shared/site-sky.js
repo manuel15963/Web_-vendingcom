@@ -19,11 +19,11 @@
  * Reglas: como máximo UN cielo WebGL por página (los demás [data-sky] quedan con el respaldo
  * CSS) y siempre en el hero. CSP: módulo propio, sin código en línea.
  *
- * Uso (auto-inicio): <script type="module" src="…/assets/js/shared/site-sky.js?v=15"></script>
+ * Uso (auto-inicio): <script type="module" src="…/assets/js/shared/site-sky.js?v=16"></script>
  * y data-sky en el hero. API: initSiteSky(contenedor, opciones) · getSiteSky(contenedor).
  */
 // ?v= igual que acceso.js: misma URL = mismo módulo (no se descarga dos veces).
-import { LoginSky, SKY_INTRO_MS } from '../features/aurora-sky.js?v=14';
+import { LoginSky, SKY_INTRO_MS } from '../features/aurora-sky.js?v=15';
 
 /** Lo que tarda la luz en recorrer el borde (.vc-frame en components/glass.css: 1.1 s) + margen. */
 const FRAME_CLOSE_MS = 1300;
