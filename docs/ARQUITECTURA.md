@@ -26,6 +26,7 @@ Web_-vendingcom/
 │   │   ├── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
 │   │   └── rutas.html            # Gestión de rutas (aporte del equipo; espejo de features/route-visits)
 │   ├── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
+│   │   ├── index.html            # Directorio de clientes: indicadores, buscador, filtro, orden y ficha (espejo de customers-list)
 │   │   └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
 │   └── apartadoRoles/            # Feature Roles (aporte del equipo), enlazada desde el panel de la demo
 │       └── roles.html            # Administración de roles y permisos (espejo de features/roles)
@@ -53,6 +54,7 @@ Web_-vendingcom/
 │   │       ├── contact.css       # Contacto; hero .contact-section (las .form-* son solo de esta página)
 │   │       ├── access.css        # Acceso: el cielo detrás de la primera pantalla + marco de luz de sus tarjetas + pantalla de carga del login (.acc-launch); todo bajo body.access-shell
 │   │       ├── cliente.css       # Réplica del formulario Nuevo cliente («Noche limeña»); todo dentro de .clientes-stage
+│   │       ├── clientes-listado.css # Réplica del directorio de clientes («Noche limeña»); todo dentro de .clientes-listado-stage
 │   │       ├── apartadoRoles.css # Réplica del módulo Roles («Noche limeña»); todo dentro de .roles-stage
 │   │       ├── rutas.css         # Réplica del módulo Rutas («Noche limeña»); todo dentro de .rutas-stage
 │   │       ├── error404.css      # Página 404; todo bajo body.error-page
@@ -69,6 +71,7 @@ Web_-vendingcom/
 │   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
 │   │       ├── aurora-sky.js     # GENERADO por tools/generar-aurora-sky.mjs desde vendingcom-app (login-sky.ts): minificado, shaders sin comentarios y solo LoginSky + SKY_INTRO_MS; no se edita a mano
+│   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
 │   ├── i18n/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
@@ -163,6 +166,7 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `pages/demo/maquinas.html` | `features/machines` (machines-list) | ADM · SUP |
 | `pages/demo/nueva-maquina.html` | `features/machines` (machine-form-modal) | ADM |
 | `pages/demo/rutas.html` (equipo) | `features/route-visits` | ADM · SUP · OPE |
+| `pages/clientes/index.html` (equipo) | `features/customers` (customers-list) | ADM · SUP |
 | `pages/clientes/cliente.html` (equipo) | `features/customers` (customer-form-modal) | ADM |
 | `pages/apartadoRoles/roles.html` (equipo) | `features/roles` | ADM |
 | *(roadmap)* `pages/demo/ops-center/` | `features/ops-center` | ADM · SUP |
@@ -198,7 +202,7 @@ Las hojas de página se cargan **después** de los componentes: una página afin
 | `access.css` | `body.access-shell` | |
 | `demo.css` | `.demo-*` (`.demo-hero`, `.demo-stage`, `.demo-frame`, `main.demo-app-page`), `.access-gate`, `.module-*`, `.back-link`, `.machine-detail-note` | Lo común de las páginas de la demo (también Clientes, Roles y Rutas). Sin reglas de elemento sueltas (`table`, `th`…). |
 | `app-replica.css` · `app-dashboard.css` | `.vc-app-replica` / `.vc-modal-stage` · `.vd-replica` | Réplicas en «Noche limeña». |
-| `cliente.css` · `apartadoRoles.css` · `rutas.css` | `.clientes-stage` · `.roles-stage` · `.rutas-stage` | Réplicas del equipo en «Noche limeña». |
+| `cliente.css` · `clientes-listado.css` · `apartadoRoles.css` · `rutas.css` | `.clientes-stage` · `.clientes-listado-stage` · `.roles-stage` · `.rutas-stage` | Réplicas del equipo en «Noche limeña». |
 
 ### Tokens
 
@@ -307,7 +311,7 @@ Medido y aceptado: el primer layout de la carga en teléfono ×4 (100–180 ms, 
 
 ### Páginas del equipo: Clientes, Roles y Rutas
 
-Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `rutas.css`) van en el **modo oscuro «Noche limeña» del aplicativo** (`src/theme/variables.scss` · `html.ion-palette-dark`): página `#0a1628`, barra `#0d1b30`, tarjetas `#111f36`, texto `#e2e8f0`, secundario `#cbd5e1`, apoyo `#94a3b8`, acento `#60a5fa` y los estados claros (`#4ade80`, `#fbbf24`, `#f87171`). Estructura y lógica intactas (el mismo HTML de la réplica y `rutas.js` sin cambios); todo sigue bajo su clase raíz.
+Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `apartadoRoles.css`, `rutas.css`) van en el **modo oscuro «Noche limeña» del aplicativo** (`src/theme/variables.scss` · `html.ion-palette-dark`): página `#0a1628`, barra `#0d1b30`, tarjetas `#111f36`, texto `#e2e8f0`, secundario `#cbd5e1`, apoyo `#94a3b8`, acento `#60a5fa` y los estados claros (`#4ade80`, `#fbbf24`, `#f87171`). Estructura y lógica intactas (el mismo HTML de la réplica y `rutas.js` sin cambios); todo sigue bajo su clase raíz. El directorio de clientes (APF2 de Ronald Puma) conserva su diseño y sus funciones, pero se reescribió al sistema del sitio: el escenario de la demo, JavaScript sin `innerHTML` y traducido, y sus pruebas (`tests/features/clientes-listado.test.js`).
 
 - **Marcado común con la demo** (el de `pages/demo/maquinas.html`): hero `<section class="demo-hero demo-hero--compact" data-sky>` con `[data-sky-text]` y el aviso como `[data-sky-card]`; la réplica es `.demo-stage` (flota sobre el mar del hero) y además `.vc-glass .vc-glass--flat` con `<span class="vc-corners">` como primer hijo; la franja final es `.access-gate.vc-glass.vc-glass--accent` con su botón `.button` (sin flecha, como en el original: toma `--btn-gradient-tight` del sistema).
 - **Marco opaco:** la superficie de la tarjeta (el `::after` de `.vc-glass`) es la noche del aplicativo y va **sin** `backdrop-filter`. Lo que toca los bordes se recorta con la misma esquina: la barra de Roles y los círculos de Clientes (`clip-path` con `var(--cut)`).
@@ -329,7 +333,7 @@ Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `ruta
 
 ## Reglas del APF1
 
-- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`) el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
