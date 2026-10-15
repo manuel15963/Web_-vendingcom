@@ -10,7 +10,7 @@ El sitio utiliza una arquitectura estática por capas, proporcional al alcance d
 Web_-vendingcom/
 ├── index.html                    # Shell de entrada (espejo de home/ en la app)
 ├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
-├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 10 URL canónicas
+├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 11 URL canónicas
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
 │   │   └── index.html            # Catálogo de módulos y capacidades
@@ -18,6 +18,8 @@ Web_-vendingcom/
 │   │   └── index.html            # Formulario demostrativo con validación HTML
 │   ├── acceso/
 │   │   └── index.html            # Punto único de autorización e ingreso (espejo de features/auth)
+│   ├── privacidad/
+│   │   └── index.html            # Política de privacidad (Ley N.° 29733), enlazada desde el pie y el formulario
 │   ├── demo/                     # Feature de demostración
 │   │   ├── index.html            # Panel general (espejo de features/dashboard)
 │   │   ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
@@ -53,7 +55,8 @@ Web_-vendingcom/
 │   │       ├── cliente.css       # Réplica del formulario Nuevo cliente («Noche limeña»); todo dentro de .clientes-stage
 │   │       ├── apartadoRoles.css # Réplica del módulo Roles («Noche limeña»); todo dentro de .roles-stage
 │   │       ├── rutas.css         # Réplica del módulo Rutas («Noche limeña»); todo dentro de .rutas-stage
-│   │       └── error404.css      # Página 404; todo bajo body.error-page
+│   │       ├── error404.css      # Página 404; todo bajo body.error-page
+│   │       └── privacidad.css    # Política de privacidad; todo bajo body.privacy-page
 │   ├── js/
 │   │   ├── core/                 # Infraestructura transversal (= core/ de la app)
 │   │   │   ├── lang-boot.js      # Arranque síncrono del idioma, en <head> antes de pintar
@@ -71,7 +74,7 @@ Web_-vendingcom/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
 │   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
 │   │       └── <pagina>.js       # Uno por página: index, soluciones, contacto, acceso, demo,
-│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404
+│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404, privacidad
 │   └── images/
 │       ├── brand/
 │       │   ├── vendingcom-logo.webp  # Logo que se sirve (24 KB), en <picture> con el PNG de respaldo
@@ -242,7 +245,7 @@ Las hojas de página se cargan **después** de los componentes: una página afin
 
 ### Cabecera y pie
 
-El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=17`), y se sube cuando cambia algún `@import`.
+El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=18`), y se sube cuando cambia algún `@import`.
 
 ### El cielo del hero (`assets/js/shared/site-sky.js`)
 
@@ -319,13 +322,18 @@ Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `ruta
 - **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
 - **Logo**: siempre `<picture>` con `vendingcom-logo.webp` y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png` y el icono de iPhone, `apple-touch-icon.png`. Lo comprueba `tests/sitio/logo.test.js`.
 
+## Privacidad y datos estructurados
+
+- **Política de privacidad** (`pages/privacidad/`): la exige la Ley N.° 29733 porque el formulario de Contacto recoge datos personales. Se enlaza desde el pie de todas las páginas (`common.footer.privacy`) y desde la casilla de consentimiento (se abre en otra pestaña para no perder lo escrito). Nombra cada dato que envía el formulario, los proveedores y dónde están (Google Cloud `us-west1`, Supabase en AWS `us-west-2`, Gmail y Render), el correo para ejercer los derechos y que no hay cookies. **Si el formulario pide un dato nuevo, o cambia un proveedor, primero se actualiza la política** (y su fecha): lo comprueba `tests/sitio/privacidad.test.js`.
+- **Datos estructurados** (JSON-LD de schema.org, en el `<head>`): la portada describe la organización, el sitio y sus preguntas frecuentes (las mismas, letra por letra, que se ven); cada página interior, su ruta de navegación (`BreadcrumbList`), con las mismas URL que su canonical y el sitemap. No son JavaScript: la CSP no los bloquea. Lo comprueba `tests/sitio/datos-estructurados.test.js`. Una página nueva añade su bloque de migas.
+
 ## Reglas del APF1
 
 - El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`) el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=17` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=18` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
