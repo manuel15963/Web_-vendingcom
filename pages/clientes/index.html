@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Listado demostrativo de clientes de VENDINGCOM.">
+<title>Clientes | VENDINGCOM</title>
+<link rel="icon" type="image/png" href="../../assets/images/brand/vendingcom-logo.png">
+<link rel="stylesheet" href="../../assets/css/main.css?v=11">
+<link rel="stylesheet" href="../../assets/css/pages/clientes-listado.css?v=1">
+<script src="../../assets/js/clientes-listado.js" defer></script>
+</head>
+<body class="clientes-listado-page">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="container nav-shell">
+<a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal"><img src="../../assets/images/brand/vendingcom-logo.png" alt="VENDINGCOM"></a>
+<nav aria-label="Navegación principal"><ul class="nav-list"><li><a class="nav-link" href="../../index.html">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html">Soluciones</a></li><li><a class="nav-link active" href="../demo/index.html">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html">Contacto</a></li><li><a class="nav-link" href="../acceso/index.html">Acceso</a></li></ul></nav>
+<a class="button button-small button-secondary" href="../demo/index.html">Volver al panel</a></div></header>
+<div class="demo-ribbon" role="note"><strong>Entorno demostrativo</strong><span>Datos ficticios · No se conecta con producción ni guarda cambios</span></div>
+<main id="contenido" class="container cl-page">
+<div class="cl-heading"><div><p class="cl-eyebrow"><span></span> ADMINISTRACIÓN / DIRECTORIO</p><h1>Clientes <span id="clTitleCount">03</span></h1><p class="cl-subtitle">Administra y consulta tus relaciones comerciales desde un solo lugar.</p></div><a class="cl-primary" href="cliente.html"><b>＋</b> Nuevo cliente</a></div>
+<section class="cl-stats" aria-label="Resumen de clientes">
+<article class="cl-stat"><div class="cl-stat-top">Total de clientes <span class="cl-icon cl-purple">♙</span></div><strong id="clTotal">03</strong><small>Registros en el directorio</small></article>
+<article class="cl-stat"><div class="cl-stat-top">Clientes activos <span class="cl-icon cl-green">✓</span></div><strong id="clActive">03</strong><small>Relaciones vigentes</small></article>
+<article class="cl-stat"><div class="cl-stat-top">Clientes inactivos <span class="cl-icon cl-orange">Ⅱ</span></div><strong id="clInactive">00</strong><small>Para revisar</small></article>
+</section>
+<section class="cl-panel" aria-labelledby="clPanelTitle"><div class="cl-panel-head"><div><h2 id="clPanelTitle">Directorio de clientes</h2><p>Busca, filtra y consulta la información registrada.</p></div><button class="cl-sort" id="clSort" type="button">↕ <span>Ordenar A-Z</span></button></div>
+<div class="cl-toolbar"><label class="cl-search"><span aria-hidden="true">⌕</span><input id="clSearch" type="search" placeholder="Buscar por nombre, razón social o correo…" autocomplete="off"><kbd>Ctrl K</kbd></label><div class="cl-filters" role="group" aria-label="Filtrar por estado"><button class="selected" data-filter="todos">Todos <span id="clAllCount">3</span></button><button data-filter="activo">Activos <span id="clActiveCount">3</span></button><button data-filter="inactivo">Inactivos <span id="clInactiveCount">0</span></button></div></div>
+<div class="cl-table-head"><span>CLIENTE</span><span>CONTACTO</span><span>ESTADO</span><span>ACCIONES</span></div><div id="clRows" class="cl-rows"></div>
+<div id="clEmpty" class="cl-empty" hidden><strong>No encontramos clientes</strong><p>Prueba con otro término o cambia el filtro.</p><button type="button" id="clClear">Limpiar búsqueda</button></div>
+<footer class="cl-panel-foot"><span id="clResults">Mostrando 3 clientes</span><span class="cl-demo-note">Vista de demostración · Datos de ejemplo</span></footer></section>
+<div class="cl-bottom"><a href="../demo/index.html">← Volver al panel de demostración</a><span>© 2026 VENDINGCOM</span></div>
+</main>
+<div id="clToast" class="cl-toast" role="status" aria-live="polite"></div>
+<div id="clDetailBackdrop" class="cl-backdrop" hidden><section class="cl-detail" role="dialog" aria-modal="true" aria-labelledby="clDetailTitle"><button type="button" id="clDetailClose" class="cl-detail-close" aria-label="Cerrar">×</button><div id="clDetailAvatar" class="cl-detail-avatar">CA</div><p class="cl-eyebrow">FICHA DEL CLIENTE</p><h2 id="clDetailTitle">Cliente</h2><p id="clDetailType" class="cl-detail-type"></p><div class="cl-detail-email"><span>Correo electrónico</span><strong id="clDetailEmail"></strong></div><div class="cl-detail-status" id="clDetailStatus"></div><p class="cl-detail-note">Esta información es ficticia y solo sirve para probar la interfaz.</p><button type="button" class="cl-primary cl-detail-ok" id="clDetailOk">Entendido</button></section></div>
+</body></html>
