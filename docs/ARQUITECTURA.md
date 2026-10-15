@@ -62,7 +62,7 @@ Web_-vendingcom/
 │   │   └── features/             # Un archivo por feature que lo necesite
 │   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
-│   │       ├── aurora-sky.js     # GENERADO con esbuild desde vendingcom-app login-sky.ts @9ca8d030; no se edita a mano
+│   │       ├── aurora-sky.js     # GENERADO por tools/generar-aurora-sky.mjs desde vendingcom-app (login-sky.ts): minificado, shaders sin comentarios y solo LoginSky + SKY_INTRO_MS; no se edita a mano
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
 │   ├── i18n/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
@@ -76,6 +76,8 @@ Web_-vendingcom/
 │           ├── vending.svg           # Iconografía reutilizable de las feature-cards
 │           ├── inventory.svg
 │           └── activity.svg
+├── tools/
+│   └── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
 └── docs/
     ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
     ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación): tokens y componentes
