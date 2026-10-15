@@ -1,0 +1,123 @@
+/* =====================================================================
+   PÁGINA 404 (404.html, en la raíz) — la noche del login (tema «Noche del Pacífico»).
+
+   Render la sirve en cualquier ruta que no exista. Misma composición que Contacto:
+     .error-hero[data-sky]     hero con el cielo WebGL (shared/site-sky.js) y su respaldo CSS
+     .error-copy[data-sky-text] el texto: el cielo se serena detrás de sus letras
+     .error-code               el «404» con el degradado del logo (decorativo, aria-hidden)
+     .error-card.vc-glass      los atajos (data-sky-card): sus corchetes se cierran con la luz
+
+   Todo va bajo body.error-page: esta hoja se carga en todas las páginas (main.css).
+   ===================================================================== */
+
+.error-page .error-hero {
+  display: flex;
+  align-items: center;
+  min-height: min(88vh, 820px);
+  padding: clamp(64px, 7vw, 104px) 0 clamp(96px, 10vw, 150px);
+}
+
+.error-page .error-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.error-page .error-copy {
+  max-width: 600px;
+}
+
+.error-page .error-code {
+  margin: 4px 0 8px;
+  font-size: clamp(5.5rem, 13vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  background: var(--accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.error-page .error-copy h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.error-page .error-copy > p:not(.eyebrow):not(.error-code) {
+  max-width: 520px;
+  margin: 0 0 36px;
+  color: var(--text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+}
+
+/* ---- Tarjeta de atajos ---- */
+.error-page .error-card {
+  padding: clamp(28px, 3vw, 40px);
+}
+
+.error-page .error-card h2 {
+  margin: 0 0 18px;
+  color: var(--text-strong);
+  font-size: var(--fs-h3);
+}
+
+.error-page .error-links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.error-page .error-links a {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: rgba(7, 16, 33, 0.45);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.error-page .error-links a:hover,
+.error-page .error-links a:focus-visible {
+  border-color: var(--glass-border-strong);
+  background: rgba(17, 29, 51, 0.7);
+  transform: translateX(4px);
+}
+
+.error-page .error-links strong {
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+}
+
+.error-page .error-links span {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 860px) {
+  .error-page .error-hero {
+    min-height: auto;
+  }
+
+  .error-page .error-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-page .error-links a {
+    transition: none;
+  }
+
+  .error-page .error-links a:hover,
+  .error-page .error-links a:focus-visible {
+    transform: none;
+  }
+}
