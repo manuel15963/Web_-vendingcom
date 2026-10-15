@@ -66,7 +66,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'privacidad.rights.claim': "If you aren't satisfied with the reply, you can file a complaint with the National Authority for Personal Data Protection of Peru's Ministry of Justice and Human Rights.",
 
   'privacidad.cookies.title': '8. Cookies and storage in your browser',
-  'privacidad.cookies.text': "This site doesn't use cookies or any analytics or advertising tools. It only stores in your browser (localStorage) the language you chose, to show it to you next time. The Routes demo keeps its sample data in sessionStorage, which is cleared when you close the tab. You can clear both from your browser settings.",
+  'privacidad.cookies.text': "This site doesn't use cookies or any analytics or advertising tools. It only stores in your browser (localStorage) the language you chose, to show it to you next time. The Routes and Machines demos keep their sample data, and whatever you register in them, in sessionStorage, which is cleared when you close the tab. You can clear both from your browser settings.",
 
   'privacidad.security.title': '9. How we protect your data',
   'privacidad.security.text': "The site and the service only work over an encrypted connection (HTTPS). The database can't be reached from the Internet: only the VENDINGCOM service reads it, and only the project team can see the requests.",
