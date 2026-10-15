@@ -29,6 +29,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'common.footer.preview': 'Preview',
   'common.footer.contact': 'Contact',
   'common.footer.access': 'System access',
+  'common.footer.privacy': 'Privacy policy',
   'common.footer.panel': 'Main dashboard',
   'common.footer.machines': 'Machines',
   'common.footer.newMachine': 'Register a machine',

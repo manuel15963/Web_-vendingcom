@@ -146,6 +146,18 @@
   margin-top: 1px;
 }
 
+/* Enlace a la política de privacidad dentro del texto de la casilla (se abre en otra pestaña:
+   así no se pierde lo escrito en el formulario). */
+.contact-section .consent a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-section .consent a:hover {
+  color: var(--text-strong);
+}
+
 /* Resultado del envío (lo rellena assets/js/shared/access-request-form.js con .ok / .error).
    Sin display propio: el atributo hidden lo oculta mientras no hay aviso. */
 .form-status {

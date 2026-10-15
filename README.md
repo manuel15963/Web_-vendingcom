@@ -12,6 +12,7 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 - `pages/demo/rutas.html`: gestión de rutas con búsqueda, filtro y formulario, enlazada desde el panel de la demo (espejo de `features/routes`).
 - `pages/contacto/index.html`: formulario demostrativo con validación HTML.
 - `pages/acceso/index.html`: punto único de acceso al login oficial del aplicativo (espejo de `features/auth`).
+- `pages/privacidad/index.html`: política de privacidad (Ley N.° 29733): qué datos recoge el formulario, para qué, dónde se guardan y cómo ejercer los derechos.
 
 ## Estructura
 

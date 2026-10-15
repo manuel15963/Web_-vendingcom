@@ -1,0 +1,125 @@
+/* =====================================================================
+   PÁGINA POLÍTICA DE PRIVACIDAD (pages/privacidad/index.html) — tema «Noche del Pacífico».
+
+   Misma composición que Contacto: el texto a la izquierda sobre el cielo y el resumen como
+   tarjeta de vidrio con corchetes de luz; debajo, la política completa en una columna de lectura.
+     .privacy-hero[data-sky]             hero con el cielo WebGL (shared/site-sky.js) y su respaldo
+     .privacy-hero-copy[data-sky-text]   título, entradilla y fecha de actualización
+     .privacy-summary.vc-glass           «En resumen» (data-sky-card), con la lista .vc-checks
+     .privacy-body > .privacy-block      los once apartados, a ~70 caracteres por línea
+
+   Todo va bajo body.privacy-page: esta hoja se carga en todas las páginas (main.css).
+   ===================================================================== */
+
+.privacy-page .privacy-hero {
+  padding: clamp(64px, 7vw, 104px) 0 clamp(80px, 9vw, 128px);
+}
+
+.privacy-page .privacy-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.privacy-page .privacy-hero-copy {
+  max-width: 620px;
+}
+
+.privacy-page .privacy-hero-copy h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.4rem, 4.3vw, 3.6rem);
+}
+
+.privacy-page .privacy-hero-copy > p:not(.eyebrow) {
+  max-width: 560px;
+  margin: 0 0 18px;
+  color: var(--text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+}
+
+.privacy-page .privacy-hero-copy > p.privacy-updated {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.privacy-page .privacy-summary {
+  padding: clamp(26px, 3vw, 38px);
+}
+
+.privacy-page .privacy-summary h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-h3);
+}
+
+.privacy-page .privacy-summary .vc-checks {
+  margin: 14px 0 0;
+}
+
+/* ---- La política completa ----
+   El contenedor conserva su ancho (el texto arranca en la misma línea que el título del hero) y
+   cada apartado se limita a una columna de lectura. */
+.privacy-page .privacy-block {
+  max-width: 760px;
+}
+
+.privacy-page .privacy-block + .privacy-block {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--night-line);
+}
+
+.privacy-page .privacy-block h2 {
+  margin: 0 0 14px;
+  color: var(--text-strong);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  scroll-margin-top: 110px;
+}
+
+.privacy-page .privacy-block p,
+.privacy-page .privacy-block li {
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+
+.privacy-page .privacy-block p {
+  margin: 0 0 14px;
+}
+
+.privacy-page .privacy-block p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-page .privacy-block ul {
+  margin: 0 0 14px;
+  padding-left: 1.25em;
+}
+
+.privacy-page .privacy-block li + li {
+  margin-top: 6px;
+}
+
+.privacy-page .privacy-block li::marker {
+  color: var(--lime);
+}
+
+.privacy-page .privacy-block a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page .privacy-block a:hover {
+  color: var(--text-strong);
+}
+
+@media (max-width: 860px) {
+  .privacy-page .privacy-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
