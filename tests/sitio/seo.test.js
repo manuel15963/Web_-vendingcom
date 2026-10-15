@@ -16,6 +16,7 @@ const PAGINAS = {
   'pages/apartadoRoles/roles.html': '/pages/apartadoRoles/roles.html',
   'pages/contacto/index.html': '/pages/contacto/',
   'pages/acceso/index.html': '/pages/acceso/',
+  'pages/privacidad/index.html': '/pages/privacidad/',
 };
 
 const IMAGEN = `${BASE}/assets/images/og/vendingcom-og.jpg`;
