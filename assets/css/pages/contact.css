@@ -1,28 +1,62 @@
-/* Contact */
+/* =====================================================================
+   PÁGINA CONTACTO — la noche del login del aplicativo (tema «Noche del Pacífico»).
+
+   Composición del login: el texto a la izquierda sobre el cielo (zona de calma) y el formulario
+   como la tarjeta de vidrio con esquinas cortadas y corchetes de luz, a la derecha.
+     .contact-section[data-sky]   hero con el cielo WebGL (assets/js/shared/site-sky.js) y su
+                                  respaldo CSS (components/sky.css)
+     .contact-copy[data-sky-text] el texto: el cielo se serena detrás de sus letras
+     .form-card.vc-glass--accent  la tarjeta (data-sky-card): sus .vc-corners se cierran cuando
+                                  llega la luz del cielo
+     form.vc-form                 campos oscuros con el filo de aurora (components/forms.css)
+     .contact-steps-section       la banda de los pasos, con velos de aurora fijos (sin animación)
+     .contact-steps               los tres pasos en tarjetas de vidrio pequeñas
+
+   Todo va bajo las clases propias de esta página (.contact-*, .form-card, .form-*): esta hoja se
+   carga en todas las páginas (main.css) y no debe filtrarse a otras.
+
+   Contraste (WCAG 2.x), medido en pantalla con el píxel más claro detrás de cada línea, sobre
+   varios fotogramas del cielo y sobre el respaldo CSS (ES y EN, 1366 × 900 y 390 × 844): ver el
+   informe de la migración. Colores sólidos sobre la noche: títulos #f8fafc, cuerpo #c3cfdc,
+   notas #94a3b8, etiquetas #cbd5e1, enlaces #8fc4ff; avisos: #c9e7a3 (listo) y #fecaca (error).
+   ===================================================================== */
+
+/* ---- Hero con cielo ---- */
 .contact-section {
-  background:
-    radial-gradient(circle at 7% 90%, rgba(31, 134, 255, 0.1), transparent 27%),
-    var(--surface-soft);
+  padding: clamp(64px, 7vw, 104px) 0 clamp(88px, 9vw, 136px);
 }
 
+/* El formulario es más alto que la pantalla: el texto va arriba (no centrado), junto al inicio
+   de la tarjeta; debajo queda el mar del cielo. */
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.85fr 0.75fr;
-  gap: 110px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  gap: clamp(40px, 6vw, 96px);
   align-items: start;
 }
 
 .contact-copy {
-  padding-top: 35px;
+  max-width: 600px;
+  padding-top: clamp(24px, 4.4vw, 72px);
+}
+
+.contact-copy h1 {
+  max-width: 600px;
+  margin-bottom: 24px;
+  font-size: clamp(2.5rem, 4.3vw, 3.75rem);
 }
 
 .contact-copy > p:not(.eyebrow) {
-  max-width: 570px;
-  margin: 28px 0 42px;
-  font-size: 1.05rem;
+  max-width: 540px;
+  margin: 0 0 40px;
+  color: var(--text-soft);
+  font-size: var(--fs-lead);
+  line-height: 1.7;
 }
 
+/* Ficha del proyecto: filas con un filo de luz arriba (se apaga hacia la derecha). */
 .contact-details {
+  max-width: 560px;
   margin: 0;
 }
 
@@ -30,208 +64,296 @@
   display: grid;
   grid-template-columns: 130px 1fr;
   gap: 20px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  background: linear-gradient(90deg, rgba(143, 196, 255, 0.3), rgba(143, 196, 255, 0.08) 70%, transparent) top / 100% 1px no-repeat;
+}
+
+.contact-details div:last-child {
+  background:
+    linear-gradient(90deg, rgba(143, 196, 255, 0.3), rgba(143, 196, 255, 0.08) 70%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(140, 198, 63, 0.3), rgba(140, 198, 63, 0.06) 70%, transparent) bottom / 100% 1px no-repeat;
 }
 
 .contact-details dt {
-  color: var(--muted);
-  font-size: 0.75rem;
+  padding-top: 3px;
+  color: var(--lime-soft);
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
 .contact-details dd {
   margin: 0;
-  color: var(--navy-950);
-  font-size: 0.9rem;
+  color: var(--text-strong);
+  font-size: 0.95rem;
   font-weight: 650;
+  line-height: 1.5;
 }
 
-.form-card {
-  padding: 38px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+/* ---- La tarjeta del formulario (vidrio del login) ---- */
+.contact-section .form-card {
+  --glass-pad: clamp(28px, 3.2vw, 40px);
+  /* El texto del botón de envío es largo y llega hasta el 83–88 % del ancho: el verde del
+     degradado del login entra más tarde (solo bajo la flecha) para que el blanco siga ≥ 4.66:1. */
+  --btn-gradient: linear-gradient(100deg, #0a55c9 0%, #0d68e6 72%, #0f6ef0 90%, #1a9be0 95%, #6cc23f 100%);
+
+  /* core/responsive.css le daba 20 px en móvil a la tarjeta clara de antes. */
+  padding: var(--glass-pad);
 }
 
 .form-heading {
-  margin-bottom: 30px;
+  margin-bottom: 26px;
 }
 
 .form-heading h2 {
-  margin: 6px 0 8px;
-  font-size: 2rem;
+  margin: 4px 0 10px;
+  font-size: clamp(1.6rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .form-heading p {
   margin: 0;
-  font-size: 0.8rem;
+  color: var(--text-soft);
+  font-size: var(--fs-small);
+  line-height: 1.6;
 }
 
-.form-group {
-  margin-bottom: 19px;
+.form-card form {
+  display: grid;
+  gap: 18px;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--navy-950);
-  font-size: 0.82rem;
-  font-weight: 720;
+.form-card .form-group {
+  margin: 0;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 13px 15px;
-  color: var(--ink);
-  background: #fbfcfc;
-  border: 1px solid #cfdadf;
-  border-radius: 10px;
-  outline: none;
-}
-
-.form-group textarea {
-  resize: vertical;
-}
-
-/* Nota bajo un campo: explica para que sirve sin competir con la etiqueta. */
-.form-group .field-hint {
-  display: block;
-  margin-top: 6px;
-  color: var(--slate-500, #5b6b73);
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-
-/* El enlace del texto de ayuda hereda su gris y no se distingue de la frase.
-   Aqui importa que se vea: es el atajo para quien no necesita el formulario. */
-.form-group .field-hint a {
-  color: var(--blue-700);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.form-group .field-hint a:hover {
-  color: var(--navy-950);
-}
-
-/* El selector de que necesita ocupa la fila entera: de el depende el resto. */
-.form-group-full {
-  grid-column: 1 / -1;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--cyan-500);
-  box-shadow: 0 0 0 3px rgba(18, 111, 255, 0.13);
-}
-
-.consent {
+/* Casilla de consentimiento: el texto ocupa dos líneas, la casilla va arriba. */
+.contact-section .consent {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin: 2px 0 22px;
-  color: var(--muted);
-  font-size: 0.77rem;
+  gap: 11px;
+  margin: 2px 0 4px;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
-.consent input {
-  margin-top: 4px;
+.contact-section .consent input {
+  flex: 0 0 18px;
+  margin-top: 1px;
 }
 
+/* Resultado del envío (lo rellena assets/js/shared/access-request-form.js con .ok / .error).
+   Sin display propio: el atributo hidden lo oculta mientras no hay aviso. */
+.form-status {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-control);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.form-status.ok {
+  color: #c9e7a3;
+  background: rgba(140, 198, 63, 0.12);
+  border-color: rgba(169, 213, 109, 0.42);
+}
+
+.form-status.error {
+  color: #fecaca;
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.form-after {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* Quien ya tiene credenciales: separado por un filo que se apaga hacia los lados. */
 .form-access-option {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 20px;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.3), transparent) top / 100% 1px no-repeat;
   text-align: center;
 }
 
 .form-access-option > span {
   display: block;
-  margin-bottom: 11px;
-  color: var(--muted);
-  font-size: 0.77rem;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
 }
 
+/* Sin JavaScript el formulario va a #confirmacion: aviso de lo que sigue. */
 .form-confirmation {
   display: none;
   margin: 18px 0 0;
-  padding: 12px;
-  color: var(--success-ink);
-  background: var(--success-bg);
-  border-radius: 8px;
-  font-size: 0.8rem;
+  padding: 14px 16px;
+  color: var(--text);
+  background: var(--info-bg);
+  border: 1px solid rgba(143, 196, 255, 0.32);
+  border-radius: var(--radius-control);
+  font-size: 0.84rem;
+  line-height: 1.55;
 }
 
 .form-confirmation:target {
   display: block;
 }
 
-.form-confirmation span {
+.form-confirmation span,
+.form-confirmation strong {
   display: block;
 }
 
 .form-confirmation strong {
-  display: block;
   margin-bottom: 3px;
+}
+
+/* ---- Los tres pasos ---- */
+/* La banda .section-muted con un velo de aurora fijo (sin animación) a cada lado: turquesa arriba
+   a la izquierda, junto al título, y azul abajo a la derecha, bajo los pasos. */
+.contact-steps-section {
+  background:
+    linear-gradient(90deg, transparent, rgba(143, 196, 255, 0.14), transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(143, 196, 255, 0.08), transparent) bottom / 100% 1px no-repeat,
+    radial-gradient(38% 60% at 0% 0%, rgba(57, 214, 207, 0.07), transparent 70%),
+    radial-gradient(40% 70% at 100% 100%, rgba(31, 134, 255, 0.11), transparent 72%),
+    linear-gradient(180deg, rgba(7, 16, 33, 0.72), rgba(11, 20, 36, 0.72));
 }
 
 .contact-support {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
   align-items: center;
-  gap: 80px;
+  gap: clamp(40px, 6vw, 80px);
 }
 
 .contact-support h2 {
-  margin: 5px 0 0;
-  font-size: 2.1rem;
+  margin: 6px 0 0;
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
 }
 
-.plain-list {
+.contact-steps {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.plain-list li {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--navy-950);
-  font-weight: 650;
+/* El hilo de luz que une los pasos (se ve en los huecos entre tarjetas). */
+.contact-steps::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  left: 4%;
+  z-index: -1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), var(--teal) 55%, var(--lime));
+  box-shadow: 0 0 10px rgba(57, 214, 207, 0.45);
+  opacity: 0.7;
 }
 
-.plain-list strong {
-  display: inline-block;
-  width: 48px;
-  color: var(--cyan-500);
-  font-size: 0.76rem;
+.contact-steps li {
+  --glass-pad: 24px 22px 26px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: var(--glass-pad);
+  color: var(--text-strong);
+  border: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-/* Resultado del envío de la solicitud (lo rellena access-request-form.js). */
-.form-status {
-  margin: 14px 0 0;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  line-height: 1.55;
+/* El número de paso, como .vc-num (el primero en lima). */
+.contact-steps strong {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #cfe4ff;
+  background: rgba(31, 134, 255, 0.16);
+  border: 1px solid rgba(143, 196, 255, 0.28);
+  border-radius: 13px;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.04em;
 }
 
-.form-status.ok {
-  color: var(--success-ink);
-  background: var(--success-bg);
-  border: 1px solid #a7f3d0;
+.contact-steps li:first-child strong {
+  color: #e3f3cf;
+  background: rgba(140, 198, 63, 0.16);
+  border-color: rgba(185, 220, 137, 0.32);
 }
 
-.form-status.error {
-  color: #b42318;
-  background: #fdecec;
-  border: 1px solid #fecaca;
+/* ---- Responsive ----
+   ≤ 980 px: core/responsive.css apila el hero (una columna); los pasos pasan a filas. */
+@media (max-width: 980px) {
+  .contact-copy,
+  .contact-copy h1 {
+    max-width: 680px;
+  }
+
+  .contact-copy {
+    padding-top: 0;
+  }
+
+  .contact-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contact-steps::before {
+    top: 4%;
+    right: auto;
+    bottom: 4%;
+    left: 44px;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--blue), var(--teal) 55%, var(--lime));
+  }
+
+  .contact-steps li {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .contact-section {
+    padding: 48px 0 76px;
+  }
+
+  .contact-copy > p:not(.eyebrow) {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-section .form-card {
+    --glass-pad: 28px 20px 26px;
+  }
+
+  .contact-steps li {
+    --glass-pad: 18px 18px 18px 16px;
+  }
 }

@@ -1,10 +1,119 @@
 /* ================================================================
    VENDINGCOM — Design tokens
-   Fuente: src/theme/variables.scss del aplicativo original.
-   Esta capa centraliza marca, superficies, estados y medidas.
+   Tema del sitio: «Noche del Pacífico», la noche del login del aplicativo
+   (vendingcom-app · features/auth/pages/login: login.page.scss, login-frame.scss).
+   Esta capa centraliza marca, superficies, texto, estados y medidas.
+
+   Dos paletas conviven aquí:
+   1) NOCHE (la del sitio): fondos navy, vidrio, texto claro, azul + lima del logo.
+      Es la que usan base, componentes y todas las páginas.
+   2) APLICATIVO CLARO (la de siempre, src/theme/variables.scss): solo para las RÉPLICAS
+      del aplicativo (panel, máquinas, clientes, roles, rutas), que imitan la app en claro.
+      No se usa fuera de una «isla clara» (.vc-light, ver core/base.css).
+
+   Contraste (WCAG 2.x). Colores sólidos sobre --night-950 / sobre vidrio sólido (#0a1222):
+     --text-strong #f8fafc   19.1 / 17.9      --link      #8fc4ff  10.9 / 10.3
+     --text        #e2e8f0   16.2 / 15.2      --lime-soft #b9dc89  13.0 / 12.2
+     --text-soft   #c3cfdc   12.6 / 11.8      --ok        #a9d56d  11.8 / 11.1
+     --text-muted  #94a3b8    7.8 /  7.3      --danger    #f87171   7.2 /  6.8
+     Botón primario: blanco sobre #0a55c9 6.65, sobre #0f6ef0 (80 %) 4.66.
+   Medido además en pantalla (docs/tema.html, texto oculto, píxel más claro detrás de cada
+   línea, 10 fotogramas del cielo WebGL + respaldo CSS, ES/EN, 1366×900 y 390×844):
+   texto normal ≥ 4.73:1 (botones), títulos blancos del hero ≥ 14:1, acento ≥ 6:1.
+   Si se cambia un color o el vidrio, hay que volver a medir.
    ================================================================ */
 
 :root {
+  /* ---- Noche: fondos ---- */
+  --night-950: #030914;               /* fondo de la página (el del login) */
+  --night-900: #071021;               /* bandas y superficies sólidas */
+  --night-850: #0b1424;               /* superficies elevadas sólidas (tablas, menús) */
+  --night-800: #111d33;               /* hover de superficies sólidas */
+
+  /* ---- Noche: vidrio (la tarjeta del login) ---- */
+  --glass-fill: rgba(7, 16, 33, 0.62);
+  --glass-fill-strong: rgba(7, 16, 33, 0.8);   /* móvil, sin desenfoque o sobre el cielo vivo */
+  --glass-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 40%);
+  --glass-border: rgba(148, 163, 184, 0.16);
+  --glass-border-strong: rgba(148, 163, 184, 0.3);
+  --glass-blur: 22px;
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* ---- Noche: texto ---- */
+  --text-strong: #f8fafc;             /* títulos */
+  --text: #e2e8f0;                    /* cuerpo */
+  --text-soft: #c3cfdc;               /* entradillas y párrafos largos sobre el cielo */
+  --text-muted: #94a3b8;              /* notas, etiquetas secundarias */
+  --link: #8fc4ff;                    /* enlaces y etiquetas azules */
+  --night-line: rgba(148, 163, 184, 0.14);     /* separadores */
+  --night-line-strong: rgba(148, 163, 184, 0.28);
+
+  /* ---- Marca (los colores del logo, los mismos del login) ---- */
+  --blue: #1f86ff;                    /* silk-a: azul eléctrico */
+  --blue-deep: #0a55c9;
+  --lime: #8cc63f;                    /* silk-b: verde lima */
+  --lime-soft: #b9dc89;               /* lima legible para texto pequeño */
+  --teal: #39d6cf;                    /* silk-c: el tono medio de la aurora */
+
+  /* El botón «Iniciar sesión»: el verde entra después del texto; hasta el 80 % el blanco
+     tiene ≥ 4.5:1. */
+  --btn-gradient: linear-gradient(100deg, #0a55c9 0%, #0d68e6 66%, #0f6ef0 80%, #1a9be0 90%, #6cc23f 100%);
+  /* El mismo, para un botón SIN flecha (su texto llega hasta el relleno derecho): el azul #0f6ef0
+     llega hasta 20 px del borde y el verde vive solo en el relleno (24 px). Blanco ≥ 4.66:1 bajo
+     todas las letras, sea cual sea el ancho del botón. */
+  --btn-gradient-tight: linear-gradient(100deg, #0a55c9 0%, #0d68e6 66%, #0f6ef0 calc(100% - 20px), #1a9be0 calc(100% - 10px), #6cc23f 100%);
+  /* Acento de los títulos (aclarado para ≥ 4.5:1 sobre la noche y el cielo calmado). */
+  --accent-text: linear-gradient(90deg, #5aa9ff, #a9d56d);
+  /* Filo de luz de los bordes (corchetes, campos): azul → blanco → lima. */
+  --edge-gradient: linear-gradient(90deg, var(--blue), #ffffff, var(--lime));
+
+  /* ---- Estados sobre la noche (texto ≥ 4.5:1 sobre --night-950) ---- */
+  --ok: #a9d56d;
+  --ok-bg: rgba(140, 198, 63, 0.14);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --info: #8fc4ff;
+  --info-bg: rgba(31, 134, 255, 0.14);
+
+  /* ---- Foco ---- */
+  --focus-ring: #a9d56d;              /* lima: 11.8:1 sobre la noche */
+  --focus-ring-blue: #8fc4ff;         /* azul, dentro de formularios */
+
+  /* ---- Sombras ---- */
+  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-btn: 0 12px 30px rgba(15, 110, 240, 0.32);
+  --shadow-btn-hover: 0 16px 38px rgba(15, 110, 240, 0.42);
+
+  /* ---- Formas ---- */
+  --cut: 30px;                        /* esquinas cortadas del vidrio */
+  --cut-sm: 22px;
+  --radius-control: 12px;             /* botones y campos, como el login */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --container: 1180px;
+
+  /* ---- Movimiento ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.3, 1);
+
+  /* ---- Tipografía (escala del login) ---- */
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fs-display: clamp(2.5rem, 4.7vw, 4.15rem);  /* h1: 40 → 66 px (login: 40 → 60) */
+  --fs-h2: clamp(1.9rem, 3.4vw, 3rem);
+  --fs-h3: 1.25rem;
+  --fs-lead: 1.08rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;               /* 14 px: subtítulos del login */
+  --fs-label: 0.8125rem;              /* 13 px: etiquetas de campo */
+  --fs-eyebrow: 0.75rem;
+
+  /* ================================================================
+     Paleta del APLICATIVO CLARO — solo réplicas del aplicativo (islas .vc-light).
+     Fuente: src/theme/variables.scss. No usar en la noche del sitio.
+     ================================================================ */
   --navy-950: #06162d;
   --navy-900: #08244a;
   --navy-800: #16305c;
@@ -28,12 +137,6 @@
   --brand-gradient-soft: linear-gradient(135deg, #eef5ff 0%, #f7faee 100%);
   --shadow: 0 20px 50px rgba(11, 23, 51, 0.1);
 
-  --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 30px;
-  --container: 1180px;
-
-  /* Estados e interaccion (colores repetidos que antes iban a mano) */
   --blue-hover: #0059d8;
   --line-soft: #e4ebf5;
   --green-300: #a9d56d;

@@ -1,0 +1,48 @@
+/* Diccionario inglés de pages/contacto/index.html y de los avisos de
+   assets/js/shared/access-request-form.js (claves contacto.send.*). */
+window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
+  'contacto.meta.title': 'Contact | VENDINGCOM',
+  'contacto.meta.description': 'VENDINGCOM project contact form.',
+
+  'contacto.hero.eyebrow': "Let's talk about the project",
+  'contacto.hero.title': 'Discover a clearer way to manage vending.',
+  'contacto.hero.text': 'Fill out the form to request information about the proposal, its modules or the academic demo.',
+
+  'contacto.details.project': 'Project',
+  'contacto.details.projectValue': 'Interactive web system for vending machine management',
+  'contacto.details.lead': 'Project lead',
+  'contacto.details.stage': 'Current stage',
+  'contacto.details.stageValue': 'APF1 · Structural layout',
+
+  'contacto.form.label': 'Free demo',
+  'contacto.form.title': 'Try VENDINGCOM now',
+  'contacto.form.text': "Leave us your name and email and we'll send you access right away. You'll get into the real app, with no account and no commitment.",
+  'contacto.form.name': 'Full name *',
+  'contacto.form.namePlaceholder': 'e.g. María Torres',
+  'contacto.form.email': 'Email *',
+  'contacto.form.emailPlaceholder': 'name@company.com',
+  'contacto.form.emailHint': "This is where we'll send your sign-in link.",
+  'contacto.form.phone': 'Phone',
+  'contacto.form.phoneHint': "Optional. Only if you'd rather we message you on WhatsApp.",
+  'contacto.form.message': 'What would you like to see?',
+  'contacto.form.messagePlaceholder': 'Optional. For example: I have 12 snack machines and want to keep track of collections.',
+  'contacto.form.consent': 'I agree to my details being used to send me access and to contact me. *',
+  'contacto.form.submit': 'Send me demo access',
+  'contacto.form.after': 'Already tried it and want it for your business?',
+  'contacto.form.plans': 'See the plans and sign up ↗',
+  'contacto.form.haveCredentials': 'Has your administrator already given you a username and password?',
+  'contacto.form.haveCredentialsButton': 'I already have credentials',
+  'contacto.form.nextTitle': 'What happens next?',
+  'contacto.form.nextText': "You'll get an email confirming that your request is under review. Once an administrator approves it, you'll receive your sign-in details.",
+
+  'contacto.steps.label': 'Organized response',
+  'contacto.steps.title': 'One inquiry, one clear next step.',
+  'contacto.steps.s1': 'We receive your request',
+  'contacto.steps.s2': 'We review your needs',
+  'contacto.steps.s3': 'We schedule the demo',
+
+  'contacto.send.sending': 'Sending…',
+  'contacto.send.ok': "Done! We've sent demo access to {correo}. Check your spam folder too.",
+  'contacto.send.rejected': "We couldn't send your request. Please check your details and try again.",
+  'contacto.send.offline': "We couldn't reach the system. Please try again in a few minutes."
+});
