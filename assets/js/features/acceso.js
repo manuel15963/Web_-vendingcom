@@ -18,9 +18,9 @@
  * login navega solo, sin pantalla de carga.
  */
 // ?v= como el resto de recursos del sitio: al regenerar el motor se sube y no queda en caché.
-import { LoginSky, SKY_INTRO_MS } from './aurora-sky.js?v=14';
+import { LoginSky, SKY_INTRO_MS } from './aurora-sky.js?v=15';
 // Solo su vigilante de visibilidad (en esta página no hay [data-sky]: no monta ningún cielo).
-import { observeVisible } from '../shared/site-sky.js?v=15';
+import { observeVisible } from '../shared/site-sky.js?v=16';
 
 /** Lo que tardan los corchetes en recorrer el borde (ver .acc-frame en access.css). */
 const FRAME_CLOSE_MS = 1600;
