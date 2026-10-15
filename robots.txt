@@ -1,0 +1,9 @@
+# VENDINGCOM — landing pública. Se indexa todo el sitio menos las carpetas de desarrollo
+# (pruebas, herramientas y el muestrario del tema), que Render también publica.
+User-agent: *
+Allow: /
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /docs/
+
+Sitemap: https://web-vendingcom.onrender.com/sitemap.xml
