@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Las páginas del sitio, con la misma URL que su <link rel="canonical">. Una página nueva va
+     aquí y en su canonical (lo comprueba tests/sitio/seo.test.js). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://web-vendingcom.onrender.com/</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/soluciones/</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/demo/</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/demo/maquinas.html</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/demo/nueva-maquina.html</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/demo/rutas.html</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/clientes/cliente.html</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/apartadoRoles/roles.html</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/contacto/</loc></url>
+  <url><loc>https://web-vendingcom.onrender.com/pages/acceso/</loc></url>
+</urlset>
