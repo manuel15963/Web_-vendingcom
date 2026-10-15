@@ -141,7 +141,12 @@
 }
 
 .vd-nav a img { width: 22px; height: 22px; }
-.vd-nav a:hover { color: var(--nl-text); background: rgba(148, 163, 184, 0.08); }
+.vd-nav a[href]:hover { color: var(--nl-text); background: rgba(148, 163, 184, 0.08); }
+
+/* Módulos del aplicativo que no están en esta demo: marcadores sin destino (<a> sin href, con su
+   title «Disponible en el aplicativo completo»). Se ven igual que en el aplicativo, pero no
+   reaccionan como enlaces. */
+.vd-replica a:not([href]) { cursor: default; }
 .vd-nav a.active { background: var(--nl-accent-soft); color: var(--nl-accent); }
 
 /* El candado trae el aro en navy y desaparece en la noche: invertido, como en el aplicativo. */
@@ -210,7 +215,7 @@
   transition: border-color 150ms ease, transform 120ms ease;
 }
 
-.vd-hero-actions a:hover {
+.vd-hero-actions a[href]:hover {
   border-color: rgba(96, 165, 250, 0.55);
   transform: translateY(-2px);
 }
@@ -383,7 +388,7 @@
   font-weight: 800;
 }
 
-.vd-section-title a:hover { color: #93c5fd; }
+.vd-section-title a[href]:hover { color: #93c5fd; }
 
 /* ---- Rendimiento del mes (dashboard-rankings) ---- */
 .vd-ranks {
