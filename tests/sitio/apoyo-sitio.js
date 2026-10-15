@@ -1,6 +1,8 @@
 /* Apoyo de las pruebas del sitio publicado: lee las páginas HTML, el CSS y los módulos JS del
    repositorio (lo mismo que sirve Render) y resuelve sus referencias a archivos locales. */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,14 +13,17 @@ export const BASE = 'https://web-vendingcom.onrender.com';
 
 const FUERA = new Set(['node_modules', 'coverage', 'tests', 'tools', '.git', '.github']);
 
-/** Rutas (relativas a la raíz, con «/») de los archivos con esa extensión, sin carpetas de apoyo. */
-export function archivos(extension, carpeta = '') {
+/**
+ * Rutas (relativas a la raíz, con «/») de los archivos con esa extensión, sin carpetas de apoyo.
+ * raiz, en esta y en las siguientes, permite leer otro árbol (el de main, ver arbolDeMain).
+ */
+export function archivos(extension, carpeta = '', raiz = RAIZ) {
   const encontrados = [];
   const recorrer = (dir) => {
-    for (const nombre of readdirSync(join(RAIZ, dir))) {
+    for (const nombre of readdirSync(join(raiz, dir))) {
       const ruta = dir ? `${dir}/${nombre}` : nombre;
       if (FUERA.has(nombre) && !dir) continue;
-      if (statSync(join(RAIZ, ruta)).isDirectory()) {
+      if (statSync(join(raiz, ruta)).isDirectory()) {
         recorrer(ruta);
       } else if (ruta.endsWith(extension)) {
         encontrados.push(ruta);
@@ -29,12 +34,12 @@ export function archivos(extension, carpeta = '') {
   return encontrados.sort();
 }
 
-export const leer = (ruta) => readFileSync(join(RAIZ, ruta), 'utf8');
-export const existe = (ruta) => existsSync(join(RAIZ, ruta));
+export const leer = (ruta, raiz = RAIZ) => readFileSync(join(raiz, ruta), 'utf8');
+export const existe = (ruta, raiz = RAIZ) => existsSync(join(raiz, ruta));
 
 /** Documento HTML (jsdom) de una página del repositorio. */
-export function documento(ruta) {
-  return new DOMParser().parseFromString(leer(ruta), 'text/html');
+export function documento(ruta, raiz = RAIZ) {
+  return new DOMParser().parseFromString(leer(ruta, raiz), 'text/html');
 }
 
 /**
@@ -54,8 +59,8 @@ export function resolver(desde, referencia) {
 }
 
 /** Todas las referencias locales de una página: src y href de cualquier etiqueta. */
-export function referenciasHtml(ruta) {
-  const doc = documento(ruta);
+export function referenciasHtml(ruta, raiz = RAIZ) {
+  const doc = documento(ruta, raiz);
   return [...doc.querySelectorAll('[src], [href], source[srcset]')]
     .flatMap((el) => [el.getAttribute('src'), el.getAttribute('href'), el.getAttribute('srcset')])
     .filter(Boolean)
@@ -64,22 +69,38 @@ export function referenciasHtml(ruta) {
 }
 
 /** Los @import de una hoja CSS. */
-export function importsCss(ruta) {
-  return [...leer(ruta).matchAll(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)/g)].map((m) => ({
+export function importsCss(ruta, raiz = RAIZ) {
+  return [...leer(ruta, raiz).matchAll(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)/g)].map((m) => ({
     valor: m[1],
     ...resolver(ruta, m[1]),
   }));
 }
 
 /** Los import / export … from / import() con texto fijo de un módulo JS. */
-export function importsJs(ruta) {
-  const codigo = leer(ruta);
+export function importsJs(ruta, raiz = RAIZ) {
+  const codigo = leer(ruta, raiz);
   const estaticos = [...codigo.matchAll(/(?:^|\n)\s*(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]/g)];
   const dinamicos = [...codigo.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)];
   return [...estaticos, ...dinamicos].map((m) => ({ valor: m[1], ...resolver(ruta, m[1]) }));
 }
 
 export const relativa = (ruta) => relative(RAIZ, ruta);
+
+/**
+ * El árbol de origin/main (lo publicado) extraído en una carpeta temporal, para comparar con lo
+ * que se está cambiando. null si no hay git o no se conoce origin/main (el CI baja toda la
+ * historia, con fetch-depth: 0).
+ */
+export function arbolDeMain() {
+  try {
+    execSync('git rev-parse --verify --quiet origin/main', { cwd: RAIZ, stdio: 'ignore' });
+  } catch {
+    return null;
+  }
+  const destino = mkdtempSync(join(tmpdir(), 'vc-main-'));
+  execSync(`git archive origin/main | tar -x -C "${destino}"`, { cwd: RAIZ, stdio: ['ignore', 'ignore', 'inherit'] });
+  return destino;
+}
 
 /** El diccionario inglés que arma una página con sus <script src="…/i18n/en/*.js">. */
 export function diccionarioDe(ruta) {
