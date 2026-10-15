@@ -242,7 +242,7 @@ Las hojas de página se cargan **después** de los componentes: una página afin
 
 ### Cabecera y pie
 
-El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=16`), y se sube cuando cambia algún `@import`.
+El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=17`), y se sube cuando cambia algún `@import`.
 
 ### El cielo del hero (`assets/js/shared/site-sky.js`)
 
@@ -325,7 +325,7 @@ Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `ruta
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=16` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=17` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
