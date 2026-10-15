@@ -22,8 +22,8 @@ Web_-vendingcom/
 │   │   └── index.html            # Política de privacidad (Ley N.° 29733), enlazada desde el pie y el formulario
 │   ├── demo/                     # Feature de demostración
 │   │   ├── index.html            # Panel general (espejo de features/dashboard)
-│   │   ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
-│   │   ├── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+│   │   ├── maquinas.html         # Estado de máquinas: buscador, filtro, paginación y ficha (espejo de features/machines · machines-list)
+│   │   ├── nueva-maquina.html    # Crear o editar una máquina (?editar=VEND-…), que vuelve al listado (espejo de machine-form-modal)
 │   │   └── rutas.html            # Gestión de rutas (aporte del equipo; espejo de features/route-visits)
 │   ├── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
 │   │   ├── index.html            # Directorio de clientes: indicadores, buscador, filtro, orden y ficha (espejo de customers-list)
@@ -71,6 +71,9 @@ Web_-vendingcom/
 │   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
 │   │       ├── aurora-sky.js     # GENERADO por tools/generar-aurora-sky.mjs desde vendingcom-app (login-sky.ts): minificado, shaders sin comentarios y solo LoginSky + SKY_INTRO_MS; no se edita a mano
+│   │       ├── maquinas-datos.js # Datos de la demo de Máquinas (ejemplo + sessionStorage, próximo mantenimiento); window.vcMaquinasDemo
+│   │       ├── maquinas.js       # Listado de máquinas: buscador, filtro por estado, paginación de 10, ficha y aviso al volver del formulario
+│   │       ├── nueva-maquina.js  # Crear y editar máquinas en la pestaña; vuelve al listado con ?creada= / ?editada=
 │   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
 │   ├── i18n/
@@ -333,7 +336,7 @@ Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `aparta
 
 ## Reglas del APF1
 
-- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el listado y el formulario de Máquinas (`assets/js/features/maquinas*.js` y `nueva-maquina.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
@@ -427,6 +430,14 @@ La demostración sigue una organización por funcionalidad (`pages/demo/`). El p
 La réplica está aislada en `assets/css/pages/app-replica.css` (todos sus selectores usan el prefijo `.vc-`) para no mezclar los estilos del aplicativo con los de la landing. Su referencia técnica corresponde a los componentes originales `machines-list` y `machine-form-modal` del proyecto VENDINGCOM.
 
 Los datos son ficticios y la página lo informa de manera visible. Ningún formulario modifica el sistema original.
+
+Con JavaScript la réplica funciona como el módulo real, igual que Rutas:
+- el buscador filtra por código, serie o modelo (sin tildes);
+- los filtros por estado y la paginación funcionan;
+- el ojo rellena la «Vista de ficha» con esa máquina;
+- «Nueva máquina» crea o edita (`?editar=VEND-…`) y vuelve al listado, con el aviso y la tarjeta resaltada.
+
+Lo registrado vive en `sessionStorage` y se borra al cerrar la pestaña. Las fechas del ejemplo son relativas a hoy, para que siempre haya mantenimientos al día, próximos y vencidos. Sin JavaScript queda la maqueta estática.
 
 ## Fidelidad de la réplica
 

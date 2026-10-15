@@ -64,7 +64,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
 
   'demo.modules.eyebrow': 'Available module',
   'demo.modules.machinesTitle': 'Explore machine management.',
-  'demo.modules.machinesText': 'Check statuses, fill levels and maintenance. You can also review the form used to register a new machine.',
+  'demo.modules.machinesText': "Search and filter by status, open each machine's details, and register or edit machines: they stay in the list while the tab is open.",
   'demo.modules.open': 'Open the module',
   'demo.modules.customersTitle': 'Manage your customers.',
   'demo.modules.customersText': "Search, filter and open each customer's profile in the directory, and register a new one with the modal from the app's Customers module, without saving any data.",
