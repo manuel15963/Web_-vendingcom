@@ -302,6 +302,40 @@
   transform: translateY(-2px);
 }
 
+/* La máquina recién creada o editada (maquinas.js, al volver del formulario). */
+.vc-machine-card.is-highlighted {
+  border-color: rgba(74, 222, 128, 0.55);
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.35), 0 10px 28px rgba(0, 0, 0, 0.2), 0 0 26px rgba(74, 222, 128, 0.14);
+}
+
+/* Aviso de vuelta del formulario: vacío no ocupa sitio (role="status" sigue en el DOM para que
+   el lector de pantalla lo anuncie al llenarse). */
+.vc-list-notice {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  color: var(--nl-success);
+  background: var(--nl-success-soft);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.vc-list-notice:empty {
+  display: none;
+}
+
+.vc-empty {
+  margin: 16px 0 0;
+  padding: 26px 16px;
+  color: var(--nl-muted);
+  background: var(--nl-surface);
+  border: 1px dashed var(--nl-hairline);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 0.86rem;
+}
+
 .vc-avatar {
   display: grid;
   place-items: center;
@@ -362,6 +396,16 @@
 .vc-status.active {
   color: var(--nl-success);
   background: var(--nl-success-soft);
+}
+
+.vc-status.maintenance {
+  color: var(--nl-warning);
+  background: var(--nl-warning-soft);
+}
+
+.vc-status.out {
+  color: var(--nl-danger);
+  background: var(--nl-danger-soft);
 }
 
 .vc-fill.high { color: var(--nl-success); background: var(--nl-success-soft); }
@@ -436,7 +480,8 @@
   font-size: 0.78rem;
 }
 
-.vc-pager a {
+.vc-pager a,
+.vc-pager button {
   display: grid;
   place-items: center;
   width: 36px;
@@ -449,9 +494,21 @@
   font-weight: 800;
 }
 
+.vc-pager button {
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.vc-pager button:hover:not(:disabled) {
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
 /* Deshabilitado: gris (no azul). Un control inactivo no exige contraste, pero se deja ≥ 4.5:1. */
-.vc-pager a.disabled {
+.vc-pager a.disabled,
+.vc-pager button:disabled {
   color: #7d8ba0;
+  cursor: default;
   pointer-events: none;
 }
 
@@ -529,6 +586,19 @@
   color: #fff;
   font-size: 1rem;
   font-weight: 800;
+}
+
+/* El código de la máquina en edición, junto al título (nueva-maquina.js). */
+.vc-modal-code {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(3, 9, 20, 0.28);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
 }
 
 .vc-modal-top a {

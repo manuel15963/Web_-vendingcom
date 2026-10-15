@@ -5,11 +5,12 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'nuevaMaquina.meta.title': 'New machine · Demo | VENDINGCOM',
   'nuevaMaquina.meta.description': 'Demo machine registration form for VENDINGCOM.',
 
-  'nuevaMaquina.ribbon': "This form only runs HTML validation · It doesn't create machines or save any data",
+  'nuevaMaquina.ribbon': 'Sample data · What you register only lives in this tab and disappears when you close it',
 
   'nuevaMaquina.context.back': '← Back to machine status',
   'nuevaMaquina.context.title': 'Create a machine',
-  'nuevaMaquina.context.text': 'In VENDINGCOM this form opens as a modal over the list. Here it keeps that same structure without storing any data.',
+  'nuevaMaquina.context.editTitle': 'Edit a machine',
+  'nuevaMaquina.context.text': 'In VENDINGCOM this form opens as a modal over the list. Here too: when you save you go back to the list, where the machine stays while the tab is open.',
 
   'nuevaMaquina.replica.aria': 'Replica of the new machine modal form',
 
@@ -18,6 +19,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'nuevaMaquina.scene.new': '+ New',
 
   'nuevaMaquina.modal.title': 'New machine',
+  'nuevaMaquina.modal.editTitle': 'Edit machine',
   'nuevaMaquina.modal.hint': 'Assign the machine to a customer and a location. The code and QR are generated automatically.',
   'nuevaMaquina.modal.customer': 'Customer *',
   'nuevaMaquina.modal.customerPlaceholder': 'Select the customer',
@@ -49,6 +51,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'nuevaMaquina.modal.notesPlaceholder': 'Remarks (optional)',
   'nuevaMaquina.modal.confirmation': "Validation complete. This mockup doesn't store real data.",
   'nuevaMaquina.modal.submit': 'Create machine',
+  'nuevaMaquina.modal.save': 'Save changes',
 
   'nuevaMaquina.gate.text': "Request access to work with the app's other modules in an authorized environment."
 });
