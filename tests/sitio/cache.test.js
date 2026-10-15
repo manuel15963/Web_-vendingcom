@@ -1,21 +1,45 @@
 /* Caché del navegador (render.yaml): JS, CSS y diccionarios se guardan un año («immutable»).
    Eso solo es seguro si cada referencia a ellos lleva ?v=NN (al cambiar el archivo se sube y
    cambia la URL) y si cada archivo se pide siempre con la MISMA versión (si no, se descarga dos
-   veces y dos módulos con distinta URL son dos copias distintas). */
-import { describe, expect, it } from 'vitest';
-import { archivos, existe, importsCss, importsJs, leer, referenciasHtml } from './apoyo-sitio.js';
+   veces y dos módulos con distinta URL son dos copias distintas). Y, sobre todo, si al cambiar
+   un archivo se sube su versión: si no, quien ya lo tenía sigue con el viejo hasta un año. */
+import { afterAll, describe, expect, it } from 'vitest';
+import { rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { RAIZ, arbolDeMain, archivos, existe, importsCss, importsJs, leer, referenciasHtml } from './apoyo-sitio.js';
 
 const VERSIONADOS = /^assets\/(?:js|css|i18n)\//;
 
 /** Todas las referencias del sitio a JS, CSS y diccionarios propios, con quién las hace. */
-function referenciasVersionadas() {
+function referenciasVersionadas(raiz = RAIZ) {
   const todas = [
-    ...archivos('.html').flatMap((html) => referenciasHtml(html).map((r) => ({ ...r, desde: html }))),
-    ...archivos('.css', 'assets/css').flatMap((css) => importsCss(css).map((r) => ({ ...r, desde: css }))),
-    ...archivos('.js', 'assets/js').flatMap((js) => importsJs(js).map((r) => ({ ...r, desde: js }))),
+    ...archivos('.html', '', raiz).flatMap((html) => referenciasHtml(html, raiz).map((r) => ({ ...r, desde: html }))),
+    ...archivos('.css', 'assets/css', raiz).flatMap((css) => importsCss(css, raiz).map((r) => ({ ...r, desde: css }))),
+    ...archivos('.js', 'assets/js', raiz).flatMap((js) => importsJs(js, raiz).map((r) => ({ ...r, desde: js }))),
   ];
   return todas.filter((r) => VERSIONADOS.test(r.ruta));
 }
+
+/** La versión con la que se pide cada archivo: Map ruta → versión. */
+function versiones(raiz = RAIZ) {
+  return new Map(referenciasVersionadas(raiz).map((r) => [r.ruta, r.version]));
+}
+
+/**
+ * Los archivos que cambiaron respecto de main pero se siguen pidiendo con la misma versión que
+ * allí: «ruta (v=NN)». Un archivo nuevo o que ya no se pide no cuenta.
+ */
+function cambiadosSinSubirVersion(raiz, main) {
+  const antes = versiones(main);
+  return [...versiones(raiz)]
+    .filter(([ruta, version]) => antes.get(ruta) === version && existe(ruta, main) && leer(ruta, raiz) !== leer(ruta, main))
+    .map(([ruta, version]) => `${ruta} (v=${version})`);
+}
+
+const MAIN = arbolDeMain();
+afterAll(() => {
+  if (MAIN) rmSync(MAIN, { recursive: true, force: true });
+});
 
 /** Las reglas Cache-Control de render.yaml: { ruta: valor }. */
 function reglasDeCache() {
@@ -64,6 +88,25 @@ describe('caché del navegador', () => {
       .filter((r) => !existe(r.ruta))
       .map((r) => `${r.desde} → ${r.valor}`);
     expect(faltan).toEqual([]);
+  });
+
+  it.skipIf(!MAIN)('un archivo que cambió respecto de main se pide con otra versión', () => {
+    // Si falla: sube el ?v= del archivo en todas sus referencias (y, si es un @import, también
+    // el de main.css en todas las páginas, porque main.css cambia).
+    expect(cambiadosSinSubirVersion(RAIZ, MAIN)).toEqual([]);
+  });
+
+  it.skipIf(!MAIN)('esa comprobación detecta un archivo cambiado sin subir la versión', () => {
+    // Contra sí mismo no hay cambios; contra main con un archivo cambiado, sí.
+    expect(cambiadosSinSubirVersion(MAIN, MAIN)).toEqual([]);
+    const otra = arbolDeMain();
+    try {
+      const hoja = 'assets/css/core/tokens.css';
+      writeFileSync(join(otra, hoja), `${leer(hoja, otra)}\n/* cambio */\n`);
+      expect(cambiadosSinSubirVersion(otra, MAIN)).toEqual([`${hoja} (v=${versiones(MAIN).get(hoja)})`]);
+    } finally {
+      rmSync(otra, { recursive: true, force: true });
+    }
   });
 
   it('la prueba ve lo que tiene que ver (páginas, @import y módulos)', () => {
