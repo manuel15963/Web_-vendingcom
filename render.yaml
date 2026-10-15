@@ -21,6 +21,28 @@ services:
       - path: /*
         name: Referrer-Policy
         value: no-referrer
+      # Caché del navegador (también hay que copiarla en el panel, como las de arriba). Sin
+      # estas reglas Render manda max-age=0 y en cada página el navegador vuelve a preguntar por
+      # cada archivo. Los JS, CSS y diccionarios se piden SIEMPRE con ?v=NN (también los @import
+      # de main.css y los import de los módulos; lo comprueba tests/sitio/cache.test.js): al
+      # cambiar un archivo cambia su URL, así que pueden quedarse un año sin volver a preguntar.
+      # Las páginas HTML no llevan regla: se revalidan siempre y cada despliegue se ve al instante.
+      - path: /assets/js/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/css/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/i18n/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # Fuentes e imágenes se piden sin ?v=: plazo corto. Una fuente que cambie, cambia de nombre.
+      - path: /assets/fonts/*
+        name: Cache-Control
+        value: public, max-age=2592000
+      - path: /assets/images/*
+        name: Cache-Control
+        value: public, max-age=86400, stale-while-revalidate=604800
       - path: /*
         name: Content-Security-Policy
         value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"

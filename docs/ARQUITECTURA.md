@@ -9,6 +9,8 @@ El sitio utiliza una arquitectura estática por capas, proporcional al alcance d
 ```text
 Web_-vendingcom/
 ├── index.html                    # Shell de entrada (espejo de home/ en la app)
+├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
+├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 10 URL canónicas
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
 │   │   └── index.html            # Catálogo de módulos y capacidades
@@ -50,7 +52,8 @@ Web_-vendingcom/
 │   │       ├── access.css        # Acceso: el cielo detrás de la primera pantalla + marco de luz de sus tarjetas + pantalla de carga del login (.acc-launch); todo bajo body.access-shell
 │   │       ├── cliente.css       # Réplica del formulario Nuevo cliente («Noche limeña»); todo dentro de .clientes-stage
 │   │       ├── apartadoRoles.css # Réplica del módulo Roles («Noche limeña»); todo dentro de .roles-stage
-│   │       └── rutas.css         # Réplica del módulo Rutas («Noche limeña»); todo dentro de .rutas-stage
+│   │       ├── rutas.css         # Réplica del módulo Rutas («Noche limeña»); todo dentro de .rutas-stage
+│   │       └── error404.css      # Página 404; todo bajo body.error-page
 │   ├── js/
 │   │   ├── core/                 # Infraestructura transversal (= core/ de la app)
 │   │   │   ├── lang-boot.js      # Arranque síncrono del idioma, en <head> antes de pintar
@@ -68,10 +71,15 @@ Web_-vendingcom/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
 │   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
 │   │       └── <pagina>.js       # Uno por página: index, soluciones, contacto, acceso, demo,
-│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles
+│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404
 │   └── images/
 │       ├── brand/
-│       │   └── vendingcom-logo.png   # Identidad de marca (header, footer y favicon)
+│       │   ├── vendingcom-logo.webp  # Logo que se sirve (24 KB), en <picture> con el PNG de respaldo
+│       │   ├── vendingcom-logo.png   # Respaldo del logo (128 KB)
+│       │   ├── favicon-32.png        # Favicon: el círculo del logo a 32 px
+│       │   └── apple-touch-icon.png  # Icono de iPhone: el mismo círculo a 180 px
+│       ├── og/
+│       │   └── vendingcom-og.jpg     # Imagen al compartir (1200 × 630): la portada con su cielo
 │       └── icons/
 │           ├── vending.svg           # Iconografía reutilizable de las feature-cards
 │           ├── inventory.svg
@@ -234,7 +242,7 @@ Las hojas de página se cargan **después** de los componentes: una página afin
 
 ### Cabecera y pie
 
-El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas deben pedir `main.css?v=15` (la versión de los `@import` cambió).
+El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=16`), y se sube cuando cambia algún `@import`.
 
 ### El cielo del hero (`assets/js/shared/site-sky.js`)
 
@@ -304,13 +312,20 @@ Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `ruta
 - **Botón primario de las réplicas:** el degradado de «Iniciar sesión» con el verde dentro del relleno de la derecha (`#0f6ef0` hasta 14 px del borde). En un botón estrecho el texto pasa del 80 % del ancho, donde `--btn-gradient` ya entra en el turquesa (medido: blanco 3.96:1 en «+ Añadir ruta»); así queda ≥ 4.66:1 bajo todo el texto.
 - **Campos:** los del login (noche hundida, borde fino, filo de aurora `vc-field-edge` una vez al enfocar, contorno azul 2 px con teclado, rojo con `:user-invalid`, autocompletado oscuro), aplicados con las clases de cada réplica (en Clientes, sobre su `.input-box`).
 
+## Caché, página 404, vista previa al compartir y logo
+
+- **Caché del navegador** (`render.yaml`): los JS, CSS y diccionarios se guardan un año (`immutable`); las fuentes, 30 días; las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS y diccionario se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css` e `import` de los módulos). Lo comprueba `tests/sitio/cache.test.js`. El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*. Una fuente que cambie debe cambiar de nombre de archivo.
+- **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
+- **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
+- **Logo**: siempre `<picture>` con `vendingcom-logo.webp` y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png` y el icono de iPhone, `apple-touch-icon.png`. Lo comprueba `tests/sitio/logo.test.js`.
+
 ## Reglas del APF1
 
 - El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`) el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=15` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=16` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).

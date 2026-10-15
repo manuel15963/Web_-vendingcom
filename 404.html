@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#030914">
+    <!-- Página de error: Render la sirve (con estado 404) en cualquier ruta que no exista, a
+         cualquier profundidad. Por eso todas sus rutas son absolutas (/assets/…, /pages/…). -->
+    <meta name="robots" content="noindex">
+    <meta name="description" content="La página que buscas no existe en el sitio de VENDINGCOM." data-i18n-attr="content:error404.meta.description">
+    <title data-i18n="error404.meta.title">Página no encontrada | VENDINGCOM</title>
+    <script src="/assets/js/core/lang-boot.js?v=14"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/main.css?v=16">
+    <script src="/assets/i18n/en/common.js?v=14" defer></script>
+    <script src="/assets/i18n/en/error404.js?v=1" defer></script>
+    <script src="/assets/js/core/i18n.js?v=14" defer></script>
+    <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
+    <script type="module" src="/assets/js/shared/site-sky.js?v=16"></script>
+  </head>
+  <body class="error-page">
+    <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="/" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria"><picture><source srcset="/assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="/assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria"><ul class="nav-list"><li><a class="nav-link" href="/" data-i18n="common.nav.home">Inicio</a></li><li><a class="nav-link" href="/pages/soluciones/index.html" data-i18n="common.nav.solutions">Soluciones</a></li><li><a class="nav-link" href="/pages/demo/index.html" data-i18n="common.nav.demo">Demostración</a></li><li><a class="nav-link" href="/pages/contacto/index.html" data-i18n="common.nav.contact">Contacto</a></li><li><a class="nav-link" href="/pages/acceso/index.html" data-i18n="common.nav.access">Acceso</a></li></ul></nav>
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
+        <a class="button button-small" href="/pages/contacto/index.html#formulario" data-i18n="common.cta.requestDemo">Solicitar demostración</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- Hero con el cielo del login (site-sky.js): el texto es la zona de calma y los atajos
+           son la tarjeta de vidrio con corchetes, que se cierran cuando llega la luz. -->
+      <section class="error-hero" data-sky aria-labelledby="error-titulo">
+        <div class="container error-grid">
+          <div class="error-copy" data-sky-text>
+            <p class="eyebrow" data-i18n="error404.hero.eyebrow"><span aria-hidden="true"></span> Error 404</p>
+            <p class="error-code" aria-hidden="true">404</p>
+            <h1 id="error-titulo" data-i18n="error404.hero.title">Esta ruta no está en el mapa.</h1>
+            <p data-i18n="error404.hero.text">Puede que el enlace esté mal escrito o que la página se haya movido. Vuelve al inicio o sigue por uno de estos atajos.</p>
+            <div class="button-row">
+              <a class="button" href="/" data-i18n="error404.hero.home">Volver al inicio</a>
+              <a class="button button-secondary" href="/pages/demo/index.html" data-i18n="error404.hero.demo">Ver la demostración</a>
+            </div>
+          </div>
+
+          <nav class="error-card vc-glass vc-glass--accent" aria-labelledby="error-atajos" data-sky-card>
+            <span class="vc-corners" aria-hidden="true"></span>
+            <h2 id="error-atajos" data-i18n="error404.card.title">¿Buscabas algo de esto?</h2>
+            <ul class="error-links">
+              <li><a href="/pages/soluciones/index.html"><strong data-i18n="common.nav.solutions">Soluciones</strong><span data-i18n="error404.card.solutions">Los módulos del sistema</span></a></li>
+              <li><a href="/pages/demo/index.html"><strong data-i18n="common.nav.demo">Demostración</strong><span data-i18n="error404.card.demo">El panel y sus pantallas</span></a></li>
+              <li><a href="/pages/contacto/index.html"><strong data-i18n="common.nav.contact">Contacto</strong><span data-i18n="error404.card.contact">Pide una demostración</span></a></li>
+              <li><a href="/pages/acceso/index.html"><strong data-i18n="common.nav.access">Acceso</strong><span data-i18n="error404.card.access">Entra al aplicativo</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="/"><picture><source srcset="/assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="/assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="/" data-i18n="common.footer.home">Inicio</a></li><li><a href="/pages/soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="/pages/demo/index.html" data-i18n="common.footer.preview">Vista previa</a></li><li><a href="/pages/acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+  </body>
+</html>
