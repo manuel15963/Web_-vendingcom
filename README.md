@@ -7,7 +7,8 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 - `index.html`: presentación principal (shell de entrada, espejo de `home/`).
 - `pages/soluciones/index.html`: módulos y capacidades.
 - `pages/demo/`: demostración con datos ficticios (espejo de `features/dashboard` y `features/machines`).
-- `pages/clientes/cliente.html`: registro demostrativo de un cliente, enlazado desde el panel de la demo (espejo de `features/customers` · customer-form-modal).
+- `pages/clientes/index.html`: directorio de clientes con indicadores, buscador (Ctrl/⌘ + K), filtro, orden y ficha de cada cliente, enlazado desde el panel de la demo (espejo de `features/customers` · customers-list; diseño de Ronald Puma, APF2).
+- `pages/clientes/cliente.html`: registro demostrativo de un cliente, que se abre desde «Nuevo cliente» del directorio (espejo de `features/customers` · customer-form-modal).
 - `pages/apartadoRoles/roles.html`: administración de roles y permisos, enlazada desde el panel de la demo (espejo de `features/admin` · roles).
 - `pages/demo/rutas.html`: gestión de rutas con búsqueda, filtro y formulario, enlazada desde el panel de la demo (espejo de `features/routes`).
 - `pages/contacto/index.html`: formulario demostrativo con validación HTML.
