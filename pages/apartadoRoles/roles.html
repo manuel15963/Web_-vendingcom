@@ -26,7 +26,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/main.css?v=16">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=17">
     <script src="../../assets/i18n/en/common.js?v=14" defer></script>
     <script src="../../assets/i18n/en/roles.js?v=14" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
@@ -64,15 +64,30 @@
 
       <section class="container roles-stage demo-stage vc-glass vc-glass--flat" aria-label="Réplica del módulo de roles" data-i18n-attr="aria-label:roles.replica.aria">
         <span class="vc-corners" aria-hidden="true"></span>
+        <!-- Iconos del módulo (APF2, Jhordan): SVG propios dentro de la página, sin CDN (la CSP
+             del sitio no carga fuentes ni hojas de fuera). Cada icono es decorativo (aria-hidden). -->
+        <svg class="roles-iconos" hidden aria-hidden="true" focusable="false">
+          <symbol id="ri-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+          <symbol id="ri-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+          <symbol id="ri-shield" viewBox="0 0 24 24"><path d="M12 2 20 6v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a3.5 3.5 0 0 1 7 0"/></symbol>
+          <symbol id="ri-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+          <symbol id="ri-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+          <symbol id="ri-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+          <symbol id="ri-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+          <symbol id="ri-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+          <symbol id="ri-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+          <symbol id="ri-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+          <symbol id="ri-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+        </svg>
 
         <div class="roles-header">
           <div class="logo">Vending<span>Com</span></div>
           <nav class="roles-nav" aria-label="Navegación del aplicativo (demostrativa)" data-i18n-attr="aria-label:common.demo.appNav">
             <ul>
-              <li><a href="../demo/index.html" data-i18n="roles.nav.dashboard">Panel principal</a></li>
-              <li><a href="#" data-i18n="roles.nav.users">Usuarios</a></li>
-              <li><a href="#" class="activo" aria-current="page">Roles</a></li>
-              <li><a href="#" data-i18n="roles.nav.audit">Auditoría</a></li>
+              <li><a href="../demo/index.html"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-gauge"></use></svg><span data-i18n="roles.nav.dashboard">Panel principal</span></a></li>
+              <li><a href="#"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-users"></use></svg><span data-i18n="roles.nav.users">Usuarios</span></a></li>
+              <li><a href="#" class="activo" aria-current="page"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-shield"></use></svg><span>Roles</span></a></li>
+              <li><a href="#"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-clipboard"></use></svg><span data-i18n="roles.nav.audit">Auditoría</span></a></li>
             </ul>
           </nav>
         </div>
@@ -113,9 +128,9 @@
               <p class="subtitulo" data-i18n="roles.main.subtitle">Roles disponibles para asignación y permisos.</p>
             </div>
             <div class="botones-filtro">
-              <a href="#" class="filtro-activo" data-i18n="roles.filter.all">Todos</a>
-              <a href="#" class="filtro-inactivo" data-i18n="roles.filter.active">Activos</a>
-              <a href="#" class="filtro-inactivo" data-i18n="roles.filter.inactive">Inactivos</a>
+              <a href="#" class="filtro-activo"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-list"></use></svg><span data-i18n="roles.filter.all">Todos</span></a>
+              <a href="#" class="filtro-inactivo"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-circle-check"></use></svg><span data-i18n="roles.filter.active">Activos</span></a>
+              <a href="#" class="filtro-inactivo"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-circle-x"></use></svg><span data-i18n="roles.filter.inactive">Inactivos</span></a>
             </div>
           </div>
 
@@ -167,9 +182,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td data-i18n="roles.role.admin">Administrador</td><td data-i18n="roles.table.yes">Sí</td><td data-i18n="roles.table.yes">Sí</td><td data-i18n="roles.table.yes">Sí</td></tr>
-                <tr><td>Supervisor</td><td>No</td><td data-i18n="roles.table.yes">Sí</td><td data-i18n="roles.table.yes">Sí</td></tr>
-                <tr><td data-i18n="roles.role.ope">Operador</td><td>No</td><td>No</td><td data-i18n="roles.table.yes">Sí</td></tr>
+                <tr><td data-i18n="roles.role.admin">Administrador</td><td><span class="permiso permiso--si"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><span data-i18n="roles.table.yes">Sí</span></span></td><td><span class="permiso permiso--si"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><span data-i18n="roles.table.yes">Sí</span></span></td><td><span class="permiso permiso--si"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><span data-i18n="roles.table.yes">Sí</span></span></td></tr>
+                <tr><td>Supervisor</td><td><span class="permiso permiso--no"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-x"></use></svg><span>No</span></span></td><td><span class="permiso permiso--si"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><span data-i18n="roles.table.yes">Sí</span></span></td><td><span class="permiso permiso--si"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><span data-i18n="roles.table.yes">Sí</span></span></td></tr>
+                <tr><td data-i18n="roles.role.ope">Operador</td><td><span class="permiso permiso--no"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-x"></use></svg><span>No</span></span></td><td><span class="permiso permiso--no"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-x"></use></svg><span>No</span></span></td><td><span class="permiso permiso--si"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-check"></use></svg><span data-i18n="roles.table.yes">Sí</span></span></td></tr>
               </tbody>
             </table>
           </div>
@@ -203,8 +218,8 @@
               </div>
 
               <div class="botones-form">
-                <input type="submit" class="btn-enviar" value="Enviar solicitud" data-i18n-attr="value:roles.form.submit">
-                <input type="reset" class="btn-reiniciar" value="Reiniciar" data-i18n-attr="value:roles.form.reset">
+                <button type="submit" class="btn-enviar"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-send"></use></svg><span data-i18n="roles.form.submit">Enviar solicitud</span></button>
+                <button type="reset" class="btn-reiniciar"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-reset"></use></svg><span data-i18n="roles.form.reset">Reiniciar</span></button>
               </div>
 
               <p class="confirmacion" id="rol-solicitado" role="status" data-i18n="roles.form.confirmation">Validación completada. Esta maqueta no crea roles reales.</p>
