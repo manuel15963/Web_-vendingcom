@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roles - VendingCom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../../assets/css/pages/apartadoRoles.css">
 </head>
 <body>
@@ -13,10 +17,10 @@
         <div class="logo">Vending<span>Com</span></div>
         <nav>
             <ul>
-                <li><a href="#">Panel principal</a></li>
-                <li><a href="#">Usuarios</a></li>
-                <li><a href="#" class="activo">Roles</a></li>
-                <li><a href="#">Auditoria</a></li>
+                <li><a href="#"><i class="fa-solid fa-gauge"></i> Panel principal</a></li>
+                <li><a href="#"><i class="fa-solid fa-users"></i> Usuarios</a></li>
+                <li><a href="#" class="activo"><i class="fa-solid fa-user-shield"></i> Roles</a></li>
+                <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> Auditoría</a></li>
             </ul>
         </nav>
     </header>
@@ -58,9 +62,9 @@
                 <p class="subtitulo">Roles disponibles para asignacion y permisos.</p>
             </div>
             <div class="botones-filtro">
-                <a href="#" class="filtro-activo">Todos</a>
-                <a href="#" class="filtro-inactivo">Activos</a>
-                <a href="#" class="filtro-inactivo">Inactivos</a>
+                <a href="#" class="filtro-activo"><i class="fa-solid fa-list"></i> Todos</a>
+                <a href="#" class="filtro-inactivo"><i class="fa-solid fa-circle-check"></i> Activos</a>
+                <a href="#" class="filtro-inactivo"><i class="fa-solid fa-circle-xmark"></i> Inactivos</a>
             </div>
         </div>
  
@@ -113,21 +117,21 @@
             <tbody>
                 <tr>
                     <td>Administrador</td>
-                    <td>Si</td>
-                    <td>Si</td>
-                    <td>Si</td>
+                    <td><i class="fa-solid fa-check si"></i> Sí</td>
+                    <td><i class="fa-solid fa-check si"></i> Sí</td>
+                    <td><i class="fa-solid fa-check si"></i> Sí</td>
                 </tr>
                 <tr>
                     <td>Supervisor</td>
-                    <td>No</td>
-                    <td>Si</td>
-                    <td>Si</td>
+                    <td><i class="fa-solid fa-xmark no"></i> No</td>
+                    <td><i class="fa-solid fa-check si"></i> Sí</td>
+                    <td><i class="fa-solid fa-check si"></i> Sí</td>
                 </tr>
                 <tr>
                     <td>Operador</td>
-                    <td>No</td>
-                    <td>No</td>
-                    <td>Si</td>
+                    <td><i class="fa-solid fa-xmark no"></i> No</td>
+                    <td><i class="fa-solid fa-xmark no"></i> No</td>
+                    <td><i class="fa-solid fa-check si"></i> Sí</td>
                 </tr>
             </tbody>
         </table>
@@ -161,8 +165,8 @@
                 </div>
  
                 <div class="botones-form">
-                    <input type="submit" class="btn-enviar" value="Enviar solicitud">
-                    <input type="reset" class="btn-reiniciar" value="Reiniciar">
+                    <button type="submit" class="btn-enviar"><i class="fa-solid fa-paper-plane"></i> Enviar solicitud</button>
+                    <button type="reset" class="btn-reiniciar"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
                 </div>
             </form>
         </section>
@@ -175,5 +179,4 @@
     </footer>
  
 </body>
-</html>
- 
+</html> 
