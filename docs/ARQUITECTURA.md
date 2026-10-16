@@ -72,6 +72,7 @@ Web_-vendingcom/
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
 │   │       ├── aurora-sky.js     # GENERADO por tools/generar-aurora-sky.mjs desde vendingcom-app (login-sky.ts): minificado, shaders sin comentarios y solo LoginSky + SKY_INTRO_MS; no se edita a mano
 │   │       ├── maquinas-datos.js # Datos de la demo de Máquinas (ejemplo + sessionStorage, próximo mantenimiento); window.vcMaquinasDemo
+│   │       ├── panel.js          # Indicadores del panel de la demo: cuentan las máquinas y rutas de la demo (como el aplicativo)
 │   │       ├── maquinas.js       # Listado de máquinas: buscador, filtro por estado, paginación de 10, ficha y aviso al volver del formulario
 │   │       ├── nueva-maquina.js  # Crear y editar máquinas en la pestaña; vuelve al listado con ?creada= / ?editada=
 │   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
@@ -464,11 +465,22 @@ La réplica del panel se contrastó contra `features/dashboard` y reproduce su e
 | --- | --- |
 | Barra superior | `--brand-grad-header`: `linear-gradient(105deg, #0d6fe4, #1a8cf0 46%, #63b62d 116%)` |
 | Avatar | `--brand-grad-avatar`: `linear-gradient(140deg, #1f86ff, #7dc832)` |
-| Menú lateral | 248 px, secciones Operacion y Administracion, activo `#eaf3ff` / `#0b6fff` |
-| Indicadores | los 4 `cardDefs` reales con sus tonos: verde, azul, morado, naranja |
+| Menú lateral | 248 px, secciones Operación y Administración, activo `#eaf3ff` / `#0b6fff` |
+| Indicadores | los 4 `cardDefs` reales con sus tonos: verde, azul, morado, naranja. Cuentan lo que hay en la demo (`assets/js/features/panel.js`), como `dashboardDe()` en `core/demo/demo-data.ts` |
 | Tonos | `#13b65a`/`#e8faef`, `#1674ff`/`#e8f2ff`, `#7c4dff`/`#f0eaff`, `#ff8a00`/`#fff4df` |
 | Rendimiento del mes | las 4 tarjetas de `dashboard-rankings` con sus textos vacíos reales |
 | Cortes responsive | 1180 px (el menú pasa a hamburguesa) y 720 px, como `dashboard.page.scss` |
+
+Dos diferencias deliberadas con el aplicativo:
+
+- **Ortografía:** el `es.json` del panel del aplicativo escribe «Operacion», «Maquinas activas», «Contrasena cambiada»… sin tildes. La réplica las corrige y `tests/sitio/ortografia.test.js` vigila que no vuelvan.
+- **Indicadores:** cuentan lo que hay en la demo, en lugar de cifras fijas:
+  - máquinas activas: las de `maquinas-datos.js`, y suben al crear una;
+  - rutas activas: las «Activo» de la demo de Rutas;
+  - clientes activos: los 4 del directorio;
+  - recaudación: S/ 0.00, coherente con «Sin ventas este mes».
+
+  `tests/features/panel.test.js` compara cada número con su módulo. Los módulos que no están en la demo son marcadores sin enlace, con el aviso «Disponible en el aplicativo completo», en lugar de `#`.
 
 Los iconos e ilustración provienen del propio aplicativo (`assets/dashboard/`), copiados a `assets/images/app-icons/` e `illustrations/`, para que la iconografía sea la misma y no una imitación.
 

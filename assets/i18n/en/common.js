@@ -26,7 +26,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'common.footer.demo': 'Demo',
   'common.footer.home': 'Home',
   'common.footer.solutions': 'Solutions',
-  'common.footer.preview': 'Preview',
+  'common.footer.preview': 'Demo',
   'common.footer.contact': 'Contact',
   'common.footer.access': 'System access',
   'common.footer.privacy': 'Privacy policy',
