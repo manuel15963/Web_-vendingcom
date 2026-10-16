@@ -30,6 +30,17 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 
 Todo el sitio tiene la estética del login del aplicativo: noche azul marino con aurora, vidrio con esquinas cortadas, corchetes de luz, el botón azul → lima e Inter. Los tokens viven en `assets/css/core/tokens.css`; los componentes (`.button`, `.vc-glass`, `.vc-corners`, `.vc-form`, `.vc-table`, `.vc-chip`…) en `assets/css/components/`; el cielo WebGL del hero se monta con `data-sky` y `assets/js/shared/site-sky.js` (un solo canvas por página, se pausa fuera de la vista; sin WebGL, respaldo CSS). Muestrario vivo: `docs/tema.html`. Reglas, tokens, contraste medido y marcado: sección *Tema* de `docs/ARQUITECTURA.md`.
 
+### Tipografía
+
+La fuente del sitio es **[Inter](https://fonts.google.com/specimen/Inter), de Google Fonts**, de Rasmus Andersson y The Inter Project Authors, con licencia **SIL Open Font License 1.1** (OFL). El texto de la licencia va junto a la fuente, en `assets/fonts/OFL.txt`.
+
+Está **alojada localmente** (`assets/fonts/inter-variable.woff2`, declarada en `assets/css/core/base.css`) en lugar de enlazada a `fonts.googleapis.com`:
+- **Seguridad:** la política del sitio solo permite fuentes propias (`font-src 'self'`).
+- **Privacidad:** enlazarla enviaría a Google la IP de cada visitante.
+- **Rendimiento:** se precarga en cada página y no depende de otro servidor.
+
+Es un solo archivo variable que cubre todos los pesos que usa el sistema, del 400 al 900.
+
 ## Idioma
 
 Todas las páginas se leen en español o en inglés con el selector **ES | EN** de la cabecera. El español es el propio HTML; el inglés vive en `assets/i18n/en/`. La elección se recuerda en el navegador y se aplica sin parpadeo al cargar. Cómo marcar textos y añadir páginas: sección *Idioma* de `docs/ARQUITECTURA.md`.
