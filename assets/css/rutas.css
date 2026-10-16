@@ -13,8 +13,8 @@
 
   position: relative;
   isolation: isolate;
-  margin-top: 32px;
-  margin-bottom: 32px;
+  /* Sin margin-top: el margen negativo de .demo-stage (pages/demo.css) hace que la réplica flote
+     sobre el mar del hero, como en las demás pantallas de la demo. */
   padding: clamp(18px, 3vw, 32px);
   color: var(--ruta-texto);
   border: 1px solid var(--ruta-borde);
@@ -74,12 +74,6 @@
   color: #061326;
   background: linear-gradient(135deg, #8bc5ff, #4d96f4);
   box-shadow: 0 5px 20px rgba(77, 150, 244, 0.16);
-}
-
-.rutas-stage .btn-primary::before {
-  content: "+";
-  font-size: 1.2rem;
-  line-height: 1;
 }
 
 .rutas-stage .btn-secondary {
@@ -443,8 +437,6 @@
 
 @media (max-width: 600px) {
   .rutas-stage {
-    margin-top: 20px;
-    margin-bottom: 22px;
     padding: 17px 13px;
     border-radius: 17px;
   }
