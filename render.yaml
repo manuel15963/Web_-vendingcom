@@ -36,10 +36,11 @@ services:
       - path: /assets/i18n/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
-      # Fuentes e imágenes se piden sin ?v=: plazo corto. Una fuente que cambie, cambia de nombre.
+      # La fuente también se pide con ?v= (en base.css y en el <link rel="preload"> de cada página):
+      # un año, como el CSS. Las imágenes se piden sin ?v=: plazo corto.
       - path: /assets/fonts/*
         name: Cache-Control
-        value: public, max-age=2592000
+        value: public, max-age=31536000, immutable
       - path: /assets/images/*
         name: Cache-Control
         value: public, max-age=86400, stale-while-revalidate=604800
