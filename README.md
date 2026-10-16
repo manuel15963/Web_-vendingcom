@@ -27,7 +27,7 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para los
 - `assets/i18n/en/` — diccionarios en inglés: `common.js` y uno por página.
 - `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
 - `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real, reglas del proyecto y las matrices de cumplimiento del APF1 y del APF2.
-- `tools/` — generadores: `generar-css.mjs` (la hoja única) y `generar-aurora-sky.mjs` (el cielo del login).
+- `tools/` — generadores: `generar-css.mjs` (la hoja única), `recortar-fuente.py` (la fuente) y `generar-aurora-sky.mjs` (el cielo del login).
 
 ## Tema «Noche del Pacífico»
 
@@ -43,6 +43,8 @@ Está **alojada localmente** (`assets/fonts/inter-variable.woff2`, declarada en 
 - **Rendimiento:** se precarga en cada página y no depende de otro servidor.
 
 Es un solo archivo variable que cubre todos los pesos que usa el sistema, del 400 al 900.
+
+Está **recortada a lo que el sitio escribe** (31 KB en lugar de 48): todo el ASCII, el español completo, la puntuación habitual y los pocos símbolos que usa el sitio. Ningún carácter cambia de forma, y la OFL permite el recorte manteniendo la misma licencia. La genera `tools/recortar-fuente.py` (con fontTools) desde `tools/fuentes/inter-variable-latin.woff2`. Si el sitio empieza a escribir un carácter que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade al script y se vuelve a recortar.
 
 ## APF2: diseño profesional y responsivo
 
