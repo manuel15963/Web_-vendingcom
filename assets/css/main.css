@@ -6,7 +6,7 @@
    su clase raíz sin pelear especificidad. */
 
 @import url("core/tokens.css?v=15");
-@import url("core/base.css?v=17");
+@import url("core/base.css?v=18");
 @import url("components/header.css?v=15");
 @import url("components/footer.css?v=16");
 @import url("components/buttons.css?v=15");
