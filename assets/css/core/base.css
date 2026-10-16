@@ -5,10 +5,15 @@
    Los componentes (botones, vidrio, campos, tablas…) viven en components/.
    ================================================================ */
 
-/* Tipografía propia (fuente local auto-alojada, no depende de un CDN externo).
-   Inter variable: un solo archivo cubre todos los pesos que usa el sistema
-   (400–900, incluidos los intermedios como 650 o 720). Se sirve desde el propio
-   sitio, así que cumple la política de seguridad (font-src 'self'). */
+/* Tipografía: Inter, de Google Fonts (https://fonts.google.com/specimen/Inter), de Rasmus
+   Andersson y The Inter Project Authors, con licencia SIL Open Font License 1.1 (OFL; el texto
+   va junto a la fuente, en assets/fonts/OFL.txt).
+   Alojada localmente, no enlazada a fonts.googleapis.com:
+   - seguridad: la política del sitio solo permite fuentes propias (font-src 'self');
+   - privacidad: enlazarla enviaría a Google la IP de cada visitante;
+   - rendimiento: se precarga (<link rel="preload">) y no espera a otro servidor.
+   Inter variable: un solo archivo cubre todos los pesos que usa el sistema (400–900, incluidos
+   los intermedios como 650 o 720). */
 @font-face {
   font-family: "Inter";
   font-style: normal;
