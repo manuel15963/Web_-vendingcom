@@ -53,9 +53,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/main.css?v=21">
+    <link rel="stylesheet" href="../../assets/css/main.css?v=22">
     <script src="../../assets/i18n/en/common.js?v=17" defer></script>
-    <script src="../../assets/i18n/en/roles.js?v=14" defer></script>
+    <script src="../../assets/i18n/en/roles.js?v=15" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -216,7 +216,7 @@
             </table>
           </div>
 
-          <!-- Formulario para agregar un nuevo rol -->
+          <!-- Formulario para registrar un nuevo usuario con su rol -->
           <section class="formulario-rol" aria-labelledby="titulo-nuevo-usuario">
             <h2 id="titulo-nuevo-usuario" data-i18n="roles.user.title">Agregar nuevo usuario</h2>
             <p class="subtitulo" data-i18n="roles.user.subtitle">Completa los datos para registrar un usuario y asignarle un rol.</p>
@@ -250,13 +250,8 @@
               </div>
 
               <div class="botones-form">
-<<<<<<< HEAD
-                <input type="submit" class="btn-enviar" value="Registrar usuario" data-i18n-attr="value:roles.user.submit">
-                <input type="reset" class="btn-reiniciar" value="Reiniciar" data-i18n-attr="value:roles.form.reset">
-=======
-                <button type="submit" class="btn-enviar"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-send"></use></svg><span data-i18n="roles.form.submit">Enviar solicitud</span></button>
+                <button type="submit" class="btn-enviar"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-send"></use></svg><span data-i18n="roles.user.submit">Registrar usuario</span></button>
                 <button type="reset" class="btn-reiniciar"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-reset"></use></svg><span data-i18n="roles.form.reset">Reiniciar</span></button>
->>>>>>> origin/feature/apartado_de_roles
               </div>
 
               <p class="confirmacion" id="rol-solicitado" role="status" data-i18n="roles.user.confirmation">Validación completada. Esta maqueta no crea usuarios reales.</p>
