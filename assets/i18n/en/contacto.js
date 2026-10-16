@@ -12,7 +12,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'contacto.details.projectValue': 'Interactive web system for vending machine management',
   'contacto.details.lead': 'Project lead',
   'contacto.details.stage': 'Current stage',
-  'contacto.details.stageValue': 'APF1 · Structural layout',
+  'contacto.details.stageValue': 'APF2 · Professional, responsive design',
 
   'contacto.form.label': 'Free demo',
   'contacto.form.title': 'Try VENDINGCOM now',
