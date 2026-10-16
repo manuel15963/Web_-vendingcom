@@ -753,3 +753,30 @@
     forced-color-adjust: none;
   }
 }
+/* Lista desplegable del formulario */
+.roles-stage .campo select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: rgba(2, 8, 20, 0.42);
+  color: #f1f5f9;
+  color-scheme: dark;
+  font: inherit;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.roles-stage .campo select:hover {
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+.roles-stage .campo select:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(31, 134, 255, 0.16);
+}
+
+.roles-stage .campo select option {
+  background: #0d1b30;
+  color: #f1f5f9;
+}

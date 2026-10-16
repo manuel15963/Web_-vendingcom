@@ -70,7 +70,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'demo.modules.customersTitle': 'Manage your customers.',
   'demo.modules.customersText': "Search, filter and open each customer's profile in the directory, and register a new one with the modal from the app's Customers module, without saving any data.",
   'demo.modules.rolesTitle': 'Manage roles.',
-  'demo.modules.rolesText': "Administrator, Supervisor and Operator: the screen replicates the app's roles and permissions module, with its metrics, cards and new-role request.",
+  'demo.modules.rolesText': "Administrator, Supervisor and Operator: the screen replicates the app's roles and permissions module, with its metrics, cards and user registration with a role.",
   'demo.modules.routesTitle': 'Plan routes.',
   'demo.modules.routesText': "Search, filter by status, and create and edit routes with their origin, destination and assignee, just like in the app's routes module.",
 
