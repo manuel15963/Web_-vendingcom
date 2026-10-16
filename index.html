@@ -98,14 +98,17 @@
     <script src="assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
-    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/main.css?v=23">
+    <link rel="preload" href="assets/fonts/inter-variable.woff2?v=1" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/sitio.css?v=1">
     <script src="assets/i18n/en/common.js?v=18" defer></script>
     <script src="assets/i18n/en/index.js?v=14" defer></script>
     <script src="assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero: un solo canvas WebGL (aria-hidden), que se detiene fuera de
          la vista. Sin WebGL, sin JavaScript o con file://, queda el respaldo CSS del hero. -->
     <script type="module" src="assets/js/shared/site-sky.js?v=16"></script>
+    <!-- Los bloques de cada sección entran con un fundido al desplazarse (sin JS o con «reducir
+         movimiento», todo se ve desde el principio). -->
+    <script type="module" src="assets/js/shared/animacion.js?v=1"></script>
   </head>
   <body class="home-page">
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
@@ -113,7 +116,7 @@
     <header class="site-header">
       <div class="container nav-shell">
         <a class="brand" href="index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria">
-          <picture><source srcset="assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture>
+          <picture><source srcset="assets/images/brand/vendingcom-logo-180.webp 1x, assets/images/brand/vendingcom-logo-360.webp 2x, assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture>
         </a>
         <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria">
           <ul class="nav-list">
@@ -419,7 +422,7 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <a class="brand brand-footer" href="index.html"><picture><source srcset="assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
+          <a class="brand brand-footer" href="index.html"><picture><source srcset="assets/images/brand/vendingcom-logo-180.webp 1x, assets/images/brand/vendingcom-logo-360.webp 2x, assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
           <p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p>
         </div>
         <div>
