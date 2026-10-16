@@ -5,11 +5,12 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'demo.meta.description': 'Visual demo of the VENDINGCOM dashboard with sample data.',
 
   'demo.context.title': 'Main dashboard',
-  'demo.context.text': 'This mockup recreates the real VENDINGCOM dashboard (top bar, side menu, metrics and activity) using only HTML and CSS.',
+  'demo.context.text': 'This mockup recreates the real VENDINGCOM dashboard: top bar, side menu, metrics and activity. Its metrics count the machines, customers and routes of this same demo.',
 
   'demo.replica.aria': 'Visual replica of the main dashboard',
 
   'demo.nav.dashboard': 'Dashboard',
+  'demo.nav.inApp': 'Available in the full app',
   'demo.nav.operation': 'Operations',
   'demo.nav.routes': 'Routes',
   'demo.nav.visits': 'Visits',
