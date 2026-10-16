@@ -2,7 +2,7 @@
 
 ## Enfoque
 
-El sitio utiliza una arquitectura estática por capas, proporcional al alcance del APF1, y **espeja la organización del aplicativo real VENDINGCOM** (Angular + Ionic), que estructura su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el más extendido en front-ends modernos: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
+El sitio utiliza una arquitectura estática por capas, proporcional al alcance de los avances del Taller (APF1 y APF2), y **espeja la organización del aplicativo real VENDINGCOM** (Angular + Ionic), que estructura su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el más extendido en front-ends modernos: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
 
 ## Estructura
 
@@ -10,6 +10,7 @@ El sitio utiliza una arquitectura estática por capas, proporcional al alcance d
 Web_-vendingcom/
 ├── index.html                    # Shell de entrada (espejo de home/ en la app)
 ├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
+├── favicon.ico                   # Icono de la raíz (16, 32 y 48 px) para quien lo pide sin mirar el <link rel="icon">
 ├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 11 URL canónicas
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
@@ -32,7 +33,8 @@ Web_-vendingcom/
 │       └── roles.html            # Administración de roles y permisos (espejo de features/roles)
 ├── assets/                       # Recursos presentacionales
 │   ├── css/
-│   │   ├── main.css              # Único punto de entrada: manifiesto de capas (espejo de app.routes.ts)
+│   │   ├── main.css              # Manifiesto de capas (espejo de app.routes.ts): el orden de las hojas; fuente de sitio.css
+│   │   ├── sitio.css             # GENERADO por tools/generar-css.mjs: main.css y sus hojas en un solo archivo; es lo que cargan las páginas
 │   │   ├── core/                 # Capa transversal (espejo de core/ en la app)
 │   │   │   ├── tokens.css        # Design system: colores y medidas de VENDINGCOM
 │   │   │   ├── base.css          # Normalización, tipografía y controles base
@@ -66,7 +68,7 @@ Web_-vendingcom/
 │   │   ├── shared/               # Transversal (= shared/ de la app)
 │   │   │   ├── site-sky.js       # Módulo: el cielo del login en el hero de cualquier página ([data-sky]) + observeVisible
 │   │   │   ├── access-request-form.js  # Envío del formulario de la demostración
-│   │   │   └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
+│   │   │   └── animacion.js      # Módulo (APF2): los bloques de cada sección entran con un fundido al desplazarse
 │   │   └── features/             # Un archivo por feature que lo necesite
 │   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
@@ -77,6 +79,9 @@ Web_-vendingcom/
 │   │       ├── nueva-maquina.js  # Crear y editar máquinas en la pestaña; vuelve al listado con ?creada= / ?editada=
 │   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
+│   ├── fonts/
+│   │   ├── inter-variable.woff2  # Inter, de Google Fonts, alojada en el sitio (se pide con ?v=)
+│   │   └── OFL.txt               # Su licencia (SIL Open Font License 1.1)
 │   ├── i18n/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
 │   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
@@ -84,7 +89,9 @@ Web_-vendingcom/
 │   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404, privacidad
 │   └── images/
 │       ├── brand/
-│       │   ├── vendingcom-logo.webp  # Logo que se sirve (24 KB), en <picture> con el PNG de respaldo
+│       │   ├── vendingcom-logo-180.webp # Logo para pantallas 1x (6 KB)
+│       │   ├── vendingcom-logo-360.webp # Logo para pantallas 2x (16 KB)
+│       │   ├── vendingcom-logo.webp  # Logo para pantallas 3x (24 KB); los tres en el srcset de un <picture> con el PNG de respaldo
 │       │   ├── vendingcom-logo.png   # Respaldo del logo (128 KB)
 │       │   ├── favicon-32.png        # Favicon: el círculo del logo a 32 px
 │       │   └── apple-touch-icon.png  # Icono de iPhone: el mismo círculo a 180 px
@@ -95,7 +102,8 @@ Web_-vendingcom/
 │           ├── inventory.svg
 │           └── activity.svg
 ├── tools/
-│   └── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
+│   ├── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
+│   └── generar-css.mjs           # Regenera assets/css/sitio.css desde main.css y sus hojas (node tools/generar-css.mjs)
 └── docs/
     ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
     ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación): tokens y componentes
@@ -148,13 +156,14 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `index.html` | `home/` | Shell de entrada y presentación. |
 | `pages/<feature>/index.html` | `features/<x>/pages/` | Cada página es un dominio vertical con carpeta propia. |
 | `assets/css/main.css` | `app.routes.ts` | Manifiesto único: declara las capas y su orden de carga. |
+| `assets/css/sitio.css` | el `styles.css` que genera `ng build` | Las hojas de `main.css` en un solo archivo (`tools/generar-css.mjs`): lo que cargan las páginas. |
 | `assets/css/core/` | `core/` | Infraestructura transversal: tokens (design system), base y responsive. |
 | `assets/css/components/` | `shared/ui` | Componentes visuales compartidos: cabecera, pie, botones, vidrio, campos, tablas, cielo. |
 | `assets/css/pages/` | `.scss` de cada feature | Estilos aislados por página; ninguna hoja importa estilos de otra. |
 | `assets/images/brand/` · `icons/` | branding vs iconos compartidos | Identidad de marca separada de la iconografía reutilizable. |
 | `assets/js/core/` | `core/i18n` (Transloco) | Motor de idioma y su arranque, comunes a todas las páginas. |
 | `assets/i18n/en/` | `i18n/en.json` de cada feature | Diccionarios en inglés: uno común y uno por página. |
-| `assets/js/shared/` | `shared/directives/` | Comportamiento reutilizable (envío del formulario de solicitud). |
+| `assets/js/shared/` | `shared/directives/` | Comportamiento reutilizable: envío del formulario de solicitud, cielo del hero y aparición al desplazarse. |
 
 **Regla del espejo:** toda página nueva del sitio declara primero en la tabla de abajo a qué feature real corresponde, y trae su propia hoja en `assets/css/pages/` sin mezclar estilos de otra página — igual que un feature de la app no importa componentes de otro feature.
 
@@ -196,7 +205,7 @@ Todo el sitio usa la noche del **login del aplicativo** (`vendingcom-app · feat
 
 Las hojas de página se cargan **después** de los componentes: una página afina un componente con su clase raíz (`.mi-pagina .vc-glass { … }`) sin pelear especificidad.
 
-**Raíces de página** (todo lo de una hoja de página va bajo la suya; `main.css` carga todas las hojas en todas las páginas, así que una regla suelta se filtraría a las demás):
+**Raíces de página** (todo lo de una hoja de página va bajo la suya; `sitio.css` lleva todas las hojas a todas las páginas, así que una regla suelta se filtraría a las demás):
 
 | Hoja | Raíz | Notas |
 | --- | --- | --- |
@@ -325,26 +334,25 @@ Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `aparta
 
 ## Caché, página 404, vista previa al compartir y logo
 
-- **Caché del navegador** (`render.yaml`): los JS, CSS y diccionarios se guardan un año (`immutable`); las fuentes, 30 días; las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS y diccionario se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css` e `import` de los módulos; si es un `@import`, también sube `main.css`). Lo comprueba `tests/sitio/cache.test.js`, que además compara con `main`: **si un JS, CSS o diccionario cambió y se sigue pidiendo con la misma versión, el CI falla** (sin esa subida, quien ya lo tenía seguiría con el viejo hasta un año). El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*. Una fuente que cambie debe cambiar de nombre de archivo.
+- **Caché del navegador** (`render.yaml`): los JS, CSS, diccionarios y fuentes se guardan un año (`immutable`); las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS, diccionario y fuente se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css`, `url()` del CSS e `import` de los módulos). Lo comprueba `tests/sitio/cache.test.js`, que además compara con `main`: **si un archivo cambió y se sigue pidiendo con la misma versión, el CI falla** (sin esa subida, quien ya lo tenía seguiría con el viejo hasta un año). El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*.
+- **Una sola hoja de estilos** (`sitio.css`): `main.css` sigue siendo el manifiesto y cada hoja se escribe en su archivo, pero las páginas cargan `sitio.css`, que es lo mismo en una sola petición. Con `main.css` el navegador pedía primero `main.css` y, al leerlo, sus 23 `@import`, todo antes de poder pintar. `tools/generar-css.mjs` pega las hojas en el orden de `main.css`, corrige sus `url()` y quita comentarios y sangría (sin reordenar ni reescribir reglas). **Al cambiar una hoja:** se sube su `?v=` en `main.css`, se ejecuta `node tools/generar-css.mjs` y se sube `sitio.css?v=` en las páginas. `tests/tools/generar-css.test.js` falla si `sitio.css` no está al día; comparado píxel a píxel, las 14 páginas se ven exactamente igual que con `main.css`.
 - **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
 - **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
-- **Logo**: siempre `<picture>` con `vendingcom-logo.webp` y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png` y el icono de iPhone, `apple-touch-icon.png`. Lo comprueba `tests/sitio/logo.test.js`.
+- **Logo**: siempre `<picture>` con el WebP en tres densidades (`srcset` con `vendingcom-logo-180.webp 1x`, `-360.webp 2x` y `vendingcom-logo.webp 3x`: cada pantalla baja el que necesita) y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png`, el icono de iPhone, `apple-touch-icon.png`, y `/favicon.ico` responde en la raíz. Lo comprueba `tests/sitio/logo.test.js`.
 
 ## Privacidad y datos estructurados
 
 - **Política de privacidad** (`pages/privacidad/`): la exige la Ley N.° 29733 porque el formulario de Contacto recoge datos personales. Se enlaza desde el pie de todas las páginas (`common.footer.privacy`) y desde la casilla de consentimiento (se abre en otra pestaña para no perder lo escrito). Nombra cada dato que envía el formulario, los proveedores y dónde están (Google Cloud `us-west1`, Supabase en AWS `us-west-2`, Gmail y Render), el correo para ejercer los derechos y que no hay cookies. **Si el formulario pide un dato nuevo, o cambia un proveedor, primero se actualiza la política** (y su fecha): lo comprueba `tests/sitio/privacidad.test.js`.
 - **Datos estructurados** (JSON-LD de schema.org, en el `<head>`): la portada describe la organización, el sitio y sus preguntas frecuentes (las mismas, letra por letra, que se ven); cada página interior, su ruta de navegación (`BreadcrumbList`), con las mismas URL que su canonical y el sitemap. No son JavaScript: la CSP no los bloquea. Lo comprueba `tests/sitio/datos-estructurados.test.js`. Una página nueva añade su bloque de migas.
 
-## Reglas del APF1
+## Reglas del sitio (desde el APF1)
 
-- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el listado y el formulario de Máquinas (`assets/js/features/maquinas*.js` y `nueva-maquina.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), la aparición de las secciones al desplazarse (`assets/js/shared/animacion.js`: sin él, o con «reducir movimiento», todo se ve desde el principio), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el listado y el formulario de Máquinas (`assets/js/features/maquinas*.js` y `nueva-maquina.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
-- `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=18` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la misma hoja, `sitio.css?v=NN` (generada desde `main.css`; ver *Una sola hoja de estilos*). **Cada `@import` dentro de `main.css` sigue llevando su propio `?v=`**, para que `main.css` también funcione suelto con la caché al día.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
-- La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
 - Los selectores `.faq-section`, `.preview-dashboard`, `.preview-machines` y `.preview-workflow` de `index.html` son anclas semánticas sin estilos propios (variantes previstas para un avance posterior).
 
 ## Idioma (ES | EN)
@@ -357,7 +365,7 @@ El sitio se lee en español o en inglés con el selector **ES | EN** de la cabec
 <head>
   lang-boot.js   (síncrono)  lee 'vendingcom_landing_lang', pone <html lang> y, si es 'en',
                              oculta el contenido (html.i18n-pending) — tope de 700 ms
-  main.css
+  sitio.css
   en/common.js   (defer) ┐
   en/<pagina>.js (defer) ├─ diccionarios: window.VC_I18N_EN
   core/i18n.js   (defer) ┘  motor: aplica el idioma, engancha el selector y muestra la página
@@ -416,6 +424,24 @@ Los estilos están en `components/header.css` (la cabecera es siempre la oscura 
 | Imágenes o multimedia | Logo oficial VENDINGCOM en header y footer, con texto alternativo. |
 | Formulario sin JavaScript | `pages/contacto/index.html`, con nombre, correo, mensaje y validación nativa HTML. El envío al aplicativo se añadió después como mejora progresiva, sin quitar esa validación. |
 | CSS básico | Colores en `core/tokens.css`, tipografía y controles en `core/base.css`, espaciado y adaptación en las capas de página y `core/responsive.css`. |
+
+## Matriz de cumplimiento APF2
+
+Enfoque del APF2: **diseño profesional + responsividad (CSS avanzado)**. Las cifras se cuentan en las hojas de `assets/css/` (sin `sitio.css`, que las repite).
+
+| Requisito del entregable | Implementación en el proyecto |
+| --- | --- |
+| Paleta de colores profesional | Tema «Noche del Pacífico», la del login del aplicativo: 89 variables en `core/tokens.css` (noche `#030914`, azul `#1F86FF`, turquesa `#39D6CF`, lima `#8CC63F`), con contraste medido (ver *Tema*). Muestrario vivo: `docs/tema.html`. |
+| Tipografías externas (Google Fonts) | **Inter, de Google Fonts** (licencia OFL, `assets/fonts/OFL.txt`), alojada en el sitio en lugar de enlazada a `fonts.googleapis.com`: la CSP solo admite fuentes propias, no se envía a Google la IP de cada visitante y se precarga. Un solo archivo variable con todos los pesos (400–900). |
+| Iconos (Font Awesome o similar) | Iconos **SVG propios** (52 en las páginas, más `assets/images/icons/`), sin Font Awesome ni CDN: la CSP solo admite recursos del sitio. |
+| Adaptación a desktop, tablet y móvil | 94 reglas `@media` con cortes de 350 a 1180 px. Las 13 páginas, comprobadas en Chrome a 1440, 820 y 390 px, sin desplazamiento horizontal. |
+| Flexbox | `display: flex` en 110 reglas (cabecera, botones, tarjetas, filas de la demo). |
+| Grid Layout | `display: grid` en 93 reglas, con 112 plantillas de filas y columnas (rejillas de tarjetas, héroes, réplicas). |
+| Transiciones (hover, botones) | 89 transiciones y 101 estilos `:hover` (botones, tarjetas, enlaces, selector ES \| EN). |
+| Animaciones básicas | 42 animaciones `@keyframes` (corchetes de luz, cielo, carga del login), el cielo animado del encabezado y la **aparición de las secciones al desplazarse** (`assets/js/shared/animacion.js`). Todas respetan «reducir movimiento». |
+| Imágenes adaptativas | El logo en `<picture>` con WebP en tres densidades (1x, 2x y 3x) y PNG de respaldo, con `width`/`height`; medidas fluidas con `clamp()` en 71 reglas; `max-width: 100%` en las imágenes. |
+| Distribución equilibrada | Contenedor con ancho máximo (`.container`), rejillas Grid y espaciado de los tokens en todas las páginas. |
+| Rendimiento (además) | Una sola hoja de estilos (`sitio.css`) en lugar de 24 peticiones encadenadas. Lighthouse (móvil): accesibilidad, buenas prácticas y SEO 100 en todas las páginas medidas; en local, el rendimiento pasó de 77–80 a 89–92 y las peticiones por página de ~36 a ~14 con la hoja única. |
 
 ## Demostración del aplicativo
 

@@ -1,6 +1,6 @@
 # VENDINGCOM · Taller de Programación
 
-Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el APF1. Su arquitectura de carpetas espeja la organización `core / shared / features` del aplicativo real (Angular + Ionic).
+Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para los avances del Taller de Programación (APF1: estructura; APF2: diseño profesional y responsivo). Su arquitectura de carpetas espeja la organización `core / shared / features` del aplicativo real (Angular + Ionic).
 
 ## Páginas
 
@@ -18,13 +18,16 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 ## Estructura
 
 - `pages/<feature>/` — una carpeta por página/feature, con `index.html` (= `features/<x>/pages/` de la app).
+- `assets/css/main.css` — el manifiesto: el orden de las hojas (= `app.routes.ts`). Las páginas cargan `assets/css/sitio.css`, que es lo mismo en un solo archivo: **lo genera `node tools/generar-css.mjs`** y no se edita a mano.
 - `assets/css/core/` — tokens, base y responsive: la capa transversal (= `core/` de la app).
 - `assets/css/components/` — componentes del tema reutilizables (= `shared/ui`): cabecera, pie, botones, vidrio con esquinas cortadas, campos, tablas y el cielo del hero.
 - `assets/css/pages/` — una hoja por página/feature (= el `.scss` de cada feature).
 - `assets/js/core/` — motor de idioma (`i18n.js`) y su arranque (`lang-boot.js`) (= `core/i18n` de la app).
+- `assets/js/shared/` — lo reutilizable: el cielo del hero, el envío del formulario y la aparición de las secciones al desplazarse (`animacion.js`).
 - `assets/i18n/en/` — diccionarios en inglés: `common.js` y uno por página.
 - `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
-- `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real y reglas del proyecto.
+- `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real, reglas del proyecto y las matrices de cumplimiento del APF1 y del APF2.
+- `tools/` — generadores: `generar-css.mjs` (la hoja única) y `generar-aurora-sky.mjs` (el cielo del login).
 
 ## Tema «Noche del Pacífico»
 
@@ -34,12 +37,21 @@ Todo el sitio tiene la estética del login del aplicativo: noche azul marino con
 
 La fuente del sitio es **[Inter](https://fonts.google.com/specimen/Inter), de Google Fonts**, de Rasmus Andersson y The Inter Project Authors, con licencia **SIL Open Font License 1.1** (OFL). El texto de la licencia va junto a la fuente, en `assets/fonts/OFL.txt`.
 
-Está **alojada localmente** (`assets/fonts/inter-variable.woff2`, declarada en `assets/css/core/base.css`) en lugar de enlazada a `fonts.googleapis.com`:
+Está **alojada localmente** (`assets/fonts/inter-variable.woff2`, declarada en `assets/css/core/base.css` y pedida con `?v=`, así que el navegador la guarda un año) en lugar de enlazada a `fonts.googleapis.com`:
 - **Seguridad:** la política del sitio solo permite fuentes propias (`font-src 'self'`).
 - **Privacidad:** enlazarla enviaría a Google la IP de cada visitante.
 - **Rendimiento:** se precarga en cada página y no depende de otro servidor.
 
 Es un solo archivo variable que cubre todos los pesos que usa el sistema, del 400 al 900.
+
+## APF2: diseño profesional y responsivo
+
+Lo que pide el APF2 y dónde está (detalle y cifras en la *Matriz de cumplimiento APF2* de `docs/ARQUITECTURA.md`):
+- **Diseño visual:** paleta «Noche del Pacífico» en `assets/css/core/tokens.css`, Inter de Google Fonts (ver *Tipografía*) e iconos SVG propios.
+- **Responsive:** escritorio, tablet y móvil (`@media` de 350 a 1180 px); las 13 páginas sin desplazamiento horizontal.
+- **CSS avanzado:** Flexbox y Grid Layout en todo el sitio.
+- **Animaciones y efectos:** transiciones en botones y tarjetas, animaciones `@keyframes`, el cielo animado del encabezado y la aparición de las secciones al desplazarse; todas respetan «reducir movimiento».
+- **Optimización visual:** logo adaptativo (WebP 1x, 2x y 3x con PNG de respaldo) y una sola hoja de estilos.
 
 ## Idioma
 
@@ -55,7 +67,7 @@ Abre `index.html` en el navegador o inicia un servidor estático en esta carpeta
 
 ## Alcance
 
-- El JavaScript (idioma, formulario de la demostración, módulo de rutas, el cielo de aurora de la página Acceso, `assets/js/features/acceso*.js` + `aurora-sky.js`, y el del hero de las demás páginas, `assets/js/shared/site-sky.js`; WebGL, sin él queda el fondo CSS) vive en `assets/js/` y `assets/i18n/`, es propio y no carga librerías externas; sin él, el sitio se ve completo en español.
+- El JavaScript (idioma, formulario de la demostración, aparición de las secciones al desplazarse, módulo de rutas, el cielo de aurora de la página Acceso, `assets/js/features/acceso*.js` + `aurora-sky.js`, y el del hero de las demás páginas, `assets/js/shared/site-sky.js`; WebGL, sin él queda el fondo CSS) vive en `assets/js/` y `assets/i18n/`, es propio y no carga librerías externas; sin él, el sitio se ve completo en español.
 - Solo recuerda en el navegador el idioma elegido (localStorage) y las rutas de la demo (sessionStorage); el único envío de datos es el formulario de solicitud al auth-service. Al acercarse a «Abrir login oficial» (página Acceso) se consulta además, una vez y sin datos ni credenciales, el estado del auth-service para despertarlo antes de entrar.
 - No contiene credenciales ni claves de servicios.
 - La demostración no se conecta con producción.
