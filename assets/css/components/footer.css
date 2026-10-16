@@ -93,6 +93,19 @@
   font-size: 0.74rem;
 }
 
+/* Enlace a la política de privacidad, entre el © y la etapa del proyecto. */
+.footer-bottom a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(148, 163, 184, 0.45);
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.footer-bottom a:hover {
+  color: var(--lime-soft);
+}
+
 /* Tableta (761–980 px): tres columnas más estrechas; con el hueco de escritorio la del medio no
    dejaba sitio a «Acceso al sistema» y se partía en dos líneas. (≤ 760 px: una columna,
    core/responsive.css.) */
@@ -104,7 +117,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-grid a:not(.brand) {
+  .footer-grid a:not(.brand),
+  .footer-bottom a {
     transition: none;
   }
 }

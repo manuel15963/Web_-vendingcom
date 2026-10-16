@@ -22,13 +22,40 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Portada de VENDINGCOM: gestión de máquinas, rutas, visitas y recaudaciones en un solo lugar, bajo una aurora.">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Datos estructurados (schema.org) para buscadores: no se ejecutan (la CSP no los afecta). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://web-vendingcom.onrender.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Demostración",
+          "item": "https://web-vendingcom.onrender.com/pages/demo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Máquinas",
+          "item": "https://web-vendingcom.onrender.com/pages/demo/maquinas.html"
+        }
+      ]
+    }
+    </script>
     <script src="../../assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/main.css?v=16">
-    <script src="../../assets/i18n/en/common.js?v=14" defer></script>
-    <script src="../../assets/i18n/en/maquinas.js?v=14" defer></script>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=21">
+    <script src="../../assets/i18n/en/common.js?v=17" defer></script>
+    <script src="../../assets/i18n/en/maquinas.js?v=15" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -46,7 +73,7 @@
       </div>
     </header>
 
-    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="common.demo.ribbonText">Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
+    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="maquinas.ribbon">Datos ficticios · Sin conexión con producción · Los cambios desaparecen al cerrar la pestaña</span></div>
 
     <main id="contenido" class="demo-app-page">
       <!-- Hero con el cielo del login (site-sky.js); la réplica flota sobre su mar. -->
@@ -56,7 +83,7 @@
             <a class="back-link" href="index.html" data-i18n="common.demo.backToPanel">← Volver al panel de demostración</a>
             <p class="eyebrow" data-i18n="common.demo.replica"><span aria-hidden="true"></span> Réplica del aplicativo original</p>
             <h1 id="titulo-maquinas" data-i18n="maquinas.context.title">Estado de máquinas</h1>
-            <p data-i18n="maquinas.context.text">Esta maqueta reproduce la estructura visual del módulo real de VENDINGCOM utilizando únicamente HTML y CSS.</p>
+            <p data-i18n="maquinas.context.text">Esta maqueta reproduce el módulo real de VENDINGCOM: busca, filtra por estado, abre la ficha de cada máquina y registra o edita máquinas sobre datos de prueba que viven solo en tu navegador.</p>
           </div>
           <span class="demo-notice" data-sky-card data-i18n="common.demo.notice">Datos ficticios · Sin conexión al sistema</span>
         </div>
@@ -91,44 +118,50 @@
                   </fieldset>
                 </form>
 
+                <p class="vc-list-notice" id="avisoMaquinas" role="status"></p>
+
                 <div class="vc-machine-cards" aria-label="Máquinas de demostración" data-i18n-attr="aria-label:maquinas.cards.aria">
                   <article class="vc-machine-card">
                     <span class="vc-avatar">SM</span>
                     <div class="vc-machine-info"><strong>Snack Master 3000</strong><div><small>VEND-000001 · Snacks</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill high" data-i18n="maquinas.card.m1Fill">82% llena</span></div></div>
-                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Snack Master 3000" data-i18n-attr="aria-label:maquinas.card.m1View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Snack Master 3000" data-i18n-attr="aria-label:maquinas.card.m1Edit">✎</a></div>
+                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Snack Master 3000" data-i18n-attr="aria-label:maquinas.card.m1View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Snack Master 3000" data-i18n-attr="aria-label:maquinas.card.m1Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">CV</span>
                     <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small data-i18n="maquinas.card.m2Subtitle">VEND-000008 · Combinada</small><span class="vc-status" data-i18n="maquinas.status.maintenance">En mantenimiento</span><span class="vc-fill low" data-i18n="maquinas.card.m2Fill">31% llena · 2 agotadas</span><span class="vc-maint-alert overdue" title="Mantenimiento vencido" aria-label="Mantenimiento vencido" data-i18n-attr="title:maquinas.card.maintOverdue; aria-label:maquinas.card.maintOverdue">!</span></div></div>
-                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2Edit">✎</a></div>
+                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">FS</span>
                     <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small data-i18n="maquinas.card.m3Subtitle">VEND-000014 · Bebidas frías</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill mid" data-i18n="maquinas.card.m3Fill">68% llena</span><span class="vc-maint-alert soon" title="Mantenimiento próximo" aria-label="Mantenimiento próximo" data-i18n-attr="title:maquinas.card.maintSoon; aria-label:maquinas.card.maintSoon">◷</span></div></div>
-                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3Edit">✎</a></div>
+                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">MC</span>
                     <div class="vc-machine-info"><strong>Maxi Coffee Touch</strong><div><small data-i18n="maquinas.card.m4Subtitle">VEND-000021 · Café</small><span class="vc-status" data-i18n="maquinas.status.outOfService">Fuera de servicio</span><span class="vc-fill low" data-i18n="maquinas.card.m4Fill">14% llena · 4 agotadas</span></div></div>
-                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#vend-000001" aria-label="Ver ficha de Maxi Coffee Touch" data-i18n-attr="aria-label:maquinas.card.m4View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Maxi Coffee Touch" data-i18n-attr="aria-label:maquinas.card.m4Edit">✎</a></div>
+                    <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Maxi Coffee Touch" data-i18n-attr="aria-label:maquinas.card.m4View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Maxi Coffee Touch" data-i18n-attr="aria-label:maquinas.card.m4Edit">✎</a></div>
                   </article>
                 </div>
 
-                <nav class="vc-pager" aria-label="Paginación de máquinas" data-i18n-attr="aria-label:maquinas.pager.aria"><a class="disabled" href="#" aria-disabled="true">‹</a><span data-i18n="maquinas.pager.text">Página 1 de 3 · 25 máquinas</span><a href="#" aria-label="Página siguiente" data-i18n-attr="aria-label:maquinas.pager.next">›</a></nav>
+                <p class="vc-empty" id="sinMaquinas" hidden data-i18n="maquinas.empty">No se encontraron máquinas.</p>
+
+                <nav class="vc-pager" aria-label="Paginación de máquinas" data-i18n-attr="aria-label:maquinas.pager.aria"><button type="button" id="paginaAnterior" disabled aria-label="Página anterior" data-i18n-attr="aria-label:maquinas.pager.prev">‹</button><span id="paginaTexto" data-i18n="maquinas.pager.text">Página 1 de 2 · 12 máquinas</span><button type="button" id="paginaSiguiente" aria-label="Página siguiente" data-i18n-attr="aria-label:maquinas.pager.next">›</button></nav>
               </div>
             </div>
           </section>
         </div>
       </div>
 
-      <section class="container machine-detail-note vc-glass vc-glass--sm vc-glass--flat" id="vend-000001">
+      <section class="container machine-detail-note vc-glass vc-glass--sm vc-glass--flat" id="ficha-maquina">
         <span class="vc-corners" aria-hidden="true"></span>
-        <div><span class="mini-label" data-i18n="maquinas.detail.label">Vista de ficha</span><h2>VEND-000001 · Snack Master 3000</h2></div>
-        <dl><div><dt data-i18n="maquinas.detail.brand">Marca</dt><dd>Vendo</dd></div><div><dt data-i18n="maquinas.detail.installation">Instalación</dt><dd data-i18n="maquinas.detail.installationValue">15 enero 2026</dd></div><div><dt data-i18n="maquinas.detail.lastMaintenance">Último mantenimiento</dt><dd data-i18n="maquinas.detail.lastMaintenanceValue">12 agosto 2026</dd></div><div><dt data-i18n="maquinas.detail.interval">Intervalo</dt><dd data-i18n="maquinas.detail.intervalValue">Cada 30 días · próximo 11 septiembre 2026</dd></div></dl>
+        <div><span class="mini-label" data-i18n="maquinas.detail.label">Vista de ficha</span><h2 id="fichaTitulo">VEND-000001 · Snack Master 3000</h2></div>
+        <dl id="fichaDatos"><div><dt data-i18n="maquinas.detail.brand">Marca</dt><dd>Vendo</dd></div><div><dt data-i18n="maquinas.detail.installation">Instalación</dt><dd data-i18n="maquinas.detail.installationValue">15 enero 2026</dd></div><div><dt data-i18n="maquinas.detail.lastMaintenance">Último mantenimiento</dt><dd data-i18n="maquinas.detail.lastMaintenanceValue">12 agosto 2026</dd></div><div><dt data-i18n="maquinas.detail.interval">Intervalo</dt><dd data-i18n="maquinas.detail.intervalValue">Cada 30 días · próximo 11 septiembre 2026</dd></div></dl>
       </section>
       <section class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="maquinas.gate.label">Fin de la vista pública</span><h2 data-i18n="maquinas.gate.title">Continúa con acceso autorizado.</h2><p data-i18n="maquinas.gate.text">Solicita una demostración completa para explorar inventario, mantenimiento, rutas y reportes.</p></div><a class="button" href="../contacto/index.html#formulario" data-i18n="common.cta.requestAccess">Solicitar acceso</a></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/index.html" data-i18n="common.footer.customers">Clientes</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <script src="../../assets/js/features/maquinas-datos.js?v=1" defer></script>
+    <script src="../../assets/js/features/maquinas.js?v=1" defer></script>
   </body>
 </html>

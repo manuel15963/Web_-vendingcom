@@ -10,7 +10,7 @@ El sitio utiliza una arquitectura estática por capas, proporcional al alcance d
 Web_-vendingcom/
 ├── index.html                    # Shell de entrada (espejo de home/ en la app)
 ├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
-├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 10 URL canónicas
+├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 11 URL canónicas
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
 │   │   └── index.html            # Catálogo de módulos y capacidades
@@ -18,12 +18,15 @@ Web_-vendingcom/
 │   │   └── index.html            # Formulario demostrativo con validación HTML
 │   ├── acceso/
 │   │   └── index.html            # Punto único de autorización e ingreso (espejo de features/auth)
+│   ├── privacidad/
+│   │   └── index.html            # Política de privacidad (Ley N.° 29733), enlazada desde el pie y el formulario
 │   ├── demo/                     # Feature de demostración
 │   │   ├── index.html            # Panel general (espejo de features/dashboard)
-│   │   ├── maquinas.html         # Estado de máquinas (espejo de features/machines · machines-list)
-│   │   ├── nueva-maquina.html    # Registro demostrativo (espejo de machine-form-modal)
+│   │   ├── maquinas.html         # Estado de máquinas: buscador, filtro, paginación y ficha (espejo de features/machines · machines-list)
+│   │   ├── nueva-maquina.html    # Crear o editar una máquina (?editar=VEND-…), que vuelve al listado (espejo de machine-form-modal)
 │   │   └── rutas.html            # Gestión de rutas (aporte del equipo; espejo de features/route-visits)
 │   ├── clientes/                 # Feature Clientes (aporte del equipo), enlazada desde el panel de la demo
+│   │   ├── index.html            # Directorio de clientes: indicadores, buscador, filtro, orden y ficha (espejo de customers-list)
 │   │   └── cliente.html          # Registro demostrativo de un cliente (espejo de customer-form-modal)
 │   └── apartadoRoles/            # Feature Roles (aporte del equipo), enlazada desde el panel de la demo
 │       └── roles.html            # Administración de roles y permisos (espejo de features/roles)
@@ -51,9 +54,11 @@ Web_-vendingcom/
 │   │       ├── contact.css       # Contacto; hero .contact-section (las .form-* son solo de esta página)
 │   │       ├── access.css        # Acceso: el cielo detrás de la primera pantalla + marco de luz de sus tarjetas + pantalla de carga del login (.acc-launch); todo bajo body.access-shell
 │   │       ├── cliente.css       # Réplica del formulario Nuevo cliente («Noche limeña»); todo dentro de .clientes-stage
+│   │       ├── clientes-listado.css # Réplica del directorio de clientes («Noche limeña»); todo dentro de .clientes-listado-stage
 │   │       ├── apartadoRoles.css # Réplica del módulo Roles («Noche limeña»); todo dentro de .roles-stage
 │   │       ├── rutas.css         # Réplica del módulo Rutas («Noche limeña»); todo dentro de .rutas-stage
-│   │       └── error404.css      # Página 404; todo bajo body.error-page
+│   │       ├── error404.css      # Página 404; todo bajo body.error-page
+│   │       └── privacidad.css    # Política de privacidad; todo bajo body.privacy-page
 │   ├── js/
 │   │   ├── core/                 # Infraestructura transversal (= core/ de la app)
 │   │   │   ├── lang-boot.js      # Arranque síncrono del idioma, en <head> antes de pintar
@@ -66,12 +71,17 @@ Web_-vendingcom/
 │   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
 │   │       ├── aurora-sky.js     # GENERADO por tools/generar-aurora-sky.mjs desde vendingcom-app (login-sky.ts): minificado, shaders sin comentarios y solo LoginSky + SKY_INTRO_MS; no se edita a mano
+│   │       ├── maquinas-datos.js # Datos de la demo de Máquinas (ejemplo + sessionStorage, próximo mantenimiento); window.vcMaquinasDemo
+│   │       ├── panel.js          # Indicadores del panel de la demo: cuentan las máquinas y rutas de la demo (como el aplicativo)
+│   │       ├── maquinas.js       # Listado de máquinas: buscador, filtro por estado, paginación de 10, ficha y aviso al volver del formulario
+│   │       ├── nueva-maquina.js  # Crear y editar máquinas en la pestaña; vuelve al listado con ?creada= / ?editada=
+│   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
 │   ├── i18n/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
 │   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
 │   │       └── <pagina>.js       # Uno por página: index, soluciones, contacto, acceso, demo,
-│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404
+│   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404, privacidad
 │   └── images/
 │       ├── brand/
 │       │   ├── vendingcom-logo.webp  # Logo que se sirve (24 KB), en <picture> con el PNG de respaldo
@@ -160,6 +170,7 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `pages/demo/maquinas.html` | `features/machines` (machines-list) | ADM · SUP |
 | `pages/demo/nueva-maquina.html` | `features/machines` (machine-form-modal) | ADM |
 | `pages/demo/rutas.html` (equipo) | `features/route-visits` | ADM · SUP · OPE |
+| `pages/clientes/index.html` (equipo) | `features/customers` (customers-list) | ADM · SUP |
 | `pages/clientes/cliente.html` (equipo) | `features/customers` (customer-form-modal) | ADM |
 | `pages/apartadoRoles/roles.html` (equipo) | `features/roles` | ADM |
 | *(roadmap)* `pages/demo/ops-center/` | `features/ops-center` | ADM · SUP |
@@ -195,7 +206,7 @@ Las hojas de página se cargan **después** de los componentes: una página afin
 | `access.css` | `body.access-shell` | |
 | `demo.css` | `.demo-*` (`.demo-hero`, `.demo-stage`, `.demo-frame`, `main.demo-app-page`), `.access-gate`, `.module-*`, `.back-link`, `.machine-detail-note` | Lo común de las páginas de la demo (también Clientes, Roles y Rutas). Sin reglas de elemento sueltas (`table`, `th`…). |
 | `app-replica.css` · `app-dashboard.css` | `.vc-app-replica` / `.vc-modal-stage` · `.vd-replica` | Réplicas en «Noche limeña». |
-| `cliente.css` · `apartadoRoles.css` · `rutas.css` | `.clientes-stage` · `.roles-stage` · `.rutas-stage` | Réplicas del equipo en «Noche limeña». |
+| `cliente.css` · `clientes-listado.css` · `apartadoRoles.css` · `rutas.css` | `.clientes-stage` · `.clientes-listado-stage` · `.roles-stage` · `.rutas-stage` | Réplicas del equipo en «Noche limeña». |
 
 ### Tokens
 
@@ -242,7 +253,7 @@ Las hojas de página se cargan **después** de los componentes: una página afin
 
 ### Cabecera y pie
 
-El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=16`), y se sube cuando cambia algún `@import`.
+El marcado de la cabecera y del pie **no cambia** (el de siempre, con el selector ES | EN; ver *Idioma*): el tema es solo CSS. Ya no hace falta `site-header--dark`. Los `<link>` de las páginas piden todos la misma versión de `main.css` (hoy `?v=18`), y se sube cuando cambia algún `@import`.
 
 ### El cielo del hero (`assets/js/shared/site-sky.js`)
 
@@ -304,7 +315,7 @@ Medido y aceptado: el primer layout de la carga en teléfono ×4 (100–180 ms, 
 
 ### Páginas del equipo: Clientes, Roles y Rutas
 
-Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `rutas.css`) van en el **modo oscuro «Noche limeña» del aplicativo** (`src/theme/variables.scss` · `html.ion-palette-dark`): página `#0a1628`, barra `#0d1b30`, tarjetas `#111f36`, texto `#e2e8f0`, secundario `#cbd5e1`, apoyo `#94a3b8`, acento `#60a5fa` y los estados claros (`#4ade80`, `#fbbf24`, `#f87171`). Estructura y lógica intactas (el mismo HTML de la réplica y `rutas.js` sin cambios); todo sigue bajo su clase raíz.
+Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `apartadoRoles.css`, `rutas.css`) van en el **modo oscuro «Noche limeña» del aplicativo** (`src/theme/variables.scss` · `html.ion-palette-dark`): página `#0a1628`, barra `#0d1b30`, tarjetas `#111f36`, texto `#e2e8f0`, secundario `#cbd5e1`, apoyo `#94a3b8`, acento `#60a5fa` y los estados claros (`#4ade80`, `#fbbf24`, `#f87171`). Estructura y lógica intactas (el mismo HTML de la réplica y `rutas.js` sin cambios); todo sigue bajo su clase raíz. El directorio de clientes (APF2 de Ronald Puma) conserva su diseño y sus funciones, pero se reescribió al sistema del sitio: el escenario de la demo, JavaScript sin `innerHTML` y traducido, y sus pruebas (`tests/features/clientes-listado.test.js`).
 
 - **Marcado común con la demo** (el de `pages/demo/maquinas.html`): hero `<section class="demo-hero demo-hero--compact" data-sky>` con `[data-sky-text]` y el aviso como `[data-sky-card]`; la réplica es `.demo-stage` (flota sobre el mar del hero) y además `.vc-glass .vc-glass--flat` con `<span class="vc-corners">` como primer hijo; la franja final es `.access-gate.vc-glass.vc-glass--accent` con su botón `.button` (sin flecha, como en el original: toma `--btn-gradient-tight` del sistema).
 - **Marco opaco:** la superficie de la tarjeta (el `::after` de `.vc-glass`) es la noche del aplicativo y va **sin** `backdrop-filter`. Lo que toca los bordes se recorta con la misma esquina: la barra de Roles y los círculos de Clientes (`clip-path` con `var(--cut)`).
@@ -314,18 +325,23 @@ Las tres réplicas de los compañeros (`cliente.css`, `apartadoRoles.css`, `ruta
 
 ## Caché, página 404, vista previa al compartir y logo
 
-- **Caché del navegador** (`render.yaml`): los JS, CSS y diccionarios se guardan un año (`immutable`); las fuentes, 30 días; las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS y diccionario se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css` e `import` de los módulos). Lo comprueba `tests/sitio/cache.test.js`. El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*. Una fuente que cambie debe cambiar de nombre de archivo.
+- **Caché del navegador** (`render.yaml`): los JS, CSS y diccionarios se guardan un año (`immutable`); las fuentes, 30 días; las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS y diccionario se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css` e `import` de los módulos; si es un `@import`, también sube `main.css`). Lo comprueba `tests/sitio/cache.test.js`, que además compara con `main`: **si un JS, CSS o diccionario cambió y se sigue pidiendo con la misma versión, el CI falla** (sin esa subida, quien ya lo tenía seguiría con el viejo hasta un año). El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*. Una fuente que cambie debe cambiar de nombre de archivo.
 - **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
 - **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
 - **Logo**: siempre `<picture>` con `vendingcom-logo.webp` y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png` y el icono de iPhone, `apple-touch-icon.png`. Lo comprueba `tests/sitio/logo.test.js`.
 
+## Privacidad y datos estructurados
+
+- **Política de privacidad** (`pages/privacidad/`): la exige la Ley N.° 29733 porque el formulario de Contacto recoge datos personales. Se enlaza desde el pie de todas las páginas (`common.footer.privacy`) y desde la casilla de consentimiento (se abre en otra pestaña para no perder lo escrito). Nombra cada dato que envía el formulario, los proveedores y dónde están (Google Cloud `us-west1`, Supabase en AWS `us-west-2`, Gmail y Render), el correo para ejercer los derechos y que no hay cookies. **Si el formulario pide un dato nuevo, o cambia un proveedor, primero se actualiza la política** (y su fecha): lo comprueba `tests/sitio/privacidad.test.js`.
+- **Datos estructurados** (JSON-LD de schema.org, en el `<head>`): la portada describe la organización, el sitio y sus preguntas frecuentes (las mismas, letra por letra, que se ven); cada página interior, su ruta de navegación (`BreadcrumbList`), con las mismas URL que su canonical y el sitemap. No son JavaScript: la CSP no los bloquea. Lo comprueba `tests/sitio/datos-estructurados.test.js`. Una página nueva añade su bloque de migas.
+
 ## Reglas del APF1
 
-- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`) el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el listado y el formulario de Máquinas (`assets/js/features/maquinas*.js` y `nueva-maquina.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
 - El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=16` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la hoja de estilos como `main.css?v=18` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
 - La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
@@ -416,6 +432,14 @@ La réplica está aislada en `assets/css/pages/app-replica.css` (todos sus selec
 
 Los datos son ficticios y la página lo informa de manera visible. Ningún formulario modifica el sistema original.
 
+Con JavaScript la réplica funciona como el módulo real, igual que Rutas:
+- el buscador filtra por código, serie o modelo (sin tildes);
+- los filtros por estado y la paginación funcionan;
+- el ojo rellena la «Vista de ficha» con esa máquina;
+- «Nueva máquina» crea o edita (`?editar=VEND-…`) y vuelve al listado, con el aviso y la tarjeta resaltada.
+
+Lo registrado vive en `sessionStorage` y se borra al cerrar la pestaña. Las fechas del ejemplo son relativas a hoy, para que siempre haya mantenimientos al día, próximos y vencidos. Sin JavaScript queda la maqueta estática.
+
 ## Fidelidad de la réplica
 
 La réplica del módulo de Máquinas (`pages/demo/maquinas.html`) se contrastó contra `features/machines` del aplicativo y reproduce su comportamiento real:
@@ -441,11 +465,22 @@ La réplica del panel se contrastó contra `features/dashboard` y reproduce su e
 | --- | --- |
 | Barra superior | `--brand-grad-header`: `linear-gradient(105deg, #0d6fe4, #1a8cf0 46%, #63b62d 116%)` |
 | Avatar | `--brand-grad-avatar`: `linear-gradient(140deg, #1f86ff, #7dc832)` |
-| Menú lateral | 248 px, secciones Operacion y Administracion, activo `#eaf3ff` / `#0b6fff` |
-| Indicadores | los 4 `cardDefs` reales con sus tonos: verde, azul, morado, naranja |
+| Menú lateral | 248 px, secciones Operación y Administración, activo `#eaf3ff` / `#0b6fff` |
+| Indicadores | los 4 `cardDefs` reales con sus tonos: verde, azul, morado, naranja. Cuentan lo que hay en la demo (`assets/js/features/panel.js`), como `dashboardDe()` en `core/demo/demo-data.ts` |
 | Tonos | `#13b65a`/`#e8faef`, `#1674ff`/`#e8f2ff`, `#7c4dff`/`#f0eaff`, `#ff8a00`/`#fff4df` |
 | Rendimiento del mes | las 4 tarjetas de `dashboard-rankings` con sus textos vacíos reales |
 | Cortes responsive | 1180 px (el menú pasa a hamburguesa) y 720 px, como `dashboard.page.scss` |
+
+Dos diferencias deliberadas con el aplicativo:
+
+- **Ortografía:** el `es.json` del panel del aplicativo escribe «Operacion», «Maquinas activas», «Contrasena cambiada»… sin tildes. La réplica las corrige y `tests/sitio/ortografia.test.js` vigila que no vuelvan.
+- **Indicadores:** cuentan lo que hay en la demo, en lugar de cifras fijas:
+  - máquinas activas: las de `maquinas-datos.js`, y suben al crear una;
+  - rutas activas: las «Activo» de la demo de Rutas;
+  - clientes activos: los 4 del directorio;
+  - recaudación: S/ 0.00, coherente con «Sin ventas este mes».
+
+  `tests/features/panel.test.js` compara cada número con su módulo. Los módulos que no están en la demo son marcadores sin enlace, con el aviso «Disponible en el aplicativo completo», en lugar de `#`.
 
 Los iconos e ilustración provienen del propio aplicativo (`assets/dashboard/`), copiados a `assets/images/app-icons/` e `illustrations/`, para que la iconografía sea la misma y no una imitación.
 

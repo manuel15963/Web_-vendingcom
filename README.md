@@ -6,12 +6,14 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para el 
 
 - `index.html`: presentación principal (shell de entrada, espejo de `home/`).
 - `pages/soluciones/index.html`: módulos y capacidades.
-- `pages/demo/`: demostración con datos ficticios (espejo de `features/dashboard` y `features/machines`).
-- `pages/clientes/cliente.html`: registro demostrativo de un cliente, enlazado desde el panel de la demo (espejo de `features/customers` · customer-form-modal).
+- `pages/demo/`: demostración con datos ficticios (espejo de `features/dashboard` y `features/machines`). En Máquinas se busca, se filtra, se pagina, se abre la ficha de cada máquina y se crean o editan máquinas, que viven solo en la pestaña.
+- `pages/clientes/index.html`: directorio de clientes con indicadores, buscador (Ctrl/⌘ + K), filtro, orden y ficha de cada cliente, enlazado desde el panel de la demo (espejo de `features/customers` · customers-list; diseño de Ronald Puma, APF2).
+- `pages/clientes/cliente.html`: registro demostrativo de un cliente, que se abre desde «Nuevo cliente» del directorio (espejo de `features/customers` · customer-form-modal).
 - `pages/apartadoRoles/roles.html`: administración de roles y permisos, enlazada desde el panel de la demo (espejo de `features/admin` · roles).
 - `pages/demo/rutas.html`: gestión de rutas con búsqueda, filtro y formulario, enlazada desde el panel de la demo (espejo de `features/routes`).
 - `pages/contacto/index.html`: formulario demostrativo con validación HTML.
 - `pages/acceso/index.html`: punto único de acceso al login oficial del aplicativo (espejo de `features/auth`).
+- `pages/privacidad/index.html`: política de privacidad (Ley N.° 29733): qué datos recoge el formulario, para qué, dónde se guardan y cómo ejercer los derechos.
 
 ## Estructura
 

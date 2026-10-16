@@ -22,13 +22,40 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Portada de VENDINGCOM: gestión de máquinas, rutas, visitas y recaudaciones en un solo lugar, bajo una aurora.">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Datos estructurados (schema.org) para buscadores: no se ejecutan (la CSP no los afecta). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://web-vendingcom.onrender.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Demostración",
+          "item": "https://web-vendingcom.onrender.com/pages/demo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Nueva máquina",
+          "item": "https://web-vendingcom.onrender.com/pages/demo/nueva-maquina.html"
+        }
+      ]
+    }
+    </script>
     <script src="../../assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/main.css?v=16">
-    <script src="../../assets/i18n/en/common.js?v=14" defer></script>
-    <script src="../../assets/i18n/en/nueva-maquina.js?v=14" defer></script>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=21">
+    <script src="../../assets/i18n/en/common.js?v=17" defer></script>
+    <script src="../../assets/i18n/en/nueva-maquina.js?v=15" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -46,7 +73,7 @@
       </div>
     </header>
 
-    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="nuevaMaquina.ribbon">Este formulario solo valida HTML · No crea máquinas ni guarda información</span></div>
+    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="nuevaMaquina.ribbon">Datos ficticios · Lo que registres vive solo en esta pestaña y desaparece al cerrarla</span></div>
 
     <main id="contenido" class="demo-app-page">
       <!-- Hero con el cielo del login (site-sky.js); la réplica flota sobre su mar. -->
@@ -55,10 +82,10 @@
           <div data-sky-text>
             <a class="back-link" href="maquinas.html" data-i18n="nuevaMaquina.context.back">← Volver al estado de máquinas</a>
             <p class="eyebrow" data-i18n="common.demo.replica"><span aria-hidden="true"></span> Réplica del aplicativo original</p>
-            <h1 id="titulo-registro" data-i18n="nuevaMaquina.context.title">Crear una máquina</h1>
-            <p data-i18n="nuevaMaquina.context.text">En VENDINGCOM este formulario se abre sobre el listado como una ventana modal. Aquí conserva esa misma estructura sin almacenar información.</p>
+            <h1 id="titulo-registro"><span data-modo="crear" data-i18n="nuevaMaquina.context.title">Crear una máquina</span><span data-modo="editar" data-i18n="nuevaMaquina.context.editTitle" hidden>Editar una máquina</span></h1>
+            <p data-i18n="nuevaMaquina.context.text">En VENDINGCOM este formulario se abre sobre el listado como una ventana modal. Aquí también: al guardar vuelves al listado, donde la máquina se queda mientras la pestaña siga abierta.</p>
           </div>
-          <span class="demo-notice" data-sky-card data-i18n="common.demo.simulation">Simulación HTML + CSS</span>
+          <span class="demo-notice" data-sky-card data-i18n="common.demo.notice">Datos ficticios · Sin conexión al sistema</span>
         </div>
       </section>
 
@@ -73,8 +100,8 @@
             <div class="vc-modal-backdrop"></div>
 
             <div class="vc-machine-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-              <div class="vc-modal-top"><h2 id="modal-title" data-i18n="nuevaMaquina.modal.title">Nueva máquina</h2><a href="maquinas.html" aria-label="Cerrar formulario" data-i18n-attr="aria-label:common.demo.closeForm">✕</a></div>
-              <form action="#registro-confirmado" method="get">
+              <div class="vc-modal-top"><h2 id="modal-title"><span data-modo="crear" data-i18n="nuevaMaquina.modal.title">Nueva máquina</span><span data-modo="editar" data-i18n="nuevaMaquina.modal.editTitle" hidden>Editar máquina</span> <span class="vc-modal-code" id="codigoEnEdicion" hidden></span></h2><a href="maquinas.html" aria-label="Cerrar formulario" data-i18n-attr="aria-label:common.demo.closeForm">✕</a></div>
+              <form action="#registro-confirmado" method="get" data-volver="maquinas.html">
                 <div class="vc-modal-body">
                   <p data-i18n="nuevaMaquina.modal.hint">Asigna la máquina a un cliente y una ubicación. El código y el QR se generan solos.</p>
 
@@ -96,7 +123,7 @@
 
                   <p class="vc-modal-confirmation" id="registro-confirmado" data-i18n="nuevaMaquina.modal.confirmation">Validación completada. Esta maqueta no almacena datos reales.</p>
                 </div>
-                <div class="vc-modal-footer"><button type="submit" data-i18n="nuevaMaquina.modal.submit">Crear máquina</button></div>
+                <div class="vc-modal-footer"><button type="submit"><span data-modo="crear" data-i18n="nuevaMaquina.modal.submit">Crear máquina</span><span data-modo="editar" data-i18n="nuevaMaquina.modal.save" hidden>Guardar cambios</span></button></div>
               </form>
             </div>
           </section>
@@ -105,6 +132,8 @@
       <section class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="common.demo.limited">Demostración limitada</span><h2 data-i18n="common.demo.tryFull">¿Deseas probar el sistema completo?</h2><p data-i18n="nuevaMaquina.gate.text">Solicita acceso para trabajar con los demás módulos del aplicativo en un entorno autorizado.</p></div><a class="button" href="../contacto/index.html#formulario" data-i18n="common.cta.requestAccess">Solicitar acceso</a></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/index.html" data-i18n="common.footer.customers">Clientes</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <script src="../../assets/js/features/maquinas-datos.js?v=1" defer></script>
+    <script src="../../assets/js/features/nueva-maquina.js?v=1" defer></script>
   </body>
 </html>

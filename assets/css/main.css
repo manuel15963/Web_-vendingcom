@@ -8,7 +8,7 @@
 @import url("core/tokens.css?v=15");
 @import url("core/base.css?v=15");
 @import url("components/header.css?v=15");
-@import url("components/footer.css?v=15");
+@import url("components/footer.css?v=16");
 @import url("components/buttons.css?v=15");
 @import url("components/content.css?v=15");
 @import url("components/glass.css?v=15");
@@ -17,12 +17,14 @@
 @import url("pages/home.css?v=15");
 @import url("pages/solutions.css?v=15");
 @import url("pages/demo.css?v=15");
-@import url("pages/app-replica.css?v=15");
-@import url("pages/app-dashboard.css?v=15");
+@import url("pages/app-replica.css?v=16");
+@import url("pages/app-dashboard.css?v=16");
 @import url("pages/cliente.css?v=15");
-@import url("pages/apartadoRoles.css?v=15");
+@import url("pages/clientes-listado.css?v=1");
+@import url("pages/apartadoRoles.css?v=16");
 @import url("pages/rutas.css?v=15");
-@import url("pages/contact.css?v=15");
+@import url("pages/contact.css?v=16");
 @import url("pages/access.css?v=15");
 @import url("pages/error404.css?v=1");
+@import url("pages/privacidad.css?v=1");
 @import url("core/responsive.css?v=15");

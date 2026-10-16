@@ -12,10 +12,12 @@ const PAGINAS = {
   'pages/demo/maquinas.html': '/pages/demo/maquinas.html',
   'pages/demo/nueva-maquina.html': '/pages/demo/nueva-maquina.html',
   'pages/demo/rutas.html': '/pages/demo/rutas.html',
+  'pages/clientes/index.html': '/pages/clientes/',
   'pages/clientes/cliente.html': '/pages/clientes/cliente.html',
   'pages/apartadoRoles/roles.html': '/pages/apartadoRoles/roles.html',
   'pages/contacto/index.html': '/pages/contacto/',
   'pages/acceso/index.html': '/pages/acceso/',
+  'pages/privacidad/index.html': '/pages/privacidad/',
 };
 
 const IMAGEN = `${BASE}/assets/images/og/vendingcom-og.jpg`;

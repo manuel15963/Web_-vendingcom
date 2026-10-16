@@ -22,13 +22,34 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Portada de VENDINGCOM: gestión de máquinas, rutas, visitas y recaudaciones en un solo lugar, bajo una aurora.">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Datos estructurados (schema.org) para buscadores: no se ejecutan (la CSP no los afecta). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://web-vendingcom.onrender.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Demostración",
+          "item": "https://web-vendingcom.onrender.com/pages/demo/"
+        }
+      ]
+    }
+    </script>
     <script src="../../assets/js/core/lang-boot.js?v=14"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/main.css?v=16">
-    <script src="../../assets/i18n/en/common.js?v=14" defer></script>
-    <script src="../../assets/i18n/en/demo.js?v=14" defer></script>
+    <link rel="stylesheet" href="../../assets/css/main.css?v=21">
+    <script src="../../assets/i18n/en/common.js?v=17" defer></script>
+    <script src="../../assets/i18n/en/demo.js?v=17" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -54,7 +75,7 @@
           <div data-sky-text>
             <p class="eyebrow" data-i18n="common.demo.replica"><span aria-hidden="true"></span> Réplica del aplicativo original</p>
             <h1 id="titulo-panel" data-i18n="demo.context.title">Panel principal</h1>
-            <p data-i18n="demo.context.text">Esta maqueta reproduce el panel real de VENDINGCOM —barra superior, menú lateral, indicadores y actividad— usando únicamente HTML y CSS.</p>
+            <p data-i18n="demo.context.text">Esta maqueta reproduce el panel real de VENDINGCOM: barra superior, menú lateral, indicadores y actividad. Sus indicadores cuentan las máquinas, los clientes y las rutas de esta misma demostración.</p>
           </div>
           <span class="demo-notice" data-i18n="common.demo.notice" data-sky-card>Datos ficticios · Sin conexión al sistema</span>
         </div>
@@ -70,29 +91,29 @@
             <span class="vd-user">
               <span class="vd-bell"><img src="../../assets/images/app-icons/notification.svg" alt="" aria-hidden="true"></span>
               <span class="vd-avatar">AB</span>
-              <strong>Adolfo Berrocal Sanchez</strong>
+              <strong>Adolfo Berrocal Sánchez</strong>
             </span>
           </header>
 
           <div class="vd-body">
             <aside class="vd-side">
               <nav class="vd-nav" aria-label="Navegación del aplicativo (demostrativa)" data-i18n-attr="aria-label:common.demo.appNav">
-          <a class="active" href="#" data-i18n="demo.nav.dashboard"><img src="../../assets/images/app-icons/dashboard.svg" alt="">Panel principal</a>
-                <span data-i18n="demo.nav.operation">Operacion</span>
+          <a class="active" aria-current="page" data-i18n="demo.nav.dashboard"><img src="../../assets/images/app-icons/dashboard.svg" alt="">Panel principal</a>
+                <span data-i18n="demo.nav.operation">Operación</span>
           <a href="rutas.html" data-i18n="demo.nav.routes"><img src="../../assets/images/app-icons/location.svg" alt="">Rutas</a>
-          <a href="#" data-i18n="demo.nav.visits"><img src="../../assets/images/app-icons/activity.svg" alt="">Visitas</a>
-          <a href="#" data-i18n="demo.nav.calendar"><img src="../../assets/images/app-icons/calendar.svg" alt="">Calendario</a>
-          <a href="#"><img src="../../assets/images/app-icons/ticket.svg" alt="">Tickets</a>
-          <a href="#" data-i18n="demo.nav.collections"><img src="../../assets/images/app-icons/audit.svg" alt="">Recaudaciones</a>
-          <a href="#" data-i18n="demo.nav.reports"><img src="../../assets/images/app-icons/dashboard.svg" alt="">Reportes</a>
-          <a href="#" data-i18n="demo.nav.assistant"><img src="../../assets/images/app-icons/activity.svg" alt="">Asistente IA ✨</a>
-                <span data-i18n="demo.nav.administration">Administracion</span>
-          <a href="#" data-i18n="demo.nav.opsCenter"><img src="../../assets/images/app-icons/activity.svg" alt="">Centro de operaciones</a>
-          <a href="#" data-i18n="demo.nav.tripClosing"><img src="../../assets/images/app-icons/audit.svg" alt="">Cierre de viajes</a>
-          <a href="#" data-i18n="demo.nav.mileage"><img src="../../assets/images/app-icons/activity.svg" alt="">Kilometraje</a>
-          <a href="../clientes/cliente.html" data-i18n="demo.nav.customers"><img src="../../assets/images/app-icons/users.svg" alt="">Clientes</a>
-          <a href="maquinas.html" data-i18n="demo.nav.machines"><img src="../../assets/images/app-icons/vending.svg" alt="">Maquinas</a>
-          <a href="#" data-i18n="demo.nav.inventory"><img src="../../assets/images/app-icons/inventory.svg" alt="">Inventario</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.visits"><img src="../../assets/images/app-icons/activity.svg" alt="">Visitas</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.calendar"><img src="../../assets/images/app-icons/calendar.svg" alt="">Calendario</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp"><img src="../../assets/images/app-icons/ticket.svg" alt="">Tickets</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.collections"><img src="../../assets/images/app-icons/audit.svg" alt="">Recaudaciones</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.reports"><img src="../../assets/images/app-icons/dashboard.svg" alt="">Reportes</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.assistant"><img src="../../assets/images/app-icons/activity.svg" alt="">Asistente IA ✨</a>
+                <span data-i18n="demo.nav.administration">Administración</span>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.opsCenter"><img src="../../assets/images/app-icons/activity.svg" alt="">Centro de operaciones</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.tripClosing"><img src="../../assets/images/app-icons/audit.svg" alt="">Cierre de viajes</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.mileage"><img src="../../assets/images/app-icons/activity.svg" alt="">Kilometraje</a>
+          <a href="../clientes/index.html" data-i18n="demo.nav.customers"><img src="../../assets/images/app-icons/users.svg" alt="">Clientes</a>
+          <a href="maquinas.html" data-i18n="demo.nav.machines"><img src="../../assets/images/app-icons/vending.svg" alt="">Máquinas</a>
+          <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.inventory"><img src="../../assets/images/app-icons/inventory.svg" alt="">Inventario</a>
           <a href="../apartadoRoles/roles.html"><img src="../../assets/images/app-icons/roles.svg" alt="">Roles</a>
               </nav>
             </aside>
@@ -100,11 +121,11 @@
             <div class="vd-main">
               <section class="vd-welcome">
                 <h2 data-i18n="demo.welcome.title">Bienvenido, Adolfo</h2>
-                <p data-i18n="demo.welcome.text">Este es el resumen de tu operacion de hoy.</p>
+                <p data-i18n="demo.welcome.text">Este es el resumen de tu operación de hoy.</p>
                 <div class="vd-hero-actions">
-                  <a href="maquinas.html" data-i18n="demo.nav.machines"><img src="../../assets/images/app-icons/vending.svg" alt="">Maquinas</a>
+                  <a href="maquinas.html" data-i18n="demo.nav.machines"><img src="../../assets/images/app-icons/vending.svg" alt="">Máquinas</a>
                   <a href="rutas.html" data-i18n="demo.nav.routes"><img src="../../assets/images/app-icons/location.svg" alt="">Rutas</a>
-                  <a href="#" data-i18n="demo.nav.collections"><img src="../../assets/images/app-icons/audit.svg" alt="">Recaudaciones</a>
+                  <a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.nav.collections"><img src="../../assets/images/app-icons/audit.svg" alt="">Recaudaciones</a>
                 </div>
                 <img class="vd-hero-illustration" src="../../assets/images/illustrations/dashboard-hero-vending.png" alt="">
               </section>
@@ -113,21 +134,21 @@
 
               <section class="vd-metrics" aria-label="Indicadores principales" data-i18n-attr="aria-label:demo.kpis.aria">
                 <article class="vd-metric vd-tone-green">
-                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/vending.svg" alt=""></span><div><p data-i18n="demo.kpis.machines">Maquinas activas</p><strong>24</strong><small data-i18n="demo.kpis.machinesHint">en operacion</small></div></div>
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/vending.svg" alt=""></span><div><p data-i18n="demo.kpis.machines">Máquinas activas</p><strong id="kpiMaquinas">7</strong><small data-i18n="demo.kpis.machinesHint">en operación</small></div></div>
                 </article>
                 <article class="vd-metric vd-tone-blue">
-                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/users.svg" alt=""></span><div><p data-i18n="demo.kpis.customers">Clientes activos</p><strong>8</strong><small data-i18n="demo.kpis.customersHint">registrados</small></div></div>
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/users.svg" alt=""></span><div><p data-i18n="demo.kpis.customers">Clientes activos</p><strong id="kpiClientes">4</strong><small data-i18n="demo.kpis.customersHint">registrados</small></div></div>
                 </article>
                 <article class="vd-metric vd-tone-purple">
-                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/location.svg" alt=""></span><div><p data-i18n="demo.kpis.routes">Rutas activas</p><strong>5</strong><small data-i18n="demo.kpis.routesHint">en servicio</small></div></div>
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/location.svg" alt=""></span><div><p data-i18n="demo.kpis.routes">Rutas activas</p><strong id="kpiRutas">2</strong><small data-i18n="demo.kpis.routesHint">en servicio</small></div></div>
                 </article>
                 <article class="vd-metric vd-tone-orange">
-                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/audit.svg" alt=""></span><div><p data-i18n="demo.kpis.collection">Recaudacion de hoy</p><strong>S/ 1,280</strong><small data-i18n="demo.kpis.collectionHint">acumulado del dia</small></div></div>
+                  <div class="vd-metric-head"><span><img src="../../assets/images/app-icons/audit.svg" alt=""></span><div><p data-i18n="demo.kpis.collection">Recaudación de hoy</p><strong id="kpiRecaudacion">S/ 0.00</strong><small data-i18n="demo.kpis.collectionHint">acumulado del día</small></div></div>
                 </article>
               </section>
 
               <section aria-label="Rendimiento del mes" data-i18n-attr="aria-label:demo.rankings.title">
-                <div class="vd-section-title"><h3 data-i18n="demo.rankings.title">Rendimiento del mes</h3><a href="#" data-i18n="demo.rankings.seeReports">Ver reportes</a></div>
+                <div class="vd-section-title"><h3 data-i18n="demo.rankings.title">Rendimiento del mes</h3><a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.rankings.seeReports">Ver reportes</a></div>
                 <div class="vd-ranks">
                   <article class="vd-rank"><header data-i18n="demo.rankings.topProducts"><img src="../../assets/images/app-icons/products.svg" alt="">Top productos del mes</header><p data-i18n="demo.rankings.noSales">Sin ventas este mes.</p></article>
                   <article class="vd-rank"><header data-i18n="demo.rankings.topMachines"><img src="../../assets/images/app-icons/vending.svg" alt="">Top máquinas del mes</header><p data-i18n="demo.rankings.noSales">Sin ventas este mes.</p></article>
@@ -137,13 +158,13 @@
               </section>
 
               <section aria-label="Actividad reciente" data-i18n-attr="aria-label:demo.activity.title">
-                <div class="vd-section-title"><h3 data-i18n="demo.activity.title">Actividad reciente</h3><a href="#" data-i18n="demo.activity.seeAll">Ver todos</a></div>
+                <div class="vd-section-title"><h3 data-i18n="demo.activity.title">Actividad reciente</h3><a title="Disponible en el aplicativo completo" data-i18n-attr="title:demo.nav.inApp" data-i18n="demo.activity.seeAll">Ver todos</a></div>
                 <article class="vd-panel">
                   <div class="vd-activity">
-                    <div class="vd-activity-item vd-tone-green"><span><img src="../../assets/images/app-icons/profile.svg" alt=""></span><div><strong data-i18n="demo.activity.login">Inicio de sesion</strong><p>LOGIN_SUCCESS</p></div><small data-i18n="demo.activity.ago18m">hace 18 min</small></div>
+                    <div class="vd-activity-item vd-tone-green"><span><img src="../../assets/images/app-icons/profile.svg" alt=""></span><div><strong data-i18n="demo.activity.login">Inicio de sesión</strong><p>LOGIN_SUCCESS</p></div><small data-i18n="demo.activity.ago18m">hace 18 min</small></div>
                     <div class="vd-activity-item vd-tone-blue"><span><img src="../../assets/images/app-icons/users.svg" alt=""></span><div><strong data-i18n="demo.activity.userUpdated">Usuario actualizado</strong><p>USER_UPDATED</p></div><small data-i18n="demo.activity.ago42m">hace 42 min</small></div>
                     <div class="vd-activity-item vd-tone-purple"><span><img src="../../assets/images/app-icons/roles.svg" alt=""></span><div><strong data-i18n="demo.activity.roleUpdated">Rol actualizado</strong><p>ROLE_UPDATED</p></div><small data-i18n="demo.activity.ago1h">hace 1 h</small></div>
-                    <div class="vd-activity-item vd-tone-orange"><span><img src="../../assets/images/app-icons/password.svg" alt=""></span><div><strong data-i18n="demo.activity.passwordChanged">Contrasena cambiada</strong><p>PASSWORD_CHANGED</p></div><small data-i18n="demo.activity.ago2h">hace 2 h</small></div>
+                    <div class="vd-activity-item vd-tone-orange"><span><img src="../../assets/images/app-icons/password.svg" alt=""></span><div><strong data-i18n="demo.activity.passwordChanged">Contraseña cambiada</strong><p>PASSWORD_CHANGED</p></div><small data-i18n="demo.activity.ago2h">hace 2 h</small></div>
                   </div>
                 </article>
               </section>
@@ -156,9 +177,11 @@
         </div>
       </section>
 
-      <section class="section"><div class="container module-grid"><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/vending.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.machinesTitle">Explora la gestión de máquinas.</h2><p data-i18n="demo.modules.machinesText">Consulta estados, niveles de llenado y mantenimiento. También puedes revisar el formulario utilizado para registrar una nueva máquina.</p></div><a class="button" href="maquinas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/users.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.customersTitle">Registra un cliente.</h2><p data-i18n="demo.modules.customersText">Empresa, institución o persona: el formulario replica la ventana modal del módulo Clientes del aplicativo, con validación HTML y sin guardar datos.</p></div><a class="button" href="../clientes/cliente.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/roles.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.rolesTitle">Administra los roles.</h2><p data-i18n="demo.modules.rolesText">Administrador, Supervisor y Operador: la pantalla replica el módulo de roles y permisos del aplicativo, con sus indicadores, tarjetas y solicitud de nuevo rol.</p></div><a class="button" href="../apartadoRoles/roles.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/location.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.routesTitle">Planifica las rutas.</h2><p data-i18n="demo.modules.routesText">Busca, filtra por estado, crea y edita rutas con su origen, destino y responsable, igual que en el módulo de rutas del aplicativo.</p></div><a class="button" href="rutas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div></div><div class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="demo.gate.label">Acceso ampliado</span><h2 data-i18n="common.demo.tryFull">¿Quieres probar el sistema completo?</h2><p data-i18n="demo.gate.text">Esta vista es una maqueta de seis pantallas. La demostración abre el aplicativo real, con inventario, rutas, recaudaciones y reportes. Pídela en el formulario y te mandamos el acceso al correo al instante: no hace falta cuenta y nada de lo que hagas se guarda.</p></div><div class="button-row"><a class="button" href="../contacto/index.html#formulario" data-i18n="common.demo.getDemo">Pedir la demostración <span aria-hidden="true">→</span></a></div></div></section>
+      <section class="section"><div class="container module-grid"><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/vending.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.machinesTitle">Explora la gestión de máquinas.</h2><p data-i18n="demo.modules.machinesText">Busca y filtra por estado, abre la ficha de cada máquina y registra o edita máquinas: se quedan en el listado mientras la pestaña siga abierta.</p></div><a class="button" href="maquinas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/users.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.customersTitle">Gestiona tus clientes.</h2><p data-i18n="demo.modules.customersText">Busca, filtra y abre la ficha de cada cliente en el directorio, y registra uno nuevo con la ventana modal del módulo Clientes del aplicativo, sin guardar datos.</p></div><a class="button" href="../clientes/index.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/roles.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.rolesTitle">Administra los roles.</h2><p data-i18n="demo.modules.rolesText">Administrador, Supervisor y Operador: la pantalla replica el módulo de roles y permisos del aplicativo, con sus indicadores, tarjetas y solicitud de nuevo rol.</p></div><a class="button" href="../apartadoRoles/roles.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div><div class="module-preview module-card vc-glass vc-glass--flat"><span class="vc-corners" aria-hidden="true"></span><div><span class="module-icon" aria-hidden="true"><img src="../../assets/images/app-icons/location.svg" alt=""></span><p class="eyebrow" data-i18n="demo.modules.eyebrow"><span aria-hidden="true"></span> Módulo disponible</p><h2 data-i18n="demo.modules.routesTitle">Planifica las rutas.</h2><p data-i18n="demo.modules.routesText">Busca, filtra por estado, crea y edita rutas con su origen, destino y responsable, igual que en el módulo de rutas del aplicativo.</p></div><a class="button" href="rutas.html" data-i18n="demo.modules.open">Entrar al módulo <span aria-hidden="true">→</span></a></div></div><div class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="demo.gate.label">Acceso ampliado</span><h2 data-i18n="common.demo.tryFull">¿Quieres probar el sistema completo?</h2><p data-i18n="demo.gate.text">Esta vista es una maqueta de siete pantallas. La demostración abre el aplicativo real, con inventario, rutas, recaudaciones y reportes. Pídela en el formulario y te mandamos el acceso al correo al instante: no hace falta cuenta y nada de lo que hagas se guarda.</p></div><div class="button-row"><a class="button" href="../contacto/index.html#formulario" data-i18n="common.demo.getDemo">Pedir la demostración <span aria-hidden="true">→</span></a></div></div></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="../../index.html" data-i18n="common.footer.home">Inicio</a></li><li><a href="../soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="../contacto/index.html" data-i18n="common.footer.contact">Contacto</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="../../index.html" data-i18n="common.footer.home">Inicio</a></li><li><a href="../soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="../contacto/index.html" data-i18n="common.footer.contact">Contacto</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <script src="../../assets/js/features/maquinas-datos.js?v=1" defer></script>
+    <script src="../../assets/js/features/panel.js?v=1" defer></script>
   </body>
 </html>
