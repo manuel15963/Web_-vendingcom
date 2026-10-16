@@ -175,39 +175,44 @@
           </div>
 
           <!-- Formulario para agregar un nuevo rol -->
-          <section class="formulario-rol" aria-labelledby="titulo-nuevo-rol">
-            <h2 id="titulo-nuevo-rol" data-i18n="roles.form.title">Agregar nuevo rol</h2>
-            <p class="subtitulo" data-i18n="roles.form.subtitle">Completa los datos para solicitar la creación de un nuevo rol.</p>
+          <section class="formulario-rol" aria-labelledby="titulo-nuevo-usuario">
+            <h2 id="titulo-nuevo-usuario" data-i18n="roles.user.title">Agregar nuevo usuario</h2>
+            <p class="subtitulo" data-i18n="roles.user.subtitle">Completa los datos para registrar un usuario y asignarle un rol.</p>
 
-            <p><strong data-i18n="roles.form.permsIntro">El nuevo rol podrá incluir permisos como:</strong></p>
+            <p><strong data-i18n="roles.user.permsIntro">El usuario tendrá los permisos del rol que elijas:</strong></p>
             <ul class="lista-permisos">
-              <li data-i18n="roles.perm.users">Gestionar usuarios</li>
-              <li data-i18n="roles.form.permAudit">Ver auditoría del sistema</li>
-              <li data-i18n="roles.perm.operations">Registrar operaciones</li>
+              <li data-i18n="roles.user.permAdmin">Administrador: gestiona usuarios, ve la auditoría y registra operaciones</li>
+              <li data-i18n="roles.user.permSup">Supervisor: ve la auditoría y registra operaciones</li>
+              <li data-i18n="roles.user.permOpe">Operador: registra operaciones</li>
             </ul>
 
             <form action="#rol-solicitado" method="get">
               <div class="campo">
-                <label for="nombre" data-i18n="roles.form.name">Nombre del rol</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Ej: Coordinador" data-i18n-attr="placeholder:roles.form.namePlaceholder" maxlength="60" required>
+                <label for="nombre" data-i18n="roles.user.name">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: María Pérez" data-i18n-attr="placeholder:roles.user.namePlaceholder" maxlength="80" required>
               </div>
 
               <div class="campo">
-                <label for="correo" data-i18n="roles.form.email">Correo del responsable</label>
+                <label for="correo" data-i18n="roles.user.email">Correo del usuario</label>
                 <input type="email" id="correo" name="correo" placeholder="correo@vendingcom.com" data-i18n-attr="placeholder:roles.form.emailPlaceholder" maxlength="120" required>
               </div>
 
               <div class="campo">
-                <label for="mensaje" data-i18n="roles.form.message">Mensaje / Descripción del rol</label>
-                <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente las funciones de este rol" data-i18n-attr="placeholder:roles.form.messagePlaceholder" maxlength="500"></textarea>
+                <label for="rol" data-i18n="roles.user.role">Rol asignado</label>
+                <select id="rol" name="rol" required>
+                  <option value="" data-i18n="roles.user.choose">Selecciona un rol</option>
+                  <option value="admin" data-i18n="roles.role.admin">Administrador</option>
+                  <option value="supervisor">Supervisor</option>
+                  <option value="operador" data-i18n="roles.role.ope">Operador</option>
+                </select>
               </div>
 
               <div class="botones-form">
-                <input type="submit" class="btn-enviar" value="Enviar solicitud" data-i18n-attr="value:roles.form.submit">
+                <input type="submit" class="btn-enviar" value="Registrar usuario" data-i18n-attr="value:roles.user.submit">
                 <input type="reset" class="btn-reiniciar" value="Reiniciar" data-i18n-attr="value:roles.form.reset">
               </div>
 
-              <p class="confirmacion" id="rol-solicitado" role="status" data-i18n="roles.form.confirmation">Validación completada. Esta maqueta no crea roles reales.</p>
+              <p class="confirmacion" id="rol-solicitado" role="status" data-i18n="roles.user.confirmation">Validación completada. Esta maqueta no crea usuarios reales.</p>
             </form>
           </section>
 
