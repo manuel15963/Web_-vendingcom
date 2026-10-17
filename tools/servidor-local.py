@@ -5,6 +5,8 @@
 · Sirve la carpeta en la raíz (las rutas absolutas /assets/… de 404.html funcionan).
 · Cualquier ruta que no existe devuelve 404.html con estado 404, como Render.
 · Añade las Cache-Control de render.yaml (las del panel de Render son las mismas).
+· A un POST contesta 200 con el cuerpo vacío, como Render (solo Contacto va por POST, y sin
+  JavaScript no se envía: lo avisa un <noscript>).
 Lo usan las comprobaciones del CI (tools/capturas.mjs y tools/lighthouse.mjs) y sirve para ver el
 sitio con sus módulos y su idioma, que con file:// no cargan.
 """
@@ -30,6 +32,14 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+
+    def do_POST(self):
+        # Render contesta a un POST a una página estática con 200 y el cuerpo vacío (por eso los
+        # formularios de la demo no envían nada y solo Contacto, con JavaScript, va por POST).
+        self.rfile.read(int(self.headers.get('Content-Length') or 0))
+        self.send_response(200)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
 
     def end_headers(self):
         ruta = self.path.split('?')[0]

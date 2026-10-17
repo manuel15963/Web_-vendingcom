@@ -351,7 +351,8 @@ Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `aparta
 - **Fuente recortada** (`tools/recortar-fuente.py`): Inter trae solo el ASCII, el español completo, la puntuación habitual y los símbolos del sitio que Inter tiene (151 caracteres; la Inter completa de Google Fonts tiene 2.849), sin cambiar la forma de ninguna letra: con el tamaño óptico de texto (opsz 14) la Inter completa es idéntica, letra por letra y en todos los pesos, a la que se servía. Conserva el eje de peso, las features que aplica el navegador y `tnum` (la única que pide el CSS). **Si el sitio escribe un carácter nuevo** que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade a `CARACTERES` en el script, se vuelve a recortar y se sube el `?v=` de la fuente (en `base.css` y en el `preload` de las páginas). Las flechas, ✓ ✗ y ⌘ ya son de Inter (antes, de la fuente del sistema, con otro grosor). Los que Inter no tiene (☎ ✉ ✨ 👍…) se dibujan con una fuente del sistema; la prueba los lista en `SIN_GLIFO`.
 - **Transición entre páginas** (`@view-transition` en `core/base.css`): al pasar de una página del sitio a otra, el navegador funde la vieja con la nueva (Chrome y Edge 126+, Safari 18.2+; los demás navegan como siempre) y la cabecera se queda quieta (`view-transition-name: cabecera`). Sin fundido con «reducir movimiento». Si una página en inglés se mostrara antes de su traducción, `lang-boot.js` se salta el fundido.
 - **Instalable** (`site.webmanifest`): Chrome y Android instalan el sitio con su nombre, el color de la noche y el icono del aplicativo (192 y 512 px). Lo comprueba `tests/sitio/manifest.test.js`.
-- **Revisión visual en cada PR** (`.github/workflows/visual.yml`): `tools/capturas.mjs` fotografía todas las páginas en 3 anchos con la rama base y con el PR, y las compara (sin animaciones ni WebGL; el suavizado de bordes no cuenta). Informa, no falla: el resumen del job dice qué cambia y el artefacto trae las diferencias en rojo. `tools/lighthouse.mjs` sí falla si accesibilidad, buenas prácticas o SEO bajan de 100.
+- **Revisión visual en cada PR** (`.github/workflows/visual.yml`): `tools/capturas.mjs` fotografía todas las páginas en 3 anchos con la rama base y con el PR, y las compara (sin animaciones ni WebGL; el suavizado de bordes no cuenta). Las diferencias solo se informan: el resumen del job dice qué cambia y el artefacto trae las diferencias en rojo. Si la herramienta no puede fotografiar o comparar una página, el job sí falla.
+- **Workflows sin inyección de scripts** (`tests/sitio/workflows.test.js`): ningún `${{ … }}` va pegado dentro de un `run:`. Los valores que elige quien abre el PR (como el nombre de su rama) llegan por `env:` y el script los lee como `"$VARIABLE"`; pegados, unas comillas o un `;` en el nombre se ejecutarían como comandos. `tools/lighthouse.mjs` sí falla si accesibilidad, buenas prácticas o SEO bajan de 100.
 - **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
 - **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
 - **Logo**: siempre `<picture>` con el WebP en tres densidades (`srcset` con `vendingcom-logo-180.webp 1x`, `-360.webp 2x` y `vendingcom-logo.webp 3x`: cada pantalla baja el que necesita) y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png`, el icono de iPhone, `apple-touch-icon.png`, y `/favicon.ico` responde en la raíz. Lo comprueba `tests/sitio/logo.test.js`.
@@ -528,19 +529,25 @@ Los iconos e ilustración provienen del propio aplicativo (`assets/dashboard/`),
 
 ## Solicitud de acceso
 
-El formulario de `pages/contacto/index.html` envía la solicitud al aplicativo:
+El formulario de `pages/contacto/index.html` pide **la demostración** (`requestType` 3) al aplicativo:
 
 ```text
-formulario  ──POST──▶  /api/v1/auth/access-requests  (auth-service, Cloud Run)
-                              │
-                              ├──▶ correo al solicitante: "en revisión"
-                              └──▶ bandeja del administrador en el aplicativo
-                                        │
-                                        └──▶ aprobar → crear usuario → correo con
-                                             el código para definir su contraseña
+formulario  ──POST (JSON)──▶  /api/v1/auth/access-requests  (auth-service, Cloud Run)
+                                     │
+                                     └──▶ correo al instante con el enlace a la demostración
+                                               │
+                                               └──▶ el aplicativo real con datos de prueba, sin cuenta
+                                                         │
+                                                         └──▶ «Contratar» desde dentro: elige un plan y
+                                                              la solicitud llega a la bandeja del dueño
+                                                              de la plataforma, que revisa y crea la cuenta
 ```
 
-Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `correo` → `email`, y el motivo junto al mensaje forman `reason`.
+Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `correo` → `email`, `telefono` → `phoneNumber` y el mensaje → `reason`. La web solo pide la demostración: contratar se decide dentro, con el producto visto (`assets/js/shared/access-request-form.js`). Contacto y la tarjeta «Solicita autorización» de Acceso cuentan este mismo flujo.
+
+**Formularios sin datos en la dirección** (`tests/sitio/formularios.test.js`): un formulario por GET pone lo escrito en la URL (historial y registros del servidor), y Render contesta a un POST con una página vacía. Por eso el de Contacto va por POST (sin JavaScript no puede enviarse, y un `<noscript>` lo dice); los de la demostración (Clientes, Roles, Nueva máquina, Rutas, muestrario) no llevan `name` en sus campos: el navegador valida igual y la confirmación se ve, pero lo escrito no sale de la página; y el buscador de Máquinas sí va por GET (`role="search"`), porque buscar un código no es un dato personal.
+
+**Diálogos accesibles:** las ventanas que un script abre (Rutas, la ficha de Clientes, la carga del login en Acceso) llevan `aria-modal="true"` y, mientras están abiertas, dejan **inerte** el resto de la página (atributo `inert`): ni el Tab ni el lector de pantalla salen de ellas; al cerrarlas el foco vuelve a donde estaba. Las réplicas estáticas de un formulario modal (`clientes/cliente.html`, `demo/nueva-maquina.html`) son contenido normal (`role="region"`), no diálogos.
 
 **Requisito de despliegue:** el origen donde se publique este sitio debe estar en la variable `CORS_ALLOWED_ORIGINS` del auth-service. Sin eso el navegador bloquea el envío, aunque el formulario esté bien.
 

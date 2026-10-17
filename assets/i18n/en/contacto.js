@@ -34,13 +34,13 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'contacto.form.haveCredentials': 'Has your administrator already given you a username and password?',
   'contacto.form.haveCredentialsButton': 'I already have credentials',
   'contacto.form.nextTitle': 'What happens next?',
-  'contacto.form.nextText': "You'll get an email confirming that your request is under review. Once an administrator approves it, you'll receive your sign-in details.",
+  'contacto.form.nextText': "You'll instantly get an email with the link to the demo: you enter the real app, no account needed. If you like it, you pick a plan and ask to subscribe from inside.",
 
   'contacto.steps.label': 'Organized response',
   'contacto.steps.title': 'One inquiry, one clear next step.',
-  'contacto.steps.s1': 'We receive your request',
-  'contacto.steps.s2': 'We review your needs',
-  'contacto.steps.s3': 'We schedule the demo',
+  'contacto.steps.s1': 'We send you the link instantly',
+  'contacto.steps.s2': 'You try the app with sample data',
+  'contacto.steps.s3': 'If you like it, you subscribe from inside',
 
   'contacto.send.sending': 'Sending…',
   'contacto.send.ok': "Done! We've sent demo access to {correo}. Check your spam folder too.",

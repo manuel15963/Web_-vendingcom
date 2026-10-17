@@ -8,7 +8,9 @@
  *   antes/ y despues/  las capturas;
  *   diferencias/       las que cambian, con los píxeles distintos en rojo;
  *   resumen.md         la tabla de resultados (también va al resumen del job si corre en Actions).
- * Informa y sale con 0; con --estricto, sale con 1 si alguna página cambia.
+ * Las diferencias visuales solo se informan (sale con 0); con --estricto, también fallan. Si la
+ * herramienta no pudo fotografiar o comparar alguna página, sale con 1: un fallo de ejecución no
+ * puede pasar por «sin cambios».
  *
  * Para que solo cambie lo que cambió el código: «reducir movimiento» (sin animaciones ni la
  * aparición al desplazarse), sin WebGL (el cielo queda con su respaldo CSS, que no se mueve) y el
@@ -98,6 +100,7 @@ export function celda(r) {
 export function resumen(resultados) {
   const paginas = [...new Set(resultados.map((r) => r.pagina))];
   const cambian = resultados.filter((r) => celda(r) !== 'igual');
+  const fallidas = resultados.filter((r) => r.error);
   const filas = paginas.map((pagina) => {
     const de = (ancho) => resultados.find((r) => r.pagina === pagina && r.ancho === ancho);
     return `| \`${pagina}\` | ${ANCHOS.map((a) => (de(a.nombre) ? celda(de(a.nombre)) : '—')).join(' | ')} |`;
@@ -105,6 +108,7 @@ export function resumen(resultados) {
   return [
     '## Comparación visual con la rama base',
     '',
+    ...(fallidas.length ? [`❌ La herramienta no pudo comparar **${fallidas.length}** capturas (⚠️ en la tabla): el job falla hasta corregirlo.`, ''] : []),
     cambian.length === 0
       ? `✅ Las ${paginas.length} páginas se ven igual en los ${ANCHOS.length} anchos.`
       : `👀 Cambian **${cambian.length}** de ${resultados.length} capturas (${paginas.length} páginas × ${ANCHOS.length} anchos). Revisa que sean las que tocaba el PR: un cambio en páginas que el PR no tocó suele ser un CSS que se filtra.`,
@@ -116,6 +120,15 @@ export function resumen(resultados) {
     'Capturas y diferencias (en rojo): artefacto **capturas** de esta corrida. Sin animaciones ni WebGL; el suavizado de bordes no cuenta.',
     '',
   ].join('\n');
+}
+
+/**
+ * El código de salida: 1 si alguna captura falló (la herramienta no pudo hacer su trabajo) o, con
+ * --estricto, si alguna cambia; 0 si solo hay diferencias que informar o ninguna.
+ */
+export function codigoDeSalida(resultados, estricto = false) {
+  if (resultados.some((r) => r.error)) return 1;
+  return estricto && resultados.some((r) => celda(r) !== 'igual') ? 1 : 0;
 }
 
 /** --antes URL --despues URL [--salida carpeta] [--estricto]. */
@@ -247,7 +260,8 @@ async function main() {
   }
   const cambian = resultados.filter((r) => celda(r) !== 'igual').length;
   console.log(`\n${cambian} de ${resultados.length} capturas cambian. Resumen: ${join(salida, 'resumen.md')}`);
-  if (estricto && cambian > 0) process.exit(1);
+  for (const r of resultados.filter((x) => x.error)) console.log(`::error::${r.pagina} (${r.ancho}): ${r.error}`);
+  process.exitCode = codigoDeSalida(resultados, estricto);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
