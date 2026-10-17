@@ -1,6 +1,6 @@
 /* La fuente recortada (assets/fonts/inter-variable.woff2, la genera tools/recortar-fuente.py).
-   Solo trae los caracteres que el sitio escribe, el español completo y la puntuación habitual:
-   31 KB en lugar de 48. Esta prueba lee la fuente de verdad (sin dependencias, apoyo-fuente.js) y
+   Solo trae los caracteres que el sitio escribe, el español completo, la puntuación habitual y
+   los símbolos del sitio que Inter tiene (flechas, ✓ ✗, ⌘…): 34 KB en lugar de 48. Esta prueba lee la fuente de verdad (sin dependencias, apoyo-fuente.js) y
    falla si el sitio empieza a escribir un carácter que no está: se vería con otra fuente. */
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -8,17 +8,16 @@ import { caracteres, ejes, features, nombres, tablasWoff2 } from './apoyo-fuente
 import { RAIZ, archivos, existe, leer, peso } from './apoyo-sitio.js';
 
 const FUENTE = 'assets/fonts/inter-variable.woff2';
-const ORIGEN = 'tools/fuentes/inter-variable-latin.woff2';
+const ORIGEN = 'tools/fuentes/inter-opsz14.woff2';
 const fuente = tablasWoff2(join(RAIZ, FUENTE));
 const origen = tablasWoff2(join(RAIZ, ORIGEN));
 const enLaFuente = caracteres(fuente);
 
 /**
- * Símbolos que el sitio usa y que Inter no tiene (ni en la fuente de origen): el navegador los
- * dibuja con una fuente del sistema, igual que antes del recorte. Flechas, ✓ ✗, iconos de texto…
- * U+036F solo aparece en una expresión regular (quitar tildes al buscar), no en pantalla.
+ * Símbolos que el sitio usa y que Inter no tiene (ni la Inter completa de origen): el navegador
+ * los dibuja con una fuente del sistema. Son iconos de texto y emojis (☎ ✉ ✨ 👍…).
  */
-const SIN_GLIFO = [...'←→↗≡≤≥⊕⌁⌄⌖⌘□▥▶◇◷☎✉✎✓✕✗✨👍', 'ͯ'];
+const SIN_GLIFO = [...'≡⌁⌖▥◷☎✉✎✕✨👍'];
 
 /** Todo lo que el sitio puede escribir en pantalla: páginas, diccionarios, JavaScript y CSS. */
 function textoDelSitio() {
@@ -52,6 +51,11 @@ describe('fuente recortada', () => {
     }
   });
 
+  it('dibuja con Inter las flechas, ✓ ✗ y ⌘ del sitio, no con la fuente del sistema', () => {
+    const simbolos = [...'←→↗✓✗⌘≤≥'].map((c) => c.codePointAt(0));
+    expect(ver(simbolos.filter((c) => !enLaFuente.has(c)))).toEqual([]);
+  });
+
   it('trae todo el ASCII y el español completo, aunque hoy no se use', () => {
     const espanol = [...'áéíóúüñÁÉÍÓÚÜÑ¿¡«»'].map((c) => c.codePointAt(0));
     const ascii = Array.from({ length: 0x7f - 0x20 }, (_, i) => 0x20 + i);
@@ -63,7 +67,7 @@ describe('fuente recortada', () => {
     expect(ver([...enLaFuente].filter((c) => !enOrigen.has(c)))).toEqual([]);
     expect(enLaFuente.size).toBeLessThan(enOrigen.size);
     expect(peso(FUENTE)).toBeLessThan(peso(ORIGEN) * 0.7);
-    expect(peso(FUENTE)).toBeLessThan(34 * 1024);
+    expect(peso(FUENTE)).toBeLessThan(36 * 1024);
   });
 
   it('sigue siendo variable: un solo archivo con todos los pesos (100–900)', () => {

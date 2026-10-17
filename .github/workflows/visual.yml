@@ -1,0 +1,99 @@
+# Revisión visual de cada Pull Request hacia develop o main.
+#   · Capturas: Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base
+#     y con el PR aplicado, y las compara píxel a píxel (tools/capturas.mjs). Informa, no falla:
+#     el resumen del job dice qué páginas cambian y el artefacto «capturas» trae las imágenes y las
+#     diferencias en rojo. Así se ve antes de mergear si un cambio se filtra a páginas que el PR no
+#     tocaba (como el CSS global de un módulo que cambió todo el sitio).
+#   · Lighthouse: accesibilidad, buenas prácticas y SEO deben seguir en 100; si alguna baja, falla
+#     (tools/lighthouse.mjs). El rendimiento solo se informa.
+# Las dos versiones se sirven con tools/servidor-local.py, que imita a Render. Nada de esto toca el
+# deploy: el sitio se sigue publicando tal cual.
+name: Revisión visual
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capturas:
+    name: Capturas comparadas con la rama base
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --ignore-scripts
+
+      - name: Rama base en una carpeta aparte
+        run: git worktree add --detach "$RUNNER_TEMP/base" "origin/${{ github.base_ref }}"
+
+      - name: Servir las dos versiones
+        run: |
+          nohup python3 tools/servidor-local.py . 8790 > /dev/null 2>&1 &
+          nohup python3 tools/servidor-local.py "$RUNNER_TEMP/base" 8792 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8790/ > /dev/null && curl -sf http://127.0.0.1:8792/ > /dev/null && exit 0
+            sleep 1
+          done
+          echo "::error::Los servidores locales no respondieron"; exit 1
+
+      - name: Fotografiar y comparar
+        run: node tools/capturas.mjs --antes http://127.0.0.1:8792 --despues http://127.0.0.1:8790 --salida capturas
+
+      - name: Guardar las capturas
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: capturas/
+          if-no-files-found: warn
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse (accesibilidad, buenas prácticas y SEO en 100)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Servir el sitio
+        run: |
+          nohup python3 tools/servidor-local.py . 8790 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8790/ > /dev/null && exit 0; sleep 1; done
+          echo "::error::El servidor local no respondió"; exit 1
+
+      - name: Lighthouse
+        run: node tools/lighthouse.mjs --url http://127.0.0.1:8790 --salida lighthouse
+
+      - name: Guardar los informes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: lighthouse/
+          if-no-files-found: warn
+          retention-days: 14
