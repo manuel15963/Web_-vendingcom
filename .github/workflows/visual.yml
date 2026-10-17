@@ -42,7 +42,10 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Rama base en una carpeta aparte
-        run: git worktree add --detach "$RUNNER_TEMP/base" "origin/${{ github.base_ref }}"
+        # El nombre de la rama, por variable de entorno (nunca pegado en el script).
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git worktree add --detach "$RUNNER_TEMP/base" "origin/$BASE"
 
       - name: Servir las dos versiones
         run: |

@@ -128,6 +128,30 @@
     tituloModal.textContent = editando ? t('rutas.form.editTitle', 'Editar ruta') : t('rutas.form.addTitle', 'Añadir ruta');
   }
 
+  /* Mientras la ventana está abierta, el resto de la página queda inerte (atributo inert): ni el
+     Tab ni el lector de pantalla salen de ella. Al cerrarla todo vuelve como estaba y el foco
+     regresa al botón que la abrió; si la tabla se repintó, al «Editar» de la ruta guardada o, si
+     ya no se ve, a «Añadir ruta». */
+  var botonNueva = document.getElementById('nuevaRuta');
+  var origen = botonNueva;
+  var inertes = [];
+
+  function aislar() {
+    for (var nodo = modal; nodo !== document.body; nodo = nodo.parentElement) {
+      Array.prototype.forEach.call(nodo.parentElement.children, function (hermano) {
+        if (hermano !== nodo && !hermano.hasAttribute('inert')) {
+          hermano.setAttribute('inert', '');
+          inertes.push(hermano);
+        }
+      });
+    }
+  }
+
+  function liberar() {
+    inertes.forEach(function (elemento) { elemento.removeAttribute('inert'); });
+    inertes = [];
+  }
+
   function abrirModal(codigo) {
     editando = codigo || null;
     pintarTitulo();
@@ -140,13 +164,20 @@
       formulario.reset();
     }
 
+    origen = document.activeElement;
     modal.classList.add('abierto');
+    aislar();
     document.getElementById(editando ? 'nombre' : 'codigo').focus();
   }
 
-  function cerrarModal() {
+  function cerrarModal(codigoGuardado) {
     modal.classList.remove('abierto');
     editando = null;
+    liberar();
+    var destino = origen.isConnected
+      ? origen
+      : (codigoGuardado && cuerpoTabla.querySelector('[data-accion="editar"][data-codigo="' + codigoGuardado + '"]')) || botonNueva;
+    destino.focus();
   }
 
   function eliminar(codigo) {
@@ -170,10 +201,10 @@
   busqueda.addEventListener('input', filtrar);
   filtroEstado.addEventListener('change', filtrar);
 
-  document.getElementById('nuevaRuta').addEventListener('click', function () { abrirModal(null); });
+  botonNueva.addEventListener('click', function () { abrirModal(null); });
 
   Array.prototype.forEach.call(stage.querySelectorAll('[data-cerrar]'), function (elemento) {
-    elemento.addEventListener('click', cerrarModal);
+    elemento.addEventListener('click', function () { cerrarModal(); });
   });
 
   cuerpoTabla.addEventListener('click', function (evento) {
@@ -213,8 +244,8 @@
     }
 
     guardar();
-    cerrarModal();
     filtrar();
+    cerrarModal(ruta.codigo);
   });
 
   /* Cambio de idioma: se repintan la tabla y, si está abierta, el título de la ventana. */
