@@ -92,7 +92,7 @@ font-family: "Inter";
 font-style: normal;
 font-weight: 100 900;
 font-display: swap;
-src: url("../fonts/inter-variable.woff2?v=2") format("woff2");
+src: url("../fonts/inter-variable.woff2?v=3") format("woff2");
 }
 * {
 box-sizing: border-box;
@@ -311,6 +311,9 @@ visibility: hidden;
 ::view-transition-new(root) {
 animation-duration: 220ms;
 }
+@view-transition {
+navigation: auto;
+}
 html.vc-animar .vc-revelar {
 opacity: 0;
 translate: 0 18px;
@@ -338,6 +341,9 @@ display: none;
 html {
 scroll-behavior: auto;
 }
+@view-transition {
+navigation: none;
+}
 html.vc-animar .vc-revelar {
 opacity: 1;
 translate: none;
@@ -348,6 +354,7 @@ transition: none;
 position: sticky;
 top: 0;
 z-index: 20;
+view-transition-name: cabecera;
 background: rgba(3, 9, 20, 0.72);
 border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
