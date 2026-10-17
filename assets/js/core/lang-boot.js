@@ -32,6 +32,16 @@
     }, 700);
   }
 
+  /* Al llegar desde otra página del sitio el navegador funde las dos (View Transitions, ver
+     core/base.css). Si la página nueva se mostrara mientras el inglés aún espera su traducción
+     (contenido oculto), el fundido enseñaría una página vacía: entonces se salta. Normalmente la
+     traducción ya está puesta cuando se muestra (comprobado en Chrome, también con i18n.js lento). */
+  window.addEventListener('pagereveal', function (evento) {
+    if (evento.viewTransition && html.classList.contains('i18n-pending')) {
+      evento.viewTransition.skipTransition();
+    }
+  });
+
   /* i18n.js no llegó a correr (no cargó o lo bloquearon): la página es la española de siempre y el
      selector, que no haría nada, se oculta. */
   window.addEventListener('load', function () {

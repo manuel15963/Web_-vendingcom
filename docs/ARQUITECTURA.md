@@ -11,6 +11,7 @@ Web_-vendingcom/
 ├── index.html                    # Shell de entrada (espejo de home/ en la app)
 ├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
 ├── favicon.ico                   # Icono de la raíz (16, 32 y 48 px) para quien lo pide sin mirar el <link rel="icon">
+├── site.webmanifest              # Instalable en el celular: nombre, colores e iconos (lo enlazan todas las páginas)
 ├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 11 URL canónicas
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
@@ -80,7 +81,7 @@ Web_-vendingcom/
 │   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
 │   ├── fonts/
-│   │   ├── inter-variable.woff2  # Inter, de Google Fonts, alojada en el sitio y recortada a lo que escribe (31 KB; se pide con ?v=)
+│   │   ├── inter-variable.woff2  # Inter, de Google Fonts, alojada en el sitio y recortada a lo que escribe (34 KB; se pide con ?v=)
 │   │   └── OFL.txt               # Su licencia (SIL Open Font License 1.1)
 │   ├── i18n/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
@@ -94,7 +95,8 @@ Web_-vendingcom/
 │       │   ├── vendingcom-logo.webp  # Logo para pantallas 3x (24 KB); los tres en el srcset de un <picture> con el PNG de respaldo
 │       │   ├── vendingcom-logo.png   # Respaldo del logo (128 KB)
 │       │   ├── favicon-32.png        # Favicon: el círculo del logo a 32 px
-│       │   └── apple-touch-icon.png  # Icono de iPhone: el mismo círculo a 180 px
+│       │   ├── apple-touch-icon.png  # Icono de iPhone: el mismo círculo a 180 px
+│       │   └── icono-192.png · icono-512.png # Iconos del manifiesto: el del aplicativo (el de 512 también «maskable»)
 │       ├── og/
 │       │   └── vendingcom-og.jpg     # Imagen al compartir (1200 × 630): la portada con su cielo
 │       └── icons/
@@ -105,8 +107,15 @@ Web_-vendingcom/
 │   ├── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
 │   ├── generar-css.mjs           # Regenera assets/css/sitio.css desde main.css y sus hojas (node tools/generar-css.mjs)
 │   ├── recortar-fuente.py        # Recorta la fuente a los caracteres del sitio (python3, con fontTools)
-│   └── fuentes/
-│       └── inter-variable-latin.woff2 # Origen del recorte: Inter variable, subconjunto «latin» de Google Fonts (48 KB)
+│   ├── fuentes/
+│   │   └── inter-opsz14.woff2    # Origen del recorte: la Inter completa de Google Fonts (4.001) con opsz 14
+│   ├── servidor-local.py         # Sirve el sitio como Render (404 y caché); lo usan el CI y quien lo prueba en local
+│   ├── capturas.mjs              # CI: fotografía todas las páginas en 3 anchos y las compara con la rama base
+│   └── lighthouse.mjs            # CI: exige 100 en accesibilidad, buenas prácticas y SEO
+├── .github/workflows/
+│   ├── calidad.yml               # Pruebas, cobertura mínima y SonarQube Cloud
+│   ├── flujo-de-ramas.yml        # feature → develop → main
+│   └── visual.yml                # Capturas comparadas y Lighthouse en cada PR
 └── docs/
     ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
     ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación): tokens y componentes
@@ -339,7 +348,10 @@ Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `aparta
 
 - **Caché del navegador** (`render.yaml`): los JS, CSS, diccionarios y fuentes se guardan un año (`immutable`); las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS, diccionario y fuente se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css`, `url()` del CSS e `import` de los módulos). Lo comprueba `tests/sitio/cache.test.js`, que además compara con `main`: **si un archivo cambió y se sigue pidiendo con la misma versión, el CI falla** (sin esa subida, quien ya lo tenía seguiría con el viejo hasta un año). El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*.
 - **Una sola hoja de estilos** (`sitio.css`): `main.css` sigue siendo el manifiesto y cada hoja se escribe en su archivo, pero las páginas cargan `sitio.css`, que es lo mismo en una sola petición. Con `main.css` el navegador pedía primero `main.css` y, al leerlo, sus 23 `@import`, todo antes de poder pintar. `tools/generar-css.mjs` pega las hojas en el orden de `main.css`, corrige sus `url()` y quita comentarios y sangría (sin reordenar ni reescribir reglas). **Al cambiar una hoja:** se sube su `?v=` en `main.css`, se ejecuta `node tools/generar-css.mjs` y se sube `sitio.css?v=` en las páginas. `tests/tools/generar-css.test.js` falla si `sitio.css` no está al día; comparado píxel a píxel, las 14 páginas se ven exactamente igual que con `main.css`.
-- **Fuente recortada** (`tools/recortar-fuente.py`): Inter trae solo el ASCII, el español completo, la puntuación habitual y los símbolos que usa el sitio (135 caracteres de los 230 del subconjunto «latin»), sin cambiar la forma de ninguno. Conserva el eje de peso, las features que aplica el navegador y `tnum` (la única que pide el CSS). **Si el sitio escribe un carácter nuevo** que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade a `CARACTERES` en el script, se vuelve a recortar y se sube el `?v=` de la fuente (en `base.css` y en el `preload` de las páginas). Los símbolos que Inter no tiene (flechas, ✓…) se dibujan con una fuente del sistema, como antes; la prueba los lista en `SIN_GLIFO`.
+- **Fuente recortada** (`tools/recortar-fuente.py`): Inter trae solo el ASCII, el español completo, la puntuación habitual y los símbolos del sitio que Inter tiene (151 caracteres; la Inter completa de Google Fonts tiene 2.849), sin cambiar la forma de ninguna letra: con el tamaño óptico de texto (opsz 14) la Inter completa es idéntica, letra por letra y en todos los pesos, a la que se servía. Conserva el eje de peso, las features que aplica el navegador y `tnum` (la única que pide el CSS). **Si el sitio escribe un carácter nuevo** que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade a `CARACTERES` en el script, se vuelve a recortar y se sube el `?v=` de la fuente (en `base.css` y en el `preload` de las páginas). Las flechas, ✓ ✗ y ⌘ ya son de Inter (antes, de la fuente del sistema, con otro grosor). Los que Inter no tiene (☎ ✉ ✨ 👍…) se dibujan con una fuente del sistema; la prueba los lista en `SIN_GLIFO`.
+- **Transición entre páginas** (`@view-transition` en `core/base.css`): al pasar de una página del sitio a otra, el navegador funde la vieja con la nueva (Chrome y Edge 126+, Safari 18.2+; los demás navegan como siempre) y la cabecera se queda quieta (`view-transition-name: cabecera`). Sin fundido con «reducir movimiento». Si una página en inglés se mostrara antes de su traducción, `lang-boot.js` se salta el fundido.
+- **Instalable** (`site.webmanifest`): Chrome y Android instalan el sitio con su nombre, el color de la noche y el icono del aplicativo (192 y 512 px). Lo comprueba `tests/sitio/manifest.test.js`.
+- **Revisión visual en cada PR** (`.github/workflows/visual.yml`): `tools/capturas.mjs` fotografía todas las páginas en 3 anchos con la rama base y con el PR, y las compara (sin animaciones ni WebGL; el suavizado de bordes no cuenta). Informa, no falla: el resumen del job dice qué cambia y el artefacto trae las diferencias en rojo. `tools/lighthouse.mjs` sí falla si accesibilidad, buenas prácticas o SEO bajan de 100.
 - **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
 - **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
 - **Logo**: siempre `<picture>` con el WebP en tres densidades (`srcset` con `vendingcom-logo-180.webp 1x`, `-360.webp 2x` y `vendingcom-logo.webp 3x`: cada pantalla baja el que necesita) y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png`, el icono de iPhone, `apple-touch-icon.png`, y `/favicon.ico` responde en la raíz. Lo comprueba `tests/sitio/logo.test.js`.
@@ -436,13 +448,13 @@ Enfoque del APF2: **diseño profesional + responsividad (CSS avanzado)**. Las ci
 | Requisito del entregable | Implementación en el proyecto |
 | --- | --- |
 | Paleta de colores profesional | Tema «Noche del Pacífico», la del login del aplicativo: 89 variables en `core/tokens.css` (noche `#030914`, azul `#1F86FF`, turquesa `#39D6CF`, lima `#8CC63F`), con contraste medido (ver *Tema*). Muestrario vivo: `docs/tema.html`. |
-| Tipografías externas (Google Fonts) | **Inter, de Google Fonts** (licencia OFL, `assets/fonts/OFL.txt`), alojada en el sitio en lugar de enlazada a `fonts.googleapis.com`: la CSP solo admite fuentes propias, no se envía a Google la IP de cada visitante y se precarga. Un solo archivo variable con todos los pesos (400–900), recortado a los caracteres que escribe el sitio (31 KB en lugar de 48; lo vigila `tests/sitio/fuente.test.js`). |
-| Iconos (Font Awesome o similar) | Iconos **SVG propios** (52 en las páginas, más `assets/images/icons/`), sin Font Awesome ni CDN: la CSP solo admite recursos del sitio. |
+| Tipografías externas (Google Fonts) | **Inter, de Google Fonts** (licencia OFL, `assets/fonts/OFL.txt`), alojada en el sitio en lugar de enlazada a `fonts.googleapis.com`: la CSP solo admite fuentes propias, no se envía a Google la IP de cada visitante y se precarga. Un solo archivo variable con todos los pesos (400–900), recortado a los caracteres que escribe el sitio (34 KB en lugar de 48; lo vigila `tests/sitio/fuente.test.js`). |
+| Iconos (Font Awesome o similar) | Iconos **SVG propios** (52 en las páginas, más `assets/images/icons/`), sin Font Awesome ni CDN: la CSP solo admite recursos del sitio. Las flechas, ✓ ✗ y ⌘ del texto, con la propia Inter. |
 | Adaptación a desktop, tablet y móvil | 94 reglas `@media` con cortes de 350 a 1180 px. Las 13 páginas, comprobadas en Chrome a 1440, 820 y 390 px, sin desplazamiento horizontal. |
 | Flexbox | `display: flex` en 110 reglas (cabecera, botones, tarjetas, filas de la demo). |
 | Grid Layout | `display: grid` en 93 reglas, con 112 plantillas de filas y columnas (rejillas de tarjetas, héroes, réplicas). |
 | Transiciones (hover, botones) | 89 transiciones y 101 estilos `:hover` (botones, tarjetas, enlaces, selector ES \| EN). |
-| Animaciones básicas | 42 animaciones `@keyframes` (corchetes de luz, cielo, carga del login), el cielo animado del encabezado y la **aparición de las secciones al desplazarse** (`assets/js/shared/animacion.js`). Todas respetan «reducir movimiento». |
+| Animaciones básicas | 42 animaciones `@keyframes` (corchetes de luz, cielo, carga del login), el cielo animado del encabezado la **aparición de las secciones al desplazarse** (`assets/js/shared/animacion.js`) y el **fundido entre páginas** (`@view-transition`). Todas respetan «reducir movimiento». |
 | Imágenes adaptativas | El logo en `<picture>` con WebP en tres densidades (1x, 2x y 3x) y PNG de respaldo, con `width`/`height`; medidas fluidas con `clamp()` en 71 reglas; `max-width: 100%` en las imágenes. |
 | Distribución equilibrada | Contenedor con ancho máximo (`.container`), rejillas Grid y espaciado de los tokens en todas las páginas. |
 | Rendimiento (además) | Una sola hoja de estilos (`sitio.css`) en lugar de 24 peticiones encadenadas. Lighthouse (móvil): accesibilidad, buenas prácticas y SEO 100 en todas las páginas medidas; en local, el rendimiento pasó de 77–80 a 89–92 y las peticiones por página de ~36 a ~14 con la hoja única. |

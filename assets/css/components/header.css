@@ -9,6 +9,8 @@
   position: sticky;
   top: 0;
   z-index: 20;
+  /* Al cambiar de página (View Transitions, core/base.css) la cabecera no se funde: es la misma. */
+  view-transition-name: cabecera;
   background: rgba(3, 9, 20, 0.72);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
