@@ -27,7 +27,8 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para los
 - `assets/i18n/en/` — diccionarios en inglés: `common.js` y uno por página.
 - `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
 - `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real, reglas del proyecto y las matrices de cumplimiento del APF1 y del APF2.
-- `tools/` — generadores: `generar-css.mjs` (la hoja única), `recortar-fuente.py` (la fuente) y `generar-aurora-sky.mjs` (el cielo del login).
+- `tools/` — generadores (`generar-css.mjs`: la hoja única; `recortar-fuente.py`: la fuente; `generar-aurora-sky.mjs`: el cielo del login) y las comprobaciones del CI (`servidor-local.py`, `capturas.mjs`, `lighthouse.mjs`).
+- `site.webmanifest` — hace el sitio instalable en el celular («Añadir a pantalla de inicio»), con el icono del aplicativo.
 
 ## Tema «Noche del Pacífico»
 
@@ -44,7 +45,7 @@ Está **alojada localmente** (`assets/fonts/inter-variable.woff2`, declarada en 
 
 Es un solo archivo variable que cubre todos los pesos que usa el sistema, del 400 al 900.
 
-Está **recortada a lo que el sitio escribe** (31 KB en lugar de 48): todo el ASCII, el español completo, la puntuación habitual y los pocos símbolos que usa el sitio. Ningún carácter cambia de forma, y la OFL permite el recorte manteniendo la misma licencia. La genera `tools/recortar-fuente.py` (con fontTools) desde `tools/fuentes/inter-variable-latin.woff2`. Si el sitio empieza a escribir un carácter que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade al script y se vuelve a recortar.
+Está **recortada a lo que el sitio escribe** (34 KB en lugar de 48): todo el ASCII, el español completo, la puntuación habitual y los símbolos del sitio que Inter tiene (← → ↗ ✓ ✗ ⌘…), que así se ven con la misma letra que el texto y no con la del sistema. Ninguna letra cambia de forma, y la OFL permite el recorte manteniendo la misma licencia. La genera `tools/recortar-fuente.py` (con fontTools) desde `tools/fuentes/inter-opsz14.woff2`, la Inter completa de Google Fonts con el tamaño óptico de texto. Si el sitio empieza a escribir un carácter que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade al script y se vuelve a recortar.
 
 ## APF2: diseño profesional y responsivo
 
@@ -65,7 +66,19 @@ Todas las páginas se leen en español o en inglés con el selector **ES | EN** 
 
 ## Ejecución local
 
-Abre `index.html` en el navegador o inicia un servidor estático en esta carpeta.
+```
+python3 tools/servidor-local.py
+```
+
+Sirve el sitio en http://127.0.0.1:8790/ como Render (404 propia y las mismas cabeceras de caché). Abrir `index.html` directamente también funciona, pero sin el idioma inglés ni los módulos (los navegadores no cargan módulos con `file://`).
+
+## Revisión en cada Pull Request
+
+Además de las pruebas (`npm test`), cada PR hacia develop o main pasa por `.github/workflows/visual.yml`:
+- **Capturas comparadas:** Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base y con el PR, y las compara píxel a píxel. El resumen del job dice qué cambia y el artefacto `capturas` trae las imágenes con las diferencias en rojo: un CSS que se filtra a otras páginas se ve antes de mergear.
+- **Lighthouse:** accesibilidad, buenas prácticas y SEO deben seguir en 100.
+
+En local: `node tools/capturas.mjs --antes <url de la versión anterior> --despues <url de la nueva>` y `node tools/lighthouse.mjs --url http://127.0.0.1:8790`.
 
 ## Alcance
 
