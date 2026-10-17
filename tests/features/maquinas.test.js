@@ -382,6 +382,43 @@ describe('maquinas.js · ficha', () => {
   });
 });
 
+describe('maquinas.js · volver con «Atrás»', () => {
+  const restaurar = (persisted) => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted }));
+
+  it('si el navegador restaura la página de su caché, relee las máquinas y repinta tarjetas y ficha', async () => {
+    await abrirListado();
+    tarjetaDe('VEND-000014').querySelector('.vc-icon-button.view').click();
+    const datos = window.vcMaquinasDemo;
+    datos.guardar(datos.leer().map((m) => (m.codigo === 'VEND-000014' ? { ...m, modelo: 'Fresh Select 30' } : m)).concat(NUEVA));
+
+    restaurar(false);
+    expect(verTarjeta(tarjetaDe('VEND-000014'))[1]).toBe('Fresh Select 24');
+
+    restaurar(true);
+    expect(verTarjeta(tarjetaDe('VEND-000014'))[1]).toBe('Fresh Select 30');
+    expect(ficha()[0]).toBe('VEND-000014 · Fresh Select 30');
+    expect(texto('#paginaTexto')).toBe('Página 1 de 2 · 13 máquinas');
+  });
+
+  it('si la máquina de la ficha ya no está, la ficha pasa a la primera', async () => {
+    await abrirListado();
+    tarjetaDe('VEND-000021').querySelector('.vc-icon-button.view').click();
+    window.vcMaquinasDemo.guardar(window.vcMaquinasDemo.leer().filter((m) => m.codigo !== 'VEND-000021'));
+
+    restaurar(true);
+    expect(ficha()[0]).toBe('VEND-000001 · Snack Master 3000');
+  });
+
+  it('con la pestaña vacía sigue sin tarjetas y sin tocar la ficha estática', async () => {
+    sessionStorage.setItem(CLAVE, '[]');
+    await abrirListado();
+
+    restaurar(true);
+    expect(tarjetas()).toHaveLength(0);
+    expect(texto('#fichaTitulo')).toBe('VEND-000001 · Snack Master 3000');
+  });
+});
+
 describe('maquinas.js · vuelta del formulario', () => {
   it('?creada=: avisa, abre su página, la resalta, muestra su ficha y limpia la dirección', async () => {
     await guardarConEjemplo(NUEVA);

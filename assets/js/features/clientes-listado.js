@@ -205,10 +205,31 @@
     pintarEstado($('clFichaEstado'), enFicha);
   }
 
+  /* Mientras la ficha está abierta, el resto de la página queda inerte (atributo inert): ni el Tab
+     ni el lector de pantalla salen de ella. Al cerrarla todo vuelve como estaba. */
+  var inertes = [];
+
+  function aislar() {
+    for (var nodo = velo; nodo !== document.body; nodo = nodo.parentElement) {
+      Array.prototype.forEach.call(nodo.parentElement.children, function (hermano) {
+        if (hermano !== nodo && !hermano.hasAttribute('inert')) {
+          hermano.setAttribute('inert', '');
+          inertes.push(hermano);
+        }
+      });
+    }
+  }
+
+  function liberar() {
+    inertes.forEach(function (elemento) { elemento.removeAttribute('inert'); });
+    inertes = [];
+  }
+
   function abrirFicha(cliente) {
     enFicha = cliente;
     pintarFicha();
     velo.hidden = false;
+    aislar();
     velo.querySelector('.cl-ficha-cerrar').focus();
   }
 
@@ -218,6 +239,7 @@
     var origen = filas.querySelector('[data-accion="ver"][data-id="' + enFicha.id + '"]');
     enFicha = null;
     velo.hidden = true;
+    liberar();
     if (origen) { origen.focus(); }
   }
 

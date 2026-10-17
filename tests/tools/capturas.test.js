@@ -3,7 +3,7 @@
    se comprueba en el propio CI (.github/workflows/visual.yml), no aquí. */
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
-import { ANCHOS, argumentos, celda, comparar, nombreArchivo, paginasDelSitio, resumen, rutaDeChrome } from '../../tools/capturas.mjs';
+import { ANCHOS, argumentos, celda, codigoDeSalida, comparar, nombreArchivo, paginasDelSitio, resumen, rutaDeChrome } from '../../tools/capturas.mjs';
 import { RAIZ, archivos } from '../sitio/apoyo-sitio.js';
 
 /** Una imagen de ancho × alto, toda de un color, con los píxeles de «manchas» en otro. */
@@ -82,6 +82,28 @@ describe('celda y resumen', () => {
     expect(texto).toContain('CSS que se filtra');
     expect(texto).toContain('| `/` | **cambia** 0.5 % | — | igual |');
     expect(texto).toContain('| Página | Escritorio (1440 px) | Tablet (820 px) | Móvil (390 px) |');
+  });
+});
+
+describe('codigoDeSalida', () => {
+  const igual = { distintos: 0, porcentaje: 0, altoAntes: 900, altoDespues: 900 };
+  const cambia = { ...igual, distintos: 5, porcentaje: 0.1 };
+  const falla = { error: 'Chrome no respondió' };
+
+  it('las diferencias visuales solo informan; con --estricto, fallan', () => {
+    expect(codigoDeSalida([igual, cambia])).toBe(0);
+    expect(codigoDeSalida([igual, cambia], true)).toBe(1);
+    expect(codigoDeSalida([igual], true)).toBe(0);
+  });
+
+  it('si la herramienta no pudo comparar alguna página, falla siempre', () => {
+    expect(codigoDeSalida([igual, falla])).toBe(1);
+  });
+
+  it('el resumen lo dice arriba, antes de la tabla', () => {
+    const texto = resumen([{ pagina: '/', ancho: 'escritorio', ...falla }]);
+    expect(texto).toContain('❌ La herramienta no pudo comparar **1** capturas');
+    expect(texto.indexOf('❌')).toBeLessThan(texto.indexOf('| Página'));
   });
 });
 

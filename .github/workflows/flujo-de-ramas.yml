@@ -13,9 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Comprobar que el PR respeta el flujo
+        # Los nombres de rama llegan como variables de entorno, nunca pegados en el script: el de
+        # la rama de origen lo elige quien abre el PR y podría traer comillas o comandos.
+        env:
+          ORIGEN: ${{ github.head_ref }}
+          DESTINO: ${{ github.base_ref }}
         run: |
-          ORIGEN="${{ github.head_ref }}"
-          DESTINO="${{ github.base_ref }}"
           echo "PR: $ORIGEN -> $DESTINO"
 
           if [ "$DESTINO" = "main" ] && [ "$ORIGEN" != "develop" ]; then
