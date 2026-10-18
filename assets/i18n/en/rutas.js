@@ -2,7 +2,7 @@
    (claves rutas.form.*, rutas.row.*, rutas.status.*, rutas.confirm.*, rutas.alert.*). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'rutas.meta.title': 'Routes · Demo | VENDINGCOM',
-  'rutas.meta.description': 'Visual demo of VENDINGCOM route management.',
+  'rutas.meta.description': 'Mockup of VENDINGCOM route management: each route groups the machines an operator services on a round. Search, filter, create and edit sample routes.',
 
   'rutas.ribbon': 'Sample data · Not connected to production · Changes disappear when you close the tab',
 

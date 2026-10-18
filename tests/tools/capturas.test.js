@@ -17,15 +17,19 @@ function imagen(ancho, alto, manchas = []) {
 describe('paginasDelSitio', () => {
   const paginas = paginasDelSitio(RAIZ);
 
-  it('fotografía todas las páginas del sitio, una vez cada una', () => {
-    const html = archivos('.html').filter((ruta) => !ruta.startsWith('docs/legacy/'));
+  it('fotografía todas las páginas que se publican, una vez cada una', () => {
+    const html = archivos('.html').filter((ruta) => !ruta.startsWith('docs/'));
     expect(paginas).toHaveLength(html.length);
     expect(new Set(paginas).size).toBe(paginas.length);
   });
 
   it('usa las rutas de la URL: carpeta para index.html, el archivo para las demás', () => {
-    expect(paginas).toEqual(expect.arrayContaining(['/', '/404.html', '/pages/demo/', '/pages/demo/maquinas.html', '/docs/tema.html']));
-    expect(paginas.some((p) => p.includes('index.html') || p.includes('legacy'))).toBe(false);
+    expect(paginas).toEqual(expect.arrayContaining(['/', '/404.html', '/pages/demo/', '/pages/demo/maquinas.html']));
+    expect(paginas.some((p) => p.includes('index.html'))).toBe(false);
+  });
+
+  it('no fotografía lo que no se publica (docs/) ni la copia de publico/', () => {
+    expect(paginas.filter((p) => p.startsWith('/docs/') || p.startsWith('/publico/'))).toEqual([]);
   });
 });
 

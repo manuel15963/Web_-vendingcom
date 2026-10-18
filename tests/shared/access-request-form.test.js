@@ -484,3 +484,55 @@ describe('access-request-form.js · páginas incompletas', () => {
     expect(cuerpoEnviado(fetchSimulado).phoneNumber).toBe('');
   });
 });
+
+describe('access-request-form.js · trampa para robots', () => {
+  it('la trampa no se ve, no se alcanza con el teclado ni la oye un lector de pantalla', async () => {
+    await abrirPagina();
+    const trampa = campo('sitio_web');
+    expect(trampa.closest('.vc-trampa').getAttribute('aria-hidden')).toBe('true');
+    expect(trampa.getAttribute('tabindex')).toBe('-1');
+    expect(trampa.getAttribute('autocomplete')).toBe('off');
+    expect(trampa.required).toBe(false);
+  });
+
+  it('una persona no la rellena: la solicitud se envía y la trampa no viaja', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    rellenar();
+
+    enviar();
+    await esperarFin();
+
+    expect(fetchSimulado).toHaveBeenCalledTimes(1);
+    expect(cuerpoEnviado(fetchSimulado)).not.toHaveProperty('sitio_web');
+  });
+
+  it('un robot la rellena: no se manda nada, pero ve el mismo «enviado» y el formulario se vacía', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    rellenar();
+    campo('sitio_web').value = 'https://spam.example';
+
+    enviar();
+
+    expect(fetchSimulado).not.toHaveBeenCalled();
+    expect(aviso().hidden).toBe(false);
+    expect(aviso().textContent).toBe(AVISO_OK);
+    expect(aviso().className).toBe('form-status ok');
+    expect(campo('correo').value).toBe('');
+    expect(campo('sitio_web').value).toBe('');
+    expect(boton().disabled).toBe(false);
+  });
+
+  it('con espacios nada más, la trampa cuenta como vacía', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    rellenar();
+    campo('sitio_web').value = '   ';
+
+    enviar();
+    await esperarFin();
+
+    expect(fetchSimulado).toHaveBeenCalledTimes(1);
+  });
+});

@@ -46,6 +46,12 @@
     }
 
     event.preventDefault();
+    /* Un robot rellena todo, también la trampa (.vc-trampa, invisible para una persona): se le
+       contesta como si se hubiera enviado y no se manda nada, ni solicitud ni correo. */
+    if (value('sitio_web')) {
+      sent(value('correo'));
+      return;
+    }
     send();
   });
 
@@ -76,14 +82,7 @@
           });
       })
       .then(function () {
-        var correo = payload.email;
-
-        form.reset();
-        show('ok', {
-          key: 'contacto.send.ok',
-          es: 'Listo. Te enviamos el acceso a la demostración a {correo}; revisa también el spam.',
-          params: { correo: correo }
-        });
+        sent(payload.email);
       })
       .catch(function (error) {
         /* Si el servicio rechazó la solicitud, su mensaje (en español). Si no hubo respuesta,
@@ -102,7 +101,17 @@
       });
   }
 
-  /* Los campos del formulario se traducen al contrato del servicio. */
+  /* Enviado: el formulario se vacía y el aviso nombra el correo. */
+  function sent(correo) {
+    form.reset();
+    show('ok', {
+      key: 'contacto.send.ok',
+      es: 'Listo. Te enviamos el acceso a la demostración a {correo}; revisa también el spam.',
+      params: { correo: correo }
+    });
+  }
+
+  /* Los campos del formulario se traducen al contrato del servicio (la trampa no va). */
   function buildPayload() {
     return {
       fullName: value('nombre'),

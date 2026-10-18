@@ -3,7 +3,7 @@
  *
  *   node tools/capturas.mjs --antes http://127.0.0.1:8792 --despues http://127.0.0.1:8790 [--salida capturas] [--estricto]
  *
- * Fotografía cada página del sitio (las de paginasDelSitio) en escritorio, tablet y móvil, en los
+ * Fotografía cada página que se publica (las de paginasDelSitio) en escritorio, tablet y móvil, en los
  * dos servidores, y las compara píxel a píxel (pixelmatch). Deja en --salida:
  *   antes/ y despues/  las capturas;
  *   diferencias/       las que cambian, con los píxeles distintos en rojo;
@@ -34,7 +34,9 @@ export const ANCHOS = [
 /** Tope del alto de una captura (px CSS): las páginas más largas no pasan de ~7000. */
 export const ALTO_MAXIMO = 12000;
 
-const FUERA = new Set(['node_modules', 'coverage', 'tests', 'tools', '.git', '.github', 'legacy', 'capturas', 'lighthouse']);
+// Solo lo que publica Render: ni docs/ (el muestrario del tema) ni publico/ (la copia que arma
+// tools/publicar.mjs, que el CI sirve en la raíz).
+const FUERA = new Set(['node_modules', 'coverage', 'tests', 'tools', '.git', '.github', 'docs', 'publico', 'capturas', 'lighthouse']);
 
 /** Las páginas del sitio como rutas de URL ('/', '/pages/demo/', '/pages/demo/maquinas.html'…). */
 export function paginasDelSitio(raiz) {

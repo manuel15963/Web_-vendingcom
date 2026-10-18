@@ -4,7 +4,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'maquinas.header.newMachine': 'New machine',
 
   'maquinas.meta.title': 'Machines · Demo | VENDINGCOM',
-  'maquinas.meta.description': "Demo of VENDINGCOM's machine management and status module.",
+  'maquinas.meta.description': "Mockup of the VENDINGCOM machines module: search, filter by status, open each vending machine's profile and add or edit it with sample data.",
 
   'maquinas.ribbon': 'Sample data · Not connected to production · Changes disappear when you close the tab',
 

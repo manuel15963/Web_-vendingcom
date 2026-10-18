@@ -6,8 +6,9 @@
 #     tocaba (como el CSS global de un módulo que cambió todo el sitio).
 #   · Lighthouse: accesibilidad, buenas prácticas y SEO deben seguir en 100; si alguna baja, falla
 #     (tools/lighthouse.mjs). El rendimiento solo se informa.
-# Las dos versiones se sirven con tools/servidor-local.py, que imita a Render. Nada de esto toca el
-# deploy: el sitio se sigue publicando tal cual.
+# Las dos versiones se sirven como las publica Render: la carpeta que arma tools/publicar.mjs,
+# con tools/servidor-local.py, que pone las mismas cabeceras (también la CSP: si bloquea algo,
+# Lighthouse lo ve en la consola y falla). Nada de esto toca el deploy.
 name: Revisión visual
 
 on:
@@ -27,13 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Preparar Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
           cache: npm
@@ -47,10 +48,21 @@ jobs:
           BASE: ${{ github.base_ref }}
         run: git worktree add --detach "$RUNNER_TEMP/base" "origin/$BASE"
 
+      - name: Armar lo que se publica, en las dos versiones
+        # Si la rama base aún no tiene tools/publicar.mjs, se sirve entera, como la publicaba Render.
+        run: |
+          node tools/publicar.mjs
+          if [ -f "$RUNNER_TEMP/base/tools/publicar.mjs" ]; then
+            (cd "$RUNNER_TEMP/base" && node tools/publicar.mjs)
+            echo "SITIO_BASE=$RUNNER_TEMP/base/publico" >> "$GITHUB_ENV"
+          else
+            echo "SITIO_BASE=$RUNNER_TEMP/base" >> "$GITHUB_ENV"
+          fi
+
       - name: Servir las dos versiones
         run: |
-          nohup python3 tools/servidor-local.py . 8790 > /dev/null 2>&1 &
-          nohup python3 tools/servidor-local.py "$RUNNER_TEMP/base" 8792 > /dev/null 2>&1 &
+          nohup python3 tools/servidor-local.py publico 8790 > /dev/null 2>&1 &
+          nohup python3 tools/servidor-local.py "$SITIO_BASE" 8792 > /dev/null 2>&1 &
           for i in $(seq 1 30); do
             curl -sf http://127.0.0.1:8790/ > /dev/null && curl -sf http://127.0.0.1:8792/ > /dev/null && exit 0
             sleep 1
@@ -62,7 +74,7 @@ jobs:
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: capturas
           path: capturas/
@@ -74,18 +86,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Preparar Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
 
-      - name: Servir el sitio
+      - name: Servir lo que se publica
         run: |
-          nohup python3 tools/servidor-local.py . 8790 > /dev/null 2>&1 &
+          node tools/publicar.mjs
+          nohup python3 tools/servidor-local.py publico 8790 > /dev/null 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8790/ > /dev/null && exit 0; sleep 1; done
           echo "::error::El servidor local no respondió"; exit 1
 
@@ -94,7 +107,7 @@ jobs:
 
       - name: Guardar los informes
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lighthouse
           path: lighthouse/
