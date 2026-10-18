@@ -2,7 +2,7 @@
    página; la cabecera, el selector y el pie están en common.js. */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'acceso.meta.title': 'System access | VENDINGCOM',
-  'acceso.meta.description': 'The single authorized point of access to the VENDINGCOM app.',
+  'acceso.meta.description': 'Authorized access to VENDINGCOM: request the demo and get the link instantly, or sign in to the app with your credentials from this single secure point.',
 
   /* Presentación */
   'acceso.hero.eyebrow': 'Authorized access',

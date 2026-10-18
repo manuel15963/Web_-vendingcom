@@ -1,7 +1,7 @@
 /* Diccionario inglés de pages/apartadoRoles/roles.html (features/admin del aplicativo). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'roles.meta.title': 'Roles · Demo | VENDINGCOM',
-  'roles.meta.description': 'Visual demo of VENDINGCOM roles and permissions management.',
+  'roles.meta.description': 'Mockup of VENDINGCOM roles and permissions management: what each user can see and do as an Administrator, Supervisor or Operator.',
 
   'roles.context.title': 'Roles and permissions',
   'roles.context.text': 'In VENDINGCOM, roles define what each user can see and do: Administrator, Supervisor and Operator. This mockup reproduces the role administration screen without connecting to the system.',

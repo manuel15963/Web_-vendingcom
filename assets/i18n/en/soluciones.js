@@ -1,7 +1,7 @@
 /* Diccionario inglés de pages/soluciones/index.html. */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'soluciones.meta.title': 'Solutions | VENDINGCOM',
-  'soluciones.meta.description': "Explore VENDINGCOM's operational modules.",
+  'soluciones.meta.description': 'VENDINGCOM modules following the business cycle: setup, inventory and supply, routes and field work, and a dashboard with reports for every role.',
 
   'soluciones.hero.eyebrow': 'Connected solutions',
   'soluciones.hero.title': 'A system that follows the real business cycle.',

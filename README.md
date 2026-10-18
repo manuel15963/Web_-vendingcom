@@ -27,7 +27,7 @@ Landing académica estática de VENDINGCOM, construida con HTML5 y CSS3 para los
 - `assets/i18n/en/` — diccionarios en inglés: `common.js` y uno por página.
 - `assets/images/brand/` — identidad de marca; `assets/images/icons/` — iconografía reutilizable.
 - `docs/ARQUITECTURA.md` — decisiones, mapa página ↔ feature real, reglas del proyecto y las matrices de cumplimiento del APF1 y del APF2.
-- `tools/` — generadores (`generar-css.mjs`: la hoja única; `recortar-fuente.py`: la fuente; `generar-aurora-sky.mjs`: el cielo del login) y las comprobaciones del CI (`servidor-local.py`, `capturas.mjs`, `lighthouse.mjs`).
+- `tools/` — lo que publica Render (`publicar.mjs`: solo la web, en `publico/`), generadores (`generar-css.mjs`: la hoja única; `recortar-fuente.py`: la fuente; `generar-aurora-sky.mjs`: el cielo del login) y las comprobaciones del CI (`servidor-local.py`, `capturas.mjs`, `lighthouse.mjs`).
 - `site.webmanifest` — hace el sitio instalable en el celular («Añadir a pantalla de inicio»), con el icono del aplicativo.
 
 ## Tema «Noche del Pacífico»
@@ -67,16 +67,19 @@ Todas las páginas se leen en español o en inglés con el selector **ES | EN** 
 ## Ejecución local
 
 ```
-python3 tools/servidor-local.py
+node tools/publicar.mjs
+python3 tools/servidor-local.py publico
 ```
 
-Sirve el sitio en http://127.0.0.1:8790/ como Render (404 propia y las mismas cabeceras de caché). Abrir `index.html` directamente también funciona, pero sin el idioma inglés ni los módulos (los navegadores no cargan módulos con `file://`).
+Arma la carpeta que publica Render (solo la web) y la sirve en http://127.0.0.1:8790/ como Render: 404 propia, POST con el cuerpo vacío y las mismas cabeceras (caché, CSP, permisos). `python3 tools/servidor-local.py` sin carpeta sirve el repositorio tal como está, sin volver a copiar. Abrir `index.html` directamente también funciona, pero sin el idioma inglés ni los módulos (los navegadores no cargan módulos con `file://`).
 
 ## Revisión en cada Pull Request
 
 Además de las pruebas (`npm test`), cada PR hacia develop o main pasa por `.github/workflows/visual.yml`:
 - **Capturas comparadas:** Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base y con el PR, y las compara píxel a píxel. El resumen del job dice qué cambia y el artefacto `capturas` trae las imágenes con las diferencias en rojo: un CSS que se filtra a otras páginas se ve antes de mergear.
 - **Lighthouse:** accesibilidad, buenas prácticas y SEO deben seguir en 100.
+
+Las pruebas incluyen la validez del HTML (`html-validate`) y del CSS (`css-tree`), la CSP sin nada en línea y que lo publicado no pida nada que se haya quedado fuera. Dependabot propone una vez al mes las versiones nuevas de las acciones y de npm (PR hacia `develop`).
 
 En local: `node tools/capturas.mjs --antes <url de la versión anterior> --despues <url de la nueva>` y `node tools/lighthouse.mjs --url http://127.0.0.1:8790`.
 

@@ -2,11 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#030914">
-    <meta name="description" content="Formulario de contacto del proyecto VENDINGCOM." data-i18n-attr="content:contacto.meta.description">
+    <meta name="description" content="Pide la demostración de VENDINGCOM con tu nombre y tu correo y recibe el enlace al instante. Prueba el aplicativo y, si te convence, contrátalo desde dentro." data-i18n-attr="content:contacto.meta.description">
     <title data-i18n="contacto.meta.title">Contacto | VENDINGCOM</title>
     <link rel="canonical" href="https://web-vendingcom.onrender.com/pages/contacto/">
     <!-- Vista previa al compartir (WhatsApp, LinkedIn, X…): Open Graph y tarjeta grande. -->
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_PE">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Contacto | VENDINGCOM" data-i18n-attr="content:contacto.meta.title">
-    <meta property="og:description" content="Formulario de contacto del proyecto VENDINGCOM." data-i18n-attr="content:contacto.meta.description">
+    <meta property="og:description" content="Pide la demostración de VENDINGCOM con tu nombre y tu correo y recibe el enlace al instante. Prueba el aplicativo y, si te convence, contrátalo desde dentro." data-i18n-attr="content:contacto.meta.description">
     <meta property="og:url" content="https://web-vendingcom.onrender.com/pages/contacto/">
     <meta property="og:image" content="https://web-vendingcom.onrender.com/assets/images/og/vendingcom-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -49,9 +49,9 @@
     <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
     <link rel="manifest" href="../../site.webmanifest">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/sitio.css?v=3">
+    <link rel="stylesheet" href="../../assets/css/sitio.css?v=4">
     <script src="../../assets/i18n/en/common.js?v=18" defer></script>
-    <script src="../../assets/i18n/en/contacto.js?v=17" defer></script>
+    <script src="../../assets/i18n/en/contacto.js?v=18" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -108,6 +108,13 @@
                 <label class="vc-label" for="mensaje" data-i18n="contacto.form.message">¿Qué te gustaría ver?</label>
                 <textarea id="mensaje" name="mensaje" rows="3" placeholder="Opcional. Por ejemplo: tengo 12 máquinas de snacks y quiero controlar las recaudaciones." data-i18n-attr="placeholder:contacto.form.messagePlaceholder"></textarea>
               </div>
+              <!-- Trampa para robots: un campo que una persona no ve, ni alcanza con el teclado, ni oye
+                   con un lector de pantalla. Si llega relleno, access-request-form.js contesta como si
+                   se hubiera enviado y no manda nada. No se envía nunca (no es un dato personal). -->
+              <div class="vc-trampa" aria-hidden="true">
+                <label for="sitio_web" data-i18n="contacto.form.trap">No rellenes este campo</label>
+                <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+              </div>
               <label class="consent vc-check"><input type="checkbox" name="acepta" required><span data-i18n="contacto.form.consent">Acepto que mis datos sean utilizados para enviarme el acceso y contactarme, según la <a href="../privacidad/index.html" target="_blank" rel="noopener" data-i18n="contacto.form.privacyLink">política de privacidad</a>. *</span></label>
               <!-- El envío lo hace assets/js/shared/access-request-form.js. Sin JavaScript el formulario
                    va por POST, no por GET: los datos nunca quedan en la dirección ni en el historial. -->
@@ -129,6 +136,6 @@
     </main>
 
     <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo-180.webp 1x, ../../assets/images/brand/vendingcom-logo-360.webp 2x, ../../assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.navigation">Navegación</strong><ul><li><a href="../../index.html" data-i18n="common.footer.home">Inicio</a></li><li><a href="../soluciones/index.html" data-i18n="common.footer.solutions">Soluciones</a></li><li><a href="../demo/index.html" data-i18n="common.footer.preview">Demostración</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF2 · Diseño profesional y responsivo</span></div></footer>
-    <script src="../../assets/js/shared/access-request-form.js?v=15" defer></script>
+    <script src="../../assets/js/shared/access-request-form.js?v=16" defer></script>
   </body>
 </html>

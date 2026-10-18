@@ -1,6 +1,7 @@
 # Hace cumplir el flujo documentado en docs/ARQUITECTURA.md:
 #   feature/<nombre>  ->  develop  ->  main
-# Un Pull Request hacia main solo puede venir de develop.
+# Un Pull Request hacia main solo puede venir de develop. Hacia develop también llegan los de
+# Dependabot (dependabot/…), que proponen versiones nuevas de las acciones y de npm.
 name: Flujo de ramas
 
 on:
@@ -27,8 +28,8 @@ jobs:
             exit 1
           fi
 
-          if [ "$DESTINO" = "develop" ] && [ "${ORIGEN#feature/}" = "$ORIGEN" ]; then
-            echo "::error::Un PR hacia 'develop' debe venir de una rama 'feature/*' (llego de '$ORIGEN')."
+          if [ "$DESTINO" = "develop" ] && [ "${ORIGEN#feature/}" = "$ORIGEN" ] && [ "${ORIGEN#dependabot/}" = "$ORIGEN" ]; then
+            echo "::error::Un PR hacia 'develop' debe venir de una rama 'feature/*' o de Dependabot (llego de '$ORIGEN')."
             exit 1
           fi
 

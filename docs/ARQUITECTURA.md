@@ -12,7 +12,8 @@ Web_-vendingcom/
 ├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
 ├── favicon.ico                   # Icono de la raíz (16, 32 y 48 px) para quien lo pide sin mirar el <link rel="icon">
 ├── site.webmanifest              # Instalable en el celular: nombre, colores e iconos (lo enlazan todas las páginas)
-├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 11 URL canónicas
+├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 12 URL canónicas, cada una con su <lastmod>
+├── .well-known/security.txt      # A quién avisar de un fallo de seguridad (RFC 9116); vence cada año
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
 │   │   └── index.html            # Catálogo de módulos y capacidades
@@ -104,21 +105,24 @@ Web_-vendingcom/
 │           ├── inventory.svg
 │           └── activity.svg
 ├── tools/
+│   ├── publicar.mjs              # Arma publico/, lo ÚNICO que publica Render: la web, sin el resto del repositorio
 │   ├── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
 │   ├── generar-css.mjs           # Regenera assets/css/sitio.css desde main.css y sus hojas (node tools/generar-css.mjs)
 │   ├── recortar-fuente.py        # Recorta la fuente a los caracteres del sitio (python3, con fontTools)
 │   ├── fuentes/
 │   │   └── inter-opsz14.woff2    # Origen del recorte: la Inter completa de Google Fonts (4.001) con opsz 14
-│   ├── servidor-local.py         # Sirve el sitio como Render (404 y caché); lo usan el CI y quien lo prueba en local
+│   ├── servidor-local.py         # Sirve el sitio como Render (404, POST vacío y todas las cabeceras de render.yaml); lo usan el CI y quien lo prueba en local
 │   ├── capturas.mjs              # CI: fotografía todas las páginas en 3 anchos y las compara con la rama base
 │   └── lighthouse.mjs            # CI: exige 100 en accesibilidad, buenas prácticas y SEO
-├── .github/workflows/
-│   ├── calidad.yml               # Pruebas, cobertura mínima y SonarQube Cloud
-│   ├── flujo-de-ramas.yml        # feature → develop → main
-│   └── visual.yml                # Capturas comparadas y Lighthouse en cada PR
+├── .github/
+│   ├── dependabot.yml            # Versiones nuevas de las acciones y de npm: un PR al mes hacia develop
+│   └── workflows/                # Acciones fijadas por commit, nunca por etiqueta
+│       ├── calidad.yml           # Pruebas, cobertura mínima y SonarQube Cloud
+│       ├── flujo-de-ramas.yml    # feature (o Dependabot) → develop → main
+│       └── visual.yml            # Capturas comparadas y Lighthouse en cada PR, sobre lo que se publica
 └── docs/
     ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
-    ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación): tokens y componentes
+    ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación y no se publica): tokens y componentes
     └── legacy/                   # Archivo inicial conservado por trazabilidad
 ```
 
@@ -351,11 +355,18 @@ Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `aparta
 - **Fuente recortada** (`tools/recortar-fuente.py`): Inter trae solo el ASCII, el español completo, la puntuación habitual y los símbolos del sitio que Inter tiene (151 caracteres; la Inter completa de Google Fonts tiene 2.849), sin cambiar la forma de ninguna letra: con el tamaño óptico de texto (opsz 14) la Inter completa es idéntica, letra por letra y en todos los pesos, a la que se servía. Conserva el eje de peso, las features que aplica el navegador y `tnum` (la única que pide el CSS). **Si el sitio escribe un carácter nuevo** que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade a `CARACTERES` en el script, se vuelve a recortar y se sube el `?v=` de la fuente (en `base.css` y en el `preload` de las páginas). Las flechas, ✓ ✗ y ⌘ ya son de Inter (antes, de la fuente del sistema, con otro grosor). Los que Inter no tiene (☎ ✉ ✨ 👍…) se dibujan con una fuente del sistema; la prueba los lista en `SIN_GLIFO`.
 - **Transición entre páginas** (`@view-transition` en `core/base.css`): al pasar de una página del sitio a otra, el navegador funde la vieja con la nueva (Chrome y Edge 126+, Safari 18.2+; los demás navegan como siempre) y la cabecera se queda quieta (`view-transition-name: cabecera`). Sin fundido con «reducir movimiento». Si una página en inglés se mostrara antes de su traducción, `lang-boot.js` se salta el fundido.
 - **Instalable** (`site.webmanifest`): Chrome y Android instalan el sitio con su nombre, el color de la noche y el icono del aplicativo (192 y 512 px). Lo comprueba `tests/sitio/manifest.test.js`.
-- **Revisión visual en cada PR** (`.github/workflows/visual.yml`): `tools/capturas.mjs` fotografía todas las páginas en 3 anchos con la rama base y con el PR, y las compara (sin animaciones ni WebGL; el suavizado de bordes no cuenta). Las diferencias solo se informan: el resumen del job dice qué cambia y el artefacto trae las diferencias en rojo. Si la herramienta no puede fotografiar o comparar una página, el job sí falla.
-- **Workflows sin inyección de scripts** (`tests/sitio/workflows.test.js`): ningún `${{ … }}` va pegado dentro de un `run:`. Los valores que elige quien abre el PR (como el nombre de su rama) llegan por `env:` y el script los lee como `"$VARIABLE"`; pegados, unas comillas o un `;` en el nombre se ejecutarían como comandos. `tools/lighthouse.mjs` sí falla si accesibilidad, buenas prácticas o SEO bajan de 100.
+- **Revisión visual en cada PR** (`.github/workflows/visual.yml`): `tools/capturas.mjs` fotografía todas las páginas que se publican (sin `docs/`) en 3 anchos con la rama base y con el PR, servidas como en Render, y las compara (sin animaciones ni WebGL; el suavizado de bordes no cuenta). Las diferencias solo se informan: el resumen del job dice qué cambia y el artefacto trae las diferencias en rojo. Si la herramienta no puede fotografiar o comparar una página, el job sí falla.
+- **Workflows sin inyección de scripts** (`tests/sitio/workflows.test.js`): ningún `${{ … }}` va pegado dentro de un `run:`. Los valores que elige quien abre el PR (como el nombre de su rama) llegan por `env:` y el script los lee como `"$VARIABLE"`; pegados, unas comillas o un `;` en el nombre se ejecutarían como comandos (la prueba corre el script del flujo de ramas con nombres así). Cada acción se fija por **commit**, con su versión en un comentario (`actions/checkout@3d3c42e… # v7.0.1`): una etiqueta como `v7` puede moverse a otro código, un commit no. Las versiones nuevas las propone **Dependabot** (`.github/dependabot.yml`): un PR al mes hacia `develop` para las acciones y otro para npm, solo con versiones de al menos 14 días. `tools/lighthouse.mjs` sí falla si accesibilidad, buenas prácticas o SEO bajan de 100.
 - **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
-- **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
+- **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. La descripción de cada página (la que Google muestra bajo el título) mide **110–160 caracteres**, en español y en inglés: más corta, Google la rellena con trozos de la página; más larga, la corta. Cada URL del sitemap lleva su `<lastmod>`: **al cambiar una página se pone la fecha de ese día**; la prueba la compara con el último commit que tocó el archivo. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
 - **Logo**: siempre `<picture>` con el WebP en tres densidades (`srcset` con `vendingcom-logo-180.webp 1x`, `-360.webp 2x` y `vendingcom-logo.webp 3x`: cada pantalla baja el que necesita) y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png`, el icono de iPhone, `apple-touch-icon.png`, y `/favicon.ico` responde en la raíz. Lo comprueba `tests/sitio/logo.test.js`.
+
+## Qué se publica y con qué cabeceras
+
+- **Solo la web** (`tools/publicar.mjs`): Render ejecuta `node tools/publicar.mjs` (Build Command) y publica la carpeta `publico/` (Publish Directory), que lleva las páginas, `assets/`, y lo que piden el navegador y los buscadores en la raíz (404, favicon, robots, sitemap, manifiesto y `.well-known/`). Antes publicaba el repositorio entero: cualquiera podía abrir `/package.json`, `/tests/…`, `/tools/…`, `/.github/…` o `/node_modules/…`. **Si una página nueva necesita un archivo de otra carpeta**, se añade a `PUBLICADOS`: `tests/tools/publicar.test.js` arma la carpeta y comprueba que ninguna página, hoja, módulo, icono del manifiesto ni URL del sitemap pide algo que se haya quedado fuera.
+- **Cabeceras** (`render.yaml`, copiadas en el panel de Render): además de la caché, la CSP sin nada en línea, `X-Frame-Options`, `nosniff` y `Referrer-Policy`, **`Permissions-Policy`** apaga cámara, micrófono, ubicación, pagos y USB (el sitio no los usa: tampoco un script que se colara), **`Cross-Origin-Opener-Policy: same-origin`** aísla la ventana, y el manifiesto sale como `application/manifest+json`. `tools/servidor-local.py` sirve el sitio con **todas** esas cabeceras, así que en el CI Chrome aplica la misma CSP que en producción: si bloqueara algo, lo diría en la consola y Lighthouse fallaría. Lo comprueban `tests/sitio/seguridad.test.js` y `tests/tools/servidor-local.test.js`.
+- **security.txt** (`.well-known/security.txt`, RFC 9116): a quién avisar de un fallo de seguridad. Vence a los 12 meses: **cuando la prueba avise, se renueva `Expires`**.
+- **HTML y CSS válidos** (`tests/sitio/validez.test.js`, en `npm test`): `html-validate` revisa cada página con las reglas del estándar y las de accesibilidad, y `css-tree` compara cada declaración de cada hoja con la gramática de su propiedad (una propiedad mal escrita o un valor que no le corresponde, que el navegador ignoraría en silencio). Vale también para los módulos de los compañeros.
 
 ## Privacidad y datos estructurados
 
@@ -393,7 +404,7 @@ El sitio se lee en español o en inglés con el selector **ES | EN** de la cabec
 - **Sin parpadeo:** al cargar en inglés el contenido espera oculto (`html.i18n-pending body { visibility: hidden }`, en `core/base.css`) hasta que el motor aplica la traducción; se muestra cuando ya corrieron los scripts de página con `defer`. Si algo falla, a los 700 ms se muestra igual (en español, con `<html lang="es">` para que el lector de pantalla no lo lea con voz inglesa): nunca queda en blanco. Si `i18n.js` no llega a correr (no cargó o lo bloquearon), al terminar la carga la página se muestra ya en español y el selector se oculta (no haría nada); el selector sí ocupa su sitio desde la primera pintura, para que la navegación no salte cuando el motor llega tarde.
 - **Persistencia:** la elección se guarda en `localStorage` (`vendingcom_landing_lang`) y vale para todas las páginas, al recargar y en las demás pestañas abiertas.
 - **Fundido:** el cambio usa `document.startViewTransition` si el navegador lo tiene; si no, o si la persona pide menos movimiento (`prefers-reduced-motion`), el cambio es directo y la pastilla no se desliza.
-- **CSP:** todo son scripts propios (`script-src 'self'`), sin código en línea ni `onclick`: el motor engancha los clics.
+- **CSP:** todo son scripts propios (`script-src 'self'`), sin código en línea ni `onclick`: el motor engancha los clics. Tampoco hay estilos en línea (`style-src 'self'`, sin `'unsafe-inline'`): ni `style="…"` en el HTML ni en el que arman los scripts, que cambian estilos con `element.style` (la CSP lo permite).
 
 ### Cómo se marca un texto
 
@@ -547,7 +558,9 @@ Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `corre
 
 **Formularios sin datos en la dirección** (`tests/sitio/formularios.test.js`): un formulario por GET pone lo escrito en la URL (historial y registros del servidor), y Render contesta a un POST con una página vacía. Por eso el de Contacto va por POST (sin JavaScript no puede enviarse, y un `<noscript>` lo dice); los de la demostración (Clientes, Roles, Nueva máquina, Rutas, muestrario) no llevan `name` en sus campos: el navegador valida igual y la confirmación se ve, pero lo escrito no sale de la página; y el buscador de Máquinas sí va por GET (`role="search"`), porque buscar un código no es un dato personal.
 
-**Diálogos accesibles:** las ventanas que un script abre (Rutas, la ficha de Clientes, la carga del login en Acceso) llevan `aria-modal="true"` y, mientras están abiertas, dejan **inerte** el resto de la página (atributo `inert`): ni el Tab ni el lector de pantalla salen de ellas; al cerrarlas el foco vuelve a donde estaba. Las réplicas estáticas de un formulario modal (`clientes/cliente.html`, `demo/nueva-maquina.html`) son contenido normal (`role="region"`), no diálogos.
+**Diálogos accesibles:** las ventanas que un script abre (Rutas, la ficha de Clientes, la carga del login en Acceso) llevan `aria-modal="true"` y, mientras están abiertas, dejan **inerte** el resto de la página (atributo `inert`): ni el Tab ni el lector de pantalla salen de ellas; al cerrarlas el foco vuelve a donde estaba. Las réplicas estáticas de un formulario modal (`clientes/cliente.html`, `demo/nueva-maquina.html`) son contenido normal: un `<section>` con su título (`aria-labelledby`), no diálogos.
+
+**Trampa para robots** en Contacto: un campo (`.vc-trampa`) que una persona no ve, no alcanza con el teclado (`tabindex="-1"`) ni oye con un lector de pantalla (`aria-hidden`). Un robot que rellena todo lo rellena: entonces el formulario contesta «enviado» y no manda nada. No sustituye al límite del auth-service (por correo y por conexión), lo complementa, y no es un dato personal: nunca se envía.
 
 **Requisito de despliegue:** el origen donde se publique este sitio debe estar en la variable `CORS_ALLOWED_ORIGINS` del auth-service. Sin eso el navegador bloquea el envío, aunque el formulario esté bien.
 
