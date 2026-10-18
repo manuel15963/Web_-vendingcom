@@ -1,6 +1,6 @@
 /* Apoyo de las pruebas del sitio publicado: lee las páginas HTML, el CSS y los módulos JS del
    repositorio (lo mismo que sirve Render) y resuelve sus referencias a archivos locales. */
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, resolve } from 'node:path';
@@ -11,7 +11,8 @@ export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** Dirección pública del sitio (Render). Si cambia, cambia aquí y en canonical / og:url / sitemap. */
 export const BASE = 'https://web-vendingcom.onrender.com';
 
-const FUERA = new Set(['node_modules', 'coverage', 'tests', 'tools', '.git', '.github']);
+// publico/ es la copia que arma tools/publicar.mjs: sus páginas ya se revisan en el original.
+const FUERA = new Set(['node_modules', 'coverage', 'tests', 'tools', '.git', '.github', 'publico']);
 
 /**
  * Rutas (relativas a la raíz, con «/») de los archivos con esa extensión, sin carpetas de apoyo.
@@ -94,6 +95,26 @@ export function importsJs(ruta, raiz = RAIZ) {
 
 export const relativa = (ruta) => relative(RAIZ, ruta);
 
+/** Las cabeceras de render.yaml, en su orden: [{ ruta: '/assets/js/*', nombre, valor }]. */
+export function cabecerasDeRender(raiz = RAIZ) {
+  return [...leer('render.yaml', raiz).matchAll(/- path: (\S+)\n\s+name: (\S+)\n\s+value: (.+)/g)].map(([, ruta, nombre, valor]) => ({
+    ruta,
+    nombre,
+    valor: valor.trim().replace(/^"(.*)"$/, '$1'),
+  }));
+}
+
+/**
+ * La cabecera que Render manda para una ruta: la primera regla de render.yaml con ese nombre que
+ * coincide («/assets/js/*» vale para lo que empieza así; sin *, solo para esa ruta). null si no hay.
+ */
+export function cabeceraPara(camino, nombre, raiz = RAIZ) {
+  const regla = cabecerasDeRender(raiz).find(
+    (r) => r.nombre.toLowerCase() === nombre.toLowerCase() && (r.ruta.endsWith('*') ? camino.startsWith(r.ruta.slice(0, -1)) : camino === r.ruta),
+  );
+  return regla?.valor ?? null;
+}
+
 /**
  * El árbol de origin/main (lo publicado) extraído en una carpeta temporal, para comparar con lo
  * que se está cambiando. null si no hay git o no se conoce origin/main (el CI baja toda la
@@ -108,6 +129,20 @@ export function arbolDeMain() {
   const destino = mkdtempSync(join(tmpdir(), 'vc-main-'));
   execSync(`git archive origin/main | tar -x -C "${destino}"`, { cwd: RAIZ, stdio: ['ignore', 'ignore', 'inherit'] });
   return destino;
+}
+
+/**
+ * El día (AAAA-MM-DD) del último commit que cambió un archivo, sin contar merges. null si no hay
+ * git o la historia está recortada (un clon superficial no sabe cuándo cambió de verdad).
+ */
+export function fechaDelUltimoCambio(ruta) {
+  try {
+    const git = (...args) => execFileSync('git', args, { cwd: RAIZ, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (git('rev-parse', '--is-shallow-repository') !== 'false') return null;
+    return git('log', '-1', '--no-merges', '--format=%cs', '--', ruta) || null;
+  } catch {
+    return null;
+  }
 }
 
 /** El diccionario inglés que arma una página con sus <script src="…/i18n/en/*.js">. */

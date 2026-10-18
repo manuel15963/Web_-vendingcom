@@ -2,11 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#030914">
-    <meta name="description" content="Formulario demostrativo de registro de máquinas de VENDINGCOM." data-i18n-attr="content:nuevaMaquina.meta.description">
+    <meta name="description" content="Formulario de VENDINGCOM para registrar o editar una máquina expendedora: cliente, ubicación y tipo; el código y el QR se generan solos. Con datos de prueba." data-i18n-attr="content:nuevaMaquina.meta.description">
     <title data-i18n="nuevaMaquina.meta.title">Nueva máquina · Demostración | VENDINGCOM</title>
     <link rel="canonical" href="https://web-vendingcom.onrender.com/pages/demo/nueva-maquina.html">
     <!-- Vista previa al compartir (WhatsApp, LinkedIn, X…): Open Graph y tarjeta grande. -->
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_PE">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Nueva máquina · Demostración | VENDINGCOM" data-i18n-attr="content:nuevaMaquina.meta.title">
-    <meta property="og:description" content="Formulario demostrativo de registro de máquinas de VENDINGCOM." data-i18n-attr="content:nuevaMaquina.meta.description">
+    <meta property="og:description" content="Formulario de VENDINGCOM para registrar o editar una máquina expendedora: cliente, ubicación y tipo; el código y el QR se generan solos. Con datos de prueba." data-i18n-attr="content:nuevaMaquina.meta.description">
     <meta property="og:url" content="https://web-vendingcom.onrender.com/pages/demo/nueva-maquina.html">
     <meta property="og:image" content="https://web-vendingcom.onrender.com/assets/images/og/vendingcom-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -55,9 +55,9 @@
     <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
     <link rel="manifest" href="../../site.webmanifest">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/sitio.css?v=3">
+    <link rel="stylesheet" href="../../assets/css/sitio.css?v=4">
     <script src="../../assets/i18n/en/common.js?v=18" defer></script>
-    <script src="../../assets/i18n/en/nueva-maquina.js?v=15" defer></script>
+    <script src="../../assets/i18n/en/nueva-maquina.js?v=16" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -101,7 +101,7 @@
             </div>
             <div class="vc-modal-backdrop"></div>
 
-            <div class="vc-machine-modal" role="region" aria-labelledby="modal-title">
+            <section class="vc-machine-modal" aria-labelledby="modal-title">
               <div class="vc-modal-top"><h2 id="modal-title"><span data-modo="crear" data-i18n="nuevaMaquina.modal.title">Nueva máquina</span><span data-modo="editar" data-i18n="nuevaMaquina.modal.editTitle" hidden>Editar máquina</span> <span class="vc-modal-code" id="codigoEnEdicion" hidden></span></h2><a href="maquinas.html" aria-label="Cerrar formulario" data-i18n-attr="aria-label:common.demo.closeForm">✕</a></div>
               <form action="#registro-confirmado" method="get" data-volver="maquinas.html">
                 <div class="vc-modal-body">
@@ -127,7 +127,7 @@
                 </div>
                 <div class="vc-modal-footer"><button type="submit"><span data-modo="crear" data-i18n="nuevaMaquina.modal.submit">Crear máquina</span><span data-modo="editar" data-i18n="nuevaMaquina.modal.save" hidden>Guardar cambios</span></button></div>
               </form>
-            </div>
+            </section>
           </section>
         </div>
       </div>

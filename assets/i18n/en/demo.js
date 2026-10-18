@@ -2,7 +2,7 @@
    los mismos textos que el aplicativo en inglés (features/dashboard). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'demo.meta.title': 'Demo | VENDINGCOM',
-  'demo.meta.description': 'Visual demo of the VENDINGCOM dashboard with sample data.',
+  'demo.meta.description': 'Demo of the VENDINGCOM dashboard with sample data: monthly performance, recent activity and the machine, customer, role and route mockups.',
 
   'demo.context.title': 'Main dashboard',
   'demo.context.text': 'This mockup recreates the real VENDINGCOM dashboard: top bar, side menu, metrics and activity. Its metrics count the machines, customers and routes of this same demo.',

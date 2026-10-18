@@ -208,3 +208,14 @@
     background-position: 0 0, 0% 0;
   }
 }
+
+/* Campo trampa de un formulario (solo lo rellena un robot): fuera de la vista. No con display:none
+   ni hidden, que muchos robots se saltan; aria-hidden y tabindex="-1" lo esconden del lector de
+   pantalla y del teclado. */
+.vc-trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -2,7 +2,7 @@
    assets/js/shared/access-request-form.js (claves contacto.send.*). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'contacto.meta.title': 'Contact | VENDINGCOM',
-  'contacto.meta.description': 'VENDINGCOM project contact form.',
+  'contacto.meta.description': 'Request the VENDINGCOM demo with your name and email and get the link instantly. Try the app and, if you like it, sign up from inside.',
 
   'contacto.hero.eyebrow': "Let's talk about the project",
   'contacto.hero.title': 'Discover a clearer way to manage vending.',
@@ -26,6 +26,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'contacto.form.phoneHint': "Optional. Only if you'd rather we message you on WhatsApp.",
   'contacto.form.message': 'What would you like to see?',
   'contacto.form.messagePlaceholder': 'Optional. For example: I have 12 snack machines and want to keep track of collections.',
+  'contacto.form.trap': 'Leave this field empty',
   'contacto.form.consent': ['I agree to my details being used to send me access and to contact me, under the ', '. *'],
   'contacto.form.privacyLink': 'privacy policy',
   'contacto.form.submit': 'Send me demo access',

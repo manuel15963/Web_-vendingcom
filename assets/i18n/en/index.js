@@ -1,7 +1,7 @@
 /* Diccionario inglés de la página de inicio (index.html). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'index.meta.title': 'VENDINGCOM | Smart vending machine management',
-  'index.meta.description': 'Interactive web system to manage vending machines, inventory, routes and collections.',
+  'index.meta.description': 'Web system to manage vending machines: inventory, field routes and visits, collections and reports in one place. Try it with the demo.',
   'index.meta.ogTitle': 'VENDINGCOM | Smart vending management',
   'index.meta.ogDescription': 'Bring machines, inventory, routes and collections together on a single platform.',
 

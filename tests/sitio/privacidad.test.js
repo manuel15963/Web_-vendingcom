@@ -29,7 +29,9 @@ describe('política de privacidad', () => {
 
   it('nombra cada dato que envía el formulario de Contacto', () => {
     // Si el formulario pide un dato nuevo, primero va a la política (apartado 2) y luego aquí.
+    // La trampa para robots (.vc-trampa) no se envía nunca: no es un dato.
     const campos = [...documento('pages/contacto/index.html').querySelectorAll('form [name]')]
+      .filter((campo) => !campo.closest('.vc-trampa'))
       .map((campo) => campo.getAttribute('name'))
       .sort();
     expect(campos).toEqual(['acepta', 'correo', 'mensaje', 'nombre', 'telefono']);

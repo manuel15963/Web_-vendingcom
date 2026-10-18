@@ -3,7 +3,7 @@
    customer-form-modal del aplicativo). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'clientes.list.meta.title': 'Customers · Demo | VENDINGCOM',
-  'clientes.list.meta.description': "VENDINGCOM demo customer list: search, filter, sort and open each customer's profile.",
+  'clientes.list.meta.description': "VENDINGCOM demo customer list: search, filter, sort and open each customer's profile, with sample data that never leaves your browser.",
   'clientes.list.ribbon': 'Sample data · Not connected to production · No action saves changes',
   'clientes.list.title': 'Customers',
   'clientes.list.context': "In VENDINGCOM the customer directory brings together the companies, institutions and individuals you serve. This mockup lets you search, filter, sort and open each customer's profile on test data.",
@@ -51,7 +51,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
 
 
   'clientes.meta.title': 'New customer · Demo | VENDINGCOM',
-  'clientes.meta.description': 'Demo customer registration form for VENDINGCOM.',
+  'clientes.meta.description': 'VENDINGCOM form to register a customer (company, institution or person) with its legal name, email and phone. It is a mockup: it stores no data.',
 
   'clientes.ribbon': "This form only runs HTML validation · It doesn't create customers or save any data",
 

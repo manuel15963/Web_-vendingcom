@@ -2,11 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#030914">
-    <meta name="description" content="Demostración del módulo de gestión y estado de máquinas de VENDINGCOM." data-i18n-attr="content:maquinas.meta.description">
+    <meta name="description" content="Maqueta del módulo de máquinas de VENDINGCOM: busca, filtra por estado, abre la ficha de cada máquina expendedora y regístrala o edítala con datos de prueba." data-i18n-attr="content:maquinas.meta.description">
     <title data-i18n="maquinas.meta.title">Máquinas · Demostración | VENDINGCOM</title>
     <link rel="canonical" href="https://web-vendingcom.onrender.com/pages/demo/maquinas.html">
     <!-- Vista previa al compartir (WhatsApp, LinkedIn, X…): Open Graph y tarjeta grande. -->
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_PE">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Máquinas · Demostración | VENDINGCOM" data-i18n-attr="content:maquinas.meta.title">
-    <meta property="og:description" content="Demostración del módulo de gestión y estado de máquinas de VENDINGCOM." data-i18n-attr="content:maquinas.meta.description">
+    <meta property="og:description" content="Maqueta del módulo de máquinas de VENDINGCOM: busca, filtra por estado, abre la ficha de cada máquina expendedora y regístrala o edítala con datos de prueba." data-i18n-attr="content:maquinas.meta.description">
     <meta property="og:url" content="https://web-vendingcom.onrender.com/pages/demo/maquinas.html">
     <meta property="og:image" content="https://web-vendingcom.onrender.com/assets/images/og/vendingcom-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -55,9 +55,9 @@
     <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
     <link rel="manifest" href="../../site.webmanifest">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/sitio.css?v=3">
+    <link rel="stylesheet" href="../../assets/css/sitio.css?v=4">
     <script src="../../assets/i18n/en/common.js?v=18" defer></script>
-    <script src="../../assets/i18n/en/maquinas.js?v=15" defer></script>
+    <script src="../../assets/i18n/en/maquinas.js?v=16" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -122,7 +122,7 @@
 
                 <p class="vc-list-notice" id="avisoMaquinas" role="status"></p>
 
-                <div class="vc-machine-cards" aria-label="Máquinas de demostración" data-i18n-attr="aria-label:maquinas.cards.aria">
+                <div class="vc-machine-cards" role="group" aria-label="Máquinas de demostración" data-i18n-attr="aria-label:maquinas.cards.aria">
                   <article class="vc-machine-card">
                     <span class="vc-avatar">SM</span>
                     <div class="vc-machine-info"><strong>Snack Master 3000</strong><div><small>VEND-000001 · Snacks</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill high" data-i18n="maquinas.card.m1Fill">82% llena</span></div></div>
@@ -130,12 +130,12 @@
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">CV</span>
-                    <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small data-i18n="maquinas.card.m2Subtitle">VEND-000008 · Combinada</small><span class="vc-status" data-i18n="maquinas.status.maintenance">En mantenimiento</span><span class="vc-fill low" data-i18n="maquinas.card.m2Fill">31% llena · 2 agotadas</span><span class="vc-maint-alert overdue" title="Mantenimiento vencido" aria-label="Mantenimiento vencido" data-i18n-attr="title:maquinas.card.maintOverdue; aria-label:maquinas.card.maintOverdue">!</span></div></div>
+                    <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small data-i18n="maquinas.card.m2Subtitle">VEND-000008 · Combinada</small><span class="vc-status" data-i18n="maquinas.status.maintenance">En mantenimiento</span><span class="vc-fill low" data-i18n="maquinas.card.m2Fill">31% llena · 2 agotadas</span><span role="img" class="vc-maint-alert overdue" title="Mantenimiento vencido" aria-label="Mantenimiento vencido" data-i18n-attr="title:maquinas.card.maintOverdue; aria-label:maquinas.card.maintOverdue">!</span></div></div>
                     <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">FS</span>
-                    <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small data-i18n="maquinas.card.m3Subtitle">VEND-000014 · Bebidas frías</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill mid" data-i18n="maquinas.card.m3Fill">68% llena</span><span class="vc-maint-alert soon" title="Mantenimiento próximo" aria-label="Mantenimiento próximo" data-i18n-attr="title:maquinas.card.maintSoon; aria-label:maquinas.card.maintSoon">◷</span></div></div>
+                    <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small data-i18n="maquinas.card.m3Subtitle">VEND-000014 · Bebidas frías</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill mid" data-i18n="maquinas.card.m3Fill">68% llena</span><span role="img" class="vc-maint-alert soon" title="Mantenimiento próximo" aria-label="Mantenimiento próximo" data-i18n-attr="title:maquinas.card.maintSoon; aria-label:maquinas.card.maintSoon">◷</span></div></div>
                     <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">

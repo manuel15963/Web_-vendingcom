@@ -1,16 +1,19 @@
-# Blueprint de Render para la landing estática — cabeceras de seguridad (VC-08/VC-09).
-# Define cabeceras de RESPUESTA que un <meta> no puede entregar:
-#   · X-Frame-Options + CSP frame-ancestors  -> anti-clickjacking (VC-09)
-#   · CSP como cabecera real (más fuerte que el <meta>, que se mantiene como respaldo)
-# Si el Static Site se creó desde el dashboard, copia estas cabeceras en
-# Render > (el sitio) > Settings > Headers. El <meta> del index.html sigue vigente
-# para cualquier host que no aplique estas cabeceras.
+# Blueprint de Render para la landing estática — qué se publica y con qué cabeceras.
+# El sitio de verdad (web-vendingcom) se creó desde el panel, que NO lee este archivo: lo que se
+# cambie aquí hay que copiarlo a mano en Render > (el sitio) > Settings (Build Command y Publish
+# Directory) y > Headers. tools/servidor-local.py sirve el sitio con estas mismas cabeceras.
+#   · Se publica solo la web: tools/publicar.mjs la copia a publico/ (sin package.json, tests,
+#     tools, .github ni node_modules, que antes cualquiera podía abrir).
+#   · Cabeceras de RESPUESTA que un <meta> no puede entregar: X-Frame-Options + CSP
+#     frame-ancestors (anti-clickjacking, VC-09), la CSP como cabecera real (el <meta> de cada
+#     página la repite, sin frame-ancestors, para cualquier host que no la mande), qué permisos
+#     del navegador no usa el sitio y el aislamiento de la ventana.
 services:
   - type: web
     name: vendingcom-landing
     runtime: static
-    buildCommand: ""
-    staticPublishPath: .
+    buildCommand: node tools/publicar.mjs
+    staticPublishPath: publico
     headers:
       - path: /*
         name: X-Frame-Options
@@ -44,6 +47,22 @@ services:
       - path: /assets/images/*
         name: Cache-Control
         value: public, max-age=86400, stale-while-revalidate=604800
+      # Sin 'unsafe-inline' en ningún sitio: ni scripts ni estilos dentro del HTML (ni style="…").
+      # Los scripts cambian estilos con element.style, que la CSP permite. Lo vigila
+      # tests/sitio/seguridad.test.js, y Lighthouse en el CI falla si la CSP bloquea algo.
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+      # Permisos del navegador que el sitio no usa: apagados también para cualquier script que se
+      # colara (ni cámara, ni micrófono, ni ubicación, ni pagos, ni USB).
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+      # Una ventana que abra el sitio (o que lo abra a él) no puede tocar la suya.
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      # Render manda el manifiesto como binary/octet-stream; este es su tipo.
+      - path: /site.webmanifest
+        name: Content-Type
+        value: application/manifest+json

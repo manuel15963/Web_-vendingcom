@@ -3,7 +3,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'nuevaMaquina.header.back': 'Back to machines',
 
   'nuevaMaquina.meta.title': 'New machine · Demo | VENDINGCOM',
-  'nuevaMaquina.meta.description': 'Demo machine registration form for VENDINGCOM.',
+  'nuevaMaquina.meta.description': 'VENDINGCOM form to add or edit a vending machine: customer, location and type; the code and QR are generated automatically. With sample data.',
 
   'nuevaMaquina.ribbon': 'Sample data · What you register only lives in this tab and disappears when you close it',
 
