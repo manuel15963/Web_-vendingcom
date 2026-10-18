@@ -100,5 +100,7 @@ class Servidor(http.server.ThreadingHTTPServer):
 
 
 if __name__ == '__main__':
+    # El puerto se abre ANTES del aviso: quien espera «Sirviendo» (las pruebas) ya puede conectarse.
+    servidor = Servidor(('127.0.0.1', PUERTO), Manejador)
     print(f'Sirviendo {RAIZ} en http://127.0.0.1:{PUERTO}/', flush=True)
-    Servidor(('127.0.0.1', PUERTO), Manejador).serve_forever()
+    servidor.serve_forever()
