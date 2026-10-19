@@ -62,7 +62,7 @@ Todas las páginas se leen en español o en inglés con el selector **ES | EN** 
 
 ## Flujo de ramas
 
-`feature/<nombre>` → (PR) → `develop` → (PR) → `main`. Ningún cambio entra directo a `main`; el detalle y las reglas están en `docs/ARQUITECTURA.md`.
+`feature/<nombre>` → (PR) → `develop` → (PR) → `main`. Ningún cambio entra directo a `main`; el detalle y las reglas están en `docs/ARQUITECTURA.md`. Para mergear deben estar en verde «Pruebas, cobertura y SonarQube Cloud», «Cambios del sitio» y «Lighthouse». Un push a tu rama no dispara el CI (lo hace su PR); para probarla antes: *Actions › Calidad › Run workflow*.
 
 ## Ejecución local
 
@@ -75,11 +75,13 @@ Arma la carpeta que publica Render (solo la web) y la sirve en http://127.0.0.1:
 
 ## Revisión en cada Pull Request
 
-Además de las pruebas (`npm test`), cada PR hacia develop o main pasa por `.github/workflows/visual.yml`:
+Además de las pruebas (`npm test`), cada PR hacia develop o main que cambia el sitio pasa por `.github/workflows/visual.yml` (si no lo cambia, como una subida de dependencias, se salta):
 - **Capturas comparadas:** Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base y con el PR, y las compara píxel a píxel. El resumen del job dice qué cambia y el artefacto `capturas` trae las imágenes con las diferencias en rojo: un CSS que se filtra a otras páginas se ve antes de mergear.
 - **Lighthouse:** accesibilidad, buenas prácticas y SEO deben seguir en 100.
 
 Las pruebas incluyen la validez del HTML (`html-validate`) y del CSS (`css-tree`), la CSP sin nada en línea y que lo publicado no pida nada que se haya quedado fuera. Dependabot propone una vez al mes las versiones nuevas de las acciones y de npm (PR hacia `develop`).
+
+**Producción:** `.github/workflows/produccion.yml` comprueba el sitio en vivo tras cada push a `main` y cada lunes: archivos idénticos al repositorio, las cabeceras de `render.yaml`, lo de desarrollo en 404 y `security.txt` vigente. En local: `node tools/vigilar-produccion.mjs`.
 
 En local: `node tools/capturas.mjs --antes <url de la versión anterior> --despues <url de la nueva>` y `node tools/lighthouse.mjs --url http://127.0.0.1:8790`.
 

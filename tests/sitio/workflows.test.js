@@ -1,11 +1,15 @@
-/* Seguridad de los workflows de GitHub Actions:
+/* Seguridad y gasto de los workflows de GitHub Actions:
    · Ninguna expresión ${{ … }} se pega dentro de un script (run:). GitHub sustituye la expresión
      ANTES de que Bash lea el script, así que un valor que elige quien abre el PR (el nombre de su
      rama, el título…) con comillas o «;» se ejecutaría como comando (inyección de scripts). Los
      valores van por env: y el script usa "$VARIABLE".
    · Cada acción de terceros se fija por commit (40 caracteres), no por etiqueta: una etiqueta
      (v7) puede moverse a otro código; un commit no. Dependabot propone las versiones nuevas.
-   · El flujo de ramas deja entrar lo que debe (y Dependabot hacia develop) y nada más. */
+   · El flujo de ramas (un paso de Calidad) deja entrar lo que debe (y Dependabot hacia develop) y
+     nada más.
+   · Cada job tiene un tiempo máximo (sin él, uno colgado gastaría hasta 6 horas de minutos), y
+     Calidad no repite el mismo commit en cada rama: corre en los PR, en main y a mano.
+   · Una sola versión de Node: la de .node-version, que usan los workflows y Render. */
 import { describe, expect, it } from 'vitest';
 import { RAIZ, leer } from './apoyo-sitio.js';
 import { spawnSync } from 'node:child_process';
@@ -47,6 +51,30 @@ export function accionesSinFijar(texto, archivo = '') {
     .map(({ linea, i }) => `${archivo}:${i + 1} ${linea.trim()}`);
 }
 
+/** Los jobs de un workflow: { nombre: texto de su bloque }. */
+export function jobsDe(texto) {
+  const jobs = {};
+  let actual = null;
+  for (const linea of texto.slice(texto.search(/^jobs:\s*$/m)).split('\n').slice(1)) {
+    const inicio = /^ {2}([\w-]+):\s*$/.exec(linea);
+    if (inicio) {
+      actual = inicio[1];
+      jobs[actual] = '';
+    } else if (/^\S/.test(linea)) {
+      actual = null;
+    } else if (actual) {
+      jobs[actual] += `${linea}\n`;
+    }
+  }
+  return jobs;
+}
+
+/** Las ramas de un disparador (on: push / pull_request), o null si no está. */
+function ramasDe(texto, evento) {
+  const bloque = new RegExp(`^ {2}${evento}:\\s*\\n {4}branches: \\[([^\\]]*)\\]`, 'm').exec(texto);
+  return bloque ? bloque[1].split(',').map((r) => r.trim().replace(/^'|'$/g, '')) : null;
+}
+
 /** El script (bloque run: |) de un paso de un workflow, por el nombre del paso. */
 function scriptDelPaso(texto, nombre) {
   const lineas = texto.split('\n');
@@ -63,7 +91,7 @@ function scriptDelPaso(texto, nombre) {
 
 describe('workflows sin inyección de scripts', () => {
   it('hay workflows que revisar', () => {
-    expect(WORKFLOWS).toEqual(expect.arrayContaining(['calidad.yml', 'flujo-de-ramas.yml', 'visual.yml']));
+    expect(WORKFLOWS).toEqual(expect.arrayContaining(['calidad.yml', 'produccion.yml', 'visual.yml']));
   });
 
   it.each(WORKFLOWS)('%s: ningún ${{ }} dentro de un run (van por env:)', (nombre) => {
@@ -118,7 +146,7 @@ describe('acciones fijadas por commit', () => {
 });
 
 describe('flujo de ramas', () => {
-  const script = scriptDelPaso(leer(`${CARPETA}/flujo-de-ramas.yml`), 'Comprobar que el PR respeta el flujo');
+  const script = scriptDelPaso(leer(`${CARPETA}/calidad.yml`), 'Comprobar que el PR respeta el flujo');
   // Corre fuera del repositorio: si un cambio lo rompiera, lo que creara no ensucia el proyecto.
   const flujo = (ORIGEN, DESTINO, cwd = tmpdir()) => spawnSync('bash', ['-c', script], { cwd, env: { ...process.env, ORIGEN, DESTINO }, encoding: 'utf8' }).status;
 
@@ -152,5 +180,66 @@ describe('flujo de ramas', () => {
     } finally {
       rmSync(carpeta, { recursive: true, force: true });
     }
+  });
+});
+
+describe('tiempo máximo, disparadores y Node', () => {
+  it.each(WORKFLOWS)('%s: cada job tiene un tiempo máximo de 30 minutos o menos', (nombre) => {
+    const jobs = jobsDe(leer(`${CARPETA}/${nombre}`));
+    expect(Object.keys(jobs).length).toBeGreaterThan(0);
+    for (const [job, bloque] of Object.entries(jobs)) {
+      const minutos = Number(/^ {4}timeout-minutes: (\d+)$/m.exec(bloque)?.[1]);
+      expect(minutos, `${nombre} › ${job}`).toBeGreaterThan(0);
+      expect(minutos, `${nombre} › ${job}`).toBeLessThanOrEqual(30);
+    }
+  });
+
+  it('la comprobación de jobs encuentra cada job y su bloque', () => {
+    const jobs = jobsDe('on:\n  push:\njobs:\n  uno:\n    timeout-minutes: 5\n  dos-b:\n    runs-on: x\nenv:\n  A: 1\n');
+    expect(Object.keys(jobs)).toEqual(['uno', 'dos-b']);
+    expect(jobs.uno).toContain('timeout-minutes: 5');
+    expect(jobs['dos-b']).not.toContain('A: 1');
+  });
+
+  it('Calidad: en los PR, en main y a mano; no en cada push a develop o a una feature', () => {
+    const calidad = leer(`${CARPETA}/calidad.yml`);
+    expect(ramasDe(calidad, 'pull_request')).toEqual(['main', 'develop']);
+    expect(ramasDe(calidad, 'push')).toEqual(['main']);
+    expect(calidad).toMatch(/^ {2}workflow_dispatch:\s*$/m);
+    expect(calidad).toMatch(/- name: Comprobar que el PR respeta el flujo\n\s+if: github\.event_name == 'pull_request'/);
+  });
+
+  it('Revisión visual: primero mira si el PR cambia el sitio; las capturas, solo hacia develop', () => {
+    const jobs = jobsDe(leer(`${CARPETA}/visual.yml`));
+    expect(Object.keys(jobs)).toEqual(['cambios', 'capturas', 'lighthouse']);
+    expect(jobs.cambios).toContain('node tools/cambios-del-sitio.mjs "$BASE" "$HEAD"');
+    expect(jobs.capturas).toMatch(/needs: cambios\n\s+if: needs\.cambios\.outputs\.sitio == 'true' && github\.base_ref == 'develop'/);
+    expect(jobs.lighthouse).toMatch(/needs: cambios\n\s+if: needs\.cambios\.outputs\.sitio == 'true'\n/);
+  });
+
+  it('Producción: tras cada push a main, cada semana y a mano', () => {
+    const produccion = leer(`${CARPETA}/produccion.yml`);
+    expect(ramasDe(produccion, 'push')).toEqual(['main']);
+    expect(produccion).toMatch(/^ {2}schedule:\n {4}- cron: '[^']+'$/m);
+    expect(produccion).toMatch(/^ {2}workflow_dispatch:\s*$/m);
+    expect(produccion).toContain('node tools/vigilar-produccion.mjs --esperar "$ESPERAR"');
+  });
+
+  it.each(WORKFLOWS)('%s: Node sale de .node-version (la misma versión que Render)', (nombre) => {
+    const texto = leer(`${CARPETA}/${nombre}`);
+    expect(texto).not.toMatch(/node-version:/);
+    const preparar = texto.match(/uses: actions\/setup-node@/g) ?? [];
+    expect(texto.match(/node-version-file: \.node-version$/gm) ?? []).toHaveLength(preparar.length);
+  });
+
+  it('.node-version es una versión que permite engines de package.json', () => {
+    const mayor = Number(leer('.node-version').trim());
+    expect(Number.isInteger(mayor)).toBe(true);
+    const permitidas = JSON.parse(leer('package.json')).engines.node.split('||').map((r) => r.trim());
+    const cabe = permitidas.some((r) => {
+      const [, signo, version] = /^(\^|>=)(\d+)/.exec(r);
+      return signo === '^' ? Number(version) === mayor : mayor >= Number(version);
+    });
+    expect(cabe, `Node ${mayor} no entra en «${permitidas.join(' || ')}»`).toBe(true);
   });
 });
