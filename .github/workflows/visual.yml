@@ -1,11 +1,16 @@
-# Revisión visual de cada Pull Request hacia develop o main.
-#   · Capturas: Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base
+# Revisión visual de cada Pull Request hacia develop o main que cambia el sitio.
+#   · Cambios del sitio: tools/cambios-del-sitio.mjs mira qué archivos toca el PR. Si no toca nada
+#     que se publique (ni cómo se publica o se mide), las capturas y Lighthouse se saltan, y un job
+#     saltado cuenta como aprobado: un PR de Dependabot o de pruebas no gasta 5 minutos aquí.
+#   · Capturas (solo hacia develop: el PR develop → main trae lo que ya se comparó al entrar en
+#     develop): Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base
 #     y con el PR aplicado, y las compara píxel a píxel (tools/capturas.mjs). Informa, no falla:
 #     el resumen del job dice qué páginas cambian y el artefacto «capturas» trae las imágenes y las
 #     diferencias en rojo. Así se ve antes de mergear si un cambio se filtra a páginas que el PR no
 #     tocaba (como el CSS global de un módulo que cambió todo el sitio).
 #   · Lighthouse: accesibilidad, buenas prácticas y SEO deben seguir en 100; si alguna baja, falla
-#     (tools/lighthouse.mjs). El rendimiento solo se informa.
+#     (tools/lighthouse.mjs). El rendimiento solo se informa. «Cambios del sitio» y Lighthouse son
+#     checks obligatorios para mergear en develop y en main.
 # Las dos versiones se sirven como las publica Render: la carpeta que arma tools/publicar.mjs,
 # con tools/servidor-local.py, que pone las mismas cabeceras (también la CSP: si bloquea algo,
 # Lighthouse lo ve en la consola y falla). Nada de esto toca el deploy.
@@ -23,9 +28,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  capturas:
-    name: Capturas comparadas con la rama base
+  cambios:
+    name: Cambios del sitio
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sitio: ${{ steps.cambios.outputs.sitio }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,7 +44,33 @@ jobs:
       - name: Preparar Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version-file: .node-version
+
+      - name: Mirar qué archivos cambia el PR
+        id: cambios
+        # Los commits, por variable de entorno (nunca pegados en el script).
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tools/cambios-del-sitio.mjs "$BASE" "$HEAD"
+
+  capturas:
+    name: Capturas comparadas con la rama base
+    needs: cambios
+    if: needs.cambios.outputs.sitio == 'true' && github.base_ref == 'develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
           cache: npm
 
       - name: Instalar dependencias
@@ -83,7 +117,10 @@ jobs:
 
   lighthouse:
     name: Lighthouse (accesibilidad, buenas prácticas y SEO en 100)
+    needs: cambios
+    if: needs.cambios.outputs.sitio == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Descargar el código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,7 +130,7 @@ jobs:
       - name: Preparar Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version-file: .node-version
 
       - name: Servir lo que se publica
         run: |

@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cabecerasPara, reglasDeRender } from '../../tools/vigilar-produccion.mjs';
 
 export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -97,22 +98,18 @@ export const relativa = (ruta) => relative(RAIZ, ruta);
 
 /** Las cabeceras de render.yaml, en su orden: [{ ruta: '/assets/js/*', nombre, valor }]. */
 export function cabecerasDeRender(raiz = RAIZ) {
-  return [...leer('render.yaml', raiz).matchAll(/- path: (\S+)\n\s+name: (\S+)\n\s+value: (.+)/g)].map(([, ruta, nombre, valor]) => ({
-    ruta,
-    nombre,
-    valor: valor.trim().replace(/^"(.*)"$/, '$1'),
-  }));
+  return reglasDeRender(leer('render.yaml', raiz));
 }
 
 /**
  * La cabecera que Render manda para una ruta: la primera regla de render.yaml con ese nombre que
  * coincide («/assets/js/*» vale para lo que empieza así; sin *, solo para esa ruta). null si no hay.
+ * La misma lógica que usa la vigilancia de producción (tools/vigilar-produccion.mjs).
  */
 export function cabeceraPara(camino, nombre, raiz = RAIZ) {
-  const regla = cabecerasDeRender(raiz).find(
-    (r) => r.nombre.toLowerCase() === nombre.toLowerCase() && (r.ruta.endsWith('*') ? camino.startsWith(r.ruta.slice(0, -1)) : camino === r.ruta),
-  );
-  return regla?.valor ?? null;
+  const elegidas = cabecerasPara(camino, cabecerasDeRender(raiz));
+  const clave = Object.keys(elegidas).find((n) => n.toLowerCase() === nombre.toLowerCase());
+  return clave ? elegidas[clave] : null;
 }
 
 /**
