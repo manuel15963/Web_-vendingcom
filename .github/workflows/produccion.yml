@@ -1,0 +1,47 @@
+# Vigilancia de producción: comprueba en vivo que https://web-vendingcom.onrender.com es lo que
+# dice el repositorio (tools/vigilar-produccion.mjs):
+#   · cada archivo publicado es idéntico al de main;
+#   · las cabeceras son las de render.yaml (el panel de Render no lee ese archivo: se copian a
+#     mano y pueden quedar distintas);
+#   · lo que no se publica (package.json, tests/, tools/, node_modules/…) da 404 (Render sigue
+#     sirviendo archivos de despliegues anteriores: se limpian con «Clear build cache & deploy»);
+#   · a security.txt le quedan al menos 30 días.
+# Cuándo: tras cada push a main (espera hasta 10 min a que Render despliegue), cada lunes a las
+# 8:00 de Lima y a mano (Actions › Producción › Run workflow). Si falla, GitHub avisa por correo.
+name: Producción
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produccion
+  cancel-in-progress: true
+
+jobs:
+  vigilar:
+    name: Producción igual al repositorio
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Comprobar el sitio en vivo
+        # Tras un push a main, Render tarda en desplegar: se espera hasta 10 minutos a que coincida.
+        env:
+          ESPERAR: ${{ github.event_name == 'push' && '600' || '0' }}
+        run: node tools/vigilar-produccion.mjs --esperar "$ESPERAR"
