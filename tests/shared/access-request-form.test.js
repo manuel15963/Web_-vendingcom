@@ -1,6 +1,8 @@
 /* Formulario de solicitud de la demostración (assets/js/shared/access-request-form.js) sobre el
-   marcado REAL de pages/contacto/index.html: validación nativa, envío al auth-service con fetch
-   simulado, respuestas 2xx/4xx/5xx, caída de red, estado del botón y avisos, y cambio de idioma.
+   marcado REAL de pages/contacto/index.html: validación nativa, las reglas del auth-service (V1–V3,
+   con la tabla de casos compartida con el backend y el aplicativo), envío al auth-service con fetch
+   simulado, respuestas 2xx/4xx/5xx (y el 400 con fieldErrors), caída de red, estado del botón y
+   avisos, privacidad y cambio de idioma.
    El motor de idioma (i18n.js) se simula con window.vcT y el diccionario inglés de verdad
    (assets/i18n/en/contacto.js), con la misma regla que el motor. */
 import { readFileSync } from 'node:fs';
@@ -114,6 +116,57 @@ async function esperarFin() {
 
 function cuerpoEnviado(fetchSimulado, llamada = 0) {
   return JSON.parse(fetchSimulado.mock.calls[llamada][1].body);
+}
+
+/** Escribe en un campo como la persona: cambia el valor y avisa con 'input' (pegar es UN solo 'input'). */
+function escribir(nombre, texto) {
+  campo(nombre).value = texto;
+  campo(nombre).dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/** Teclea letra a letra: un 'input' por carácter, sobre lo que el filtro dejó en el campo. */
+function teclear(nombre, texto) {
+  for (const letra of texto) {
+    escribir(nombre, campo(nombre).value + letra);
+  }
+}
+
+/** Sale del campo (blur). */
+function salir(nombre) {
+  campo(nombre).dispatchEvent(new Event('blur'));
+}
+
+/** El aviso propio del campo ('' si no tiene): el texto que el navegador enseña en su globo. */
+function avisoDelCampo(nombre) {
+  return campo(nombre).validity.customError ? campo(nombre).validationMessage : '';
+}
+
+/* Los avisos de cada regla (los mismos del aplicativo), en español y en inglés. */
+const AVISOS = {
+  nombreFalta: ['Escribe tu nombre completo.', 'Enter your full name.'],
+  nombreCorto: ['El nombre debe tener al menos 3 caracteres.', 'Your name must be at least 3 characters.'],
+  nombreLargo: ['El nombre no puede superar 150 caracteres.', "Your name can't exceed 150 characters."],
+  nombreSinLetras: ['El nombre debe contener letras.', 'Your name must contain letters.'],
+  correoFalta: ['Escribe tu correo electrónico.', 'Enter your email.'],
+  correoLargo: ['El correo no puede superar 120 caracteres.', "The email can't exceed 120 characters."],
+  correo: ['Escribe un correo válido, por ejemplo nombre@empresa.com.', 'Enter a valid email, for example name@company.com.'],
+  celular: [
+    'El celular debe tener 9 dígitos y empezar por 9, por ejemplo 987654321.',
+    'The mobile number must have 9 digits and start with 9, for example 987654321.',
+  ],
+  mensajeLargo: ['Tu mensaje no puede superar 500 caracteres.', "Your message can't exceed 500 characters."],
+};
+const ES = 0;
+const EN = 1;
+
+/** Un 400 del auth-service nuevo: VALIDATION_ERROR con «campo: mensaje» y el detalle en fieldErrors. */
+function error400(...fieldErrors) {
+  return respuesta(400, {
+    status: 400,
+    code: 'VALIDATION_ERROR',
+    message: fieldErrors.map((e) => `${e.field}: ${e.message}`).join(', '),
+    fieldErrors,
+  });
 }
 
 /* ---------- Pruebas ---------- */
@@ -278,6 +331,539 @@ describe('access-request-form.js · validación', () => {
     expect(envio.defaultPrevented).toBe(false);
     expect(fetchSimulado).not.toHaveBeenCalled();
   });
+});
+
+describe('pages/contacto/index.html · límites sin JavaScript (los mismos que el auth-service)', () => {
+  it('nombre 3..150, correo sin pattern ni maxlength, celular que empieza por 9 y mensaje sin maxlength', () => {
+    montarPagina();
+
+    expect(campo('nombre').minLength).toBe(3);
+    expect(campo('nombre').maxLength).toBe(150);
+    expect(campo('nombre').required).toBe(true);
+    // El correo se valida en JavaScript: con el flag v de los navegadores, la clase [a-z0-9_%+-] de la
+    // expresión del servicio sería un pattern inválido (el navegador lo ignora) y además distingue mayúsculas.
+    expect(campo('correo').type).toBe('email');
+    expect(campo('correo').hasAttribute('pattern')).toBe(false);
+    expect(campo('telefono').type).toBe('tel');
+    expect(campo('telefono').getAttribute('pattern')).toBe('9[0-9]{8}');
+    expect(campo('telefono').maxLength).toBe(20);
+    expect(campo('telefono').getAttribute('inputmode')).toBe('numeric');
+    expect(campo('telefono').required).toBe(false);
+    expect($('label[for="telefono"]').textContent).toBe('Celular');
+  });
+
+  it('el correo y el mensaje no llevan maxlength: el navegador recortaría EN SILENCIO lo que se pega', () => {
+    // Medido en Chrome: pegar un correo de 123 caracteres «…@empresa.com.pe» dejaba «…@empresa.com», OTRO
+    // correo válido al que se mandaría el acceso, sin aviso; y un mensaje de 614 perdía el final sin aviso.
+    // El máximo (120 y 500) lo explica la regla con su aviso, y sin JavaScript el formulario no se envía
+    // (<noscript>), así que el atributo no protegía ningún envío.
+    montarPagina();
+
+    expect(campo('correo').hasAttribute('maxlength')).toBe(false);
+    expect(campo('mensaje').hasAttribute('maxlength')).toBe(false);
+  });
+
+  it('un correo de 123 caracteres pegado se queda entero y el campo explica el máximo (no se envía otro correo)', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    const pegado = `nombre.apellido.${'x'.repeat(92)}@empresa.com.pe`;
+    expect(pegado).toHaveLength(123);
+    rellenar();
+
+    escribir('correo', pegado);
+    enviar();
+
+    expect(campo('correo').value).toBe(pegado);
+    expect(avisoDelCampo('correo')).toBe(AVISOS.correoLargo[ES]);
+    expect(fetchSimulado).not.toHaveBeenCalled();
+  });
+
+  it('un mensaje de 614 caracteres pegado se queda entero y el campo explica el máximo', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    const pegado = `${'x'.repeat(600)}FIN-IMPORTANTE`;
+    expect(pegado).toHaveLength(614);
+    rellenar();
+
+    escribir('mensaje', pegado);
+    enviar();
+
+    expect(campo('mensaje').value).toBe(pegado);
+    expect(avisoDelCampo('mensaje')).toBe(AVISOS.mensajeLargo[ES]);
+    expect(fetchSimulado).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['123456789', false],
+    ['012345678', false],
+    ['98765432', false],
+    ['987654321', true],
+  ])('sin el script, el navegador solo acepta un celular que empieza por 9: %s → %s', (celular, valido) => {
+    montarPagina();
+    campo('telefono').value = celular;
+    expect(campo('telefono').validity.valid).toBe(valido);
+  });
+});
+
+describe('access-request-form.js · reglas del auth-service (tabla de casos compartida)', () => {
+  it.each([
+    ['maria@empresa.com', 'maria@empresa.com'],
+    ['maria.torres+x@empresa.com.pe', 'maria.torres+x@empresa.com.pe'],
+    ['a_b-c@sub.dominio.pe', 'a_b-c@sub.dominio.pe'],
+    ['duenoabc@vendingcom.test', 'duenoabc@vendingcom.test'],
+    ['  MARIA@Empresa.COM ', 'maria@empresa.com'],
+    [' maria@empresa.com', 'maria@empresa.com'],
+    [' Maria@Empresa.COM ', 'maria@empresa.com'],
+    // Los demás espacios de la clase explícita (espacio de cifra, NNBSP y BOM), que llegan al pegar.
+    ['\uFEFF\u2007Maria@Empresa.COM\u202F', 'maria@empresa.com'],
+  ])('correo válido %j: al salir del campo queda %j y sin aviso', async (escrito, normalizado) => {
+    await abrirPagina();
+    escribir('correo', escrito);
+    salir('correo');
+
+    expect(campo('correo').value).toBe(normalizado);
+    expect(avisoDelCampo('correo')).toBe('');
+  });
+
+  it.each([
+    ['a@b'],
+    ['a..b@x.com'],
+    ['.a@x.com'],
+    ['a.@x.com'],
+    ['a@x..com'],
+    ['a b@x.com'],
+    ['a@x.c'],
+    ['a@@x.com'],
+    ['ñandu@x.com'],
+    ['a@x.com.'],
+    // El dominio no admite «_» (la parte local sí): lo fija la regla, no solo type="email".
+    ['a@x_y.com'],
+    // U+3000 no es un espacio para el servicio (Java no lo recorta): con trim() la web lo quitaría
+    // y enviaría un correo que el servicio rechaza con un 400.
+    ['\u3000maria@empresa.com'],
+  ])('correo inválido %j: su aviso y no se envía', async (correo) => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    escribir('correo', correo);
+    salir('correo');
+    expect(avisoDelCampo('correo')).toBe(AVISOS.correo[ES]);
+
+    rellenar({ correo });
+    enviar();
+
+    expect(fetchSimulado).not.toHaveBeenCalled();
+    expect(avisoDelCampo('correo')).toBe(AVISOS.correo[ES]);
+  });
+
+  it('un correo de 121 caracteres no vale (120 como mucho) aunque tenga buena forma', async () => {
+    await abrirPagina();
+    const largo = `${'a'.repeat(109)}@empresa.com`;
+    expect(largo).toHaveLength(121);
+
+    escribir('correo', largo);
+    expect(avisoDelCampo('correo')).toBe(AVISOS.correoLargo[ES]);
+    escribir('correo', largo.slice(1));
+    expect(avisoDelCampo('correo')).toBe('');
+  });
+
+  it.each([
+    ['987654321'],
+    ['+51 987 654 321'],
+    ['+51987654321'],
+    ['0051 987 654 321'],
+    ['51987654321'],
+    ['987-654-321'],
+    ['(987) 654.321'],
+    [' 987 654 321'],
+    [' 987 654 321'],
+  ])('celular %j pegado: queda 987654321 y sin aviso', async (pegado) => {
+    await abrirPagina();
+    escribir('telefono', pegado);
+
+    expect(campo('telefono').value).toBe('987654321');
+    expect(avisoDelCampo('telefono')).toBe('');
+  });
+
+  it.each([
+    ['987654321'],
+    ['+51 987 654 321'],
+    ['+51987654321'],
+    ['0051 987 654 321'],
+    ['51987654321'],
+    ['987-654-321'],
+    ['(987) 654.321'],
+    [' 987 654 321'],
+    [' 987 654 321'],
+  ])('celular %j puesto sin teclear (autorrelleno): la regla lo da por bueno, sin aviso propio', async (celular) => {
+    await abrirPagina();
+    campo('telefono').value = celular;
+    salir('telefono');
+
+    expect(avisoDelCampo('telefono')).toBe('');
+  });
+
+  it.each([['123456789'], ['98765432'], ['9876543210'], ['98765432a1'], ['+52 987654321']])(
+    'celular %j: su aviso (las letras no se quitan, otro prefijo no es Perú)',
+    async (celular) => {
+      await abrirPagina();
+      campo('telefono').value = celular;
+      salir('telefono');
+
+      expect(avisoDelCampo('telefono')).toBe(AVISOS.celular[ES]);
+    },
+  );
+
+  it.each([[''], ['   '], [' ']])('celular %j: es opcional, queda vacío y sin aviso', async (escrito) => {
+    await abrirPagina();
+    escribir('telefono', escrito);
+
+    expect(campo('telefono').value).toBe('');
+    expect(avisoDelCampo('telefono')).toBe('');
+  });
+
+  it.each([
+    ['abc9', '9'],
+    ['98765432100', '987654321'],
+    ['+51 987 654 321', '987654321'],
+  ])('el celular solo admite dígitos y como mucho 9: %j → %j', async (pegado, queda) => {
+    await abrirPagina();
+    escribir('telefono', pegado);
+    expect(campo('telefono').value).toBe(queda);
+  });
+
+  it.each([['+51 987 654 321'], ['0051 987 654 321'], ['51 987 654 321']])(
+    'teclear %j letra a letra también deja 987654321 (el prefijo se quita al completarse)',
+    async (tecleado) => {
+      await abrirPagina();
+      teclear('telefono', tecleado);
+
+      expect(campo('telefono').value).toBe('987654321');
+      expect(avisoDelCampo('telefono')).toBe('');
+    },
+  );
+
+  it.each([
+    ['  Maria   Torres ', 'Maria Torres', ''],
+    [' María  Torres ', 'María Torres', ''],
+    ['Ñux', 'Ñux', ''],
+    ['  ab  ', 'ab', AVISOS.nombreCorto[ES]],
+    ['123', '123', AVISOS.nombreSinLetras[ES]],
+    ['   ', '', AVISOS.nombreFalta[ES]],
+    // Una letra es cualquier letra (\p{L}, como el backend), no solo las del alfabeto latino.
+    ['中文字', '中文字', ''],
+    // Los espacios de la clase explícita también se recortan y se colapsan.
+    ['\u2007\u202F\uFEFF Ana\u202F\u2007Torres \t\f\x0B', 'Ana Torres', ''],
+    // U+3000 no es un espacio para el servicio: ni se recorta (con trim() quedaría «ab», corto) ni
+    // se colapsa (con \s quedaría «Ana Torres»), como en Java.
+    ['\u3000ab', '\u3000ab', ''],
+    ['Ana\u3000\u3000Torres', 'Ana\u3000\u3000Torres', ''],
+  ])('nombre %j: al salir queda %j con el aviso %j', async (escrito, queda, avisoEsperado) => {
+    await abrirPagina();
+    escribir('nombre', escrito);
+    salir('nombre');
+
+    expect(campo('nombre').value).toBe(queda);
+    expect(avisoDelCampo('nombre')).toBe(avisoEsperado);
+  });
+
+  it('un nombre de 151 letras no vale (150 como mucho)', async () => {
+    await abrirPagina();
+    campo('nombre').value = 'a'.repeat(151);
+    salir('nombre');
+    expect(avisoDelCampo('nombre')).toBe(AVISOS.nombreLargo[ES]);
+
+    escribir('nombre', 'a'.repeat(150));
+    expect(avisoDelCampo('nombre')).toBe('');
+  });
+
+  it('el mensaje admite 500 caracteres (sin contar los espacios de los extremos) y no 501', async () => {
+    await abrirPagina();
+    escribir('mensaje', `  ${'x'.repeat(500)}  `);
+    expect(avisoDelCampo('mensaje')).toBe('');
+
+    campo('mensaje').value = 'x'.repeat(501);
+    salir('mensaje');
+    expect(avisoDelCampo('mensaje')).toBe(AVISOS.mensajeLargo[ES]);
+  });
+
+  it('el correo vacío se explica con su propio aviso', async () => {
+    await abrirPagina();
+    escribir('correo', '  ');
+    expect(avisoDelCampo('correo')).toBe(AVISOS.correoFalta[ES]);
+  });
+
+  it('el mensaje viaja sin los espacios de los extremos de la tabla del aplicativo y con sus saltos interiores', async () => {
+    // Los dos casos de limpiar() en access-request-rules.spec.ts del aplicativo: espacio de cifra, NNBSP,
+    // BOM y los de control ASCII (\t \n \r \f \x0B) se quitan de los extremos; los saltos interiores se quedan.
+    const fetchSimulado = simularFetch(async () => respuesta(201, {}));
+    await abrirPagina();
+
+    rellenar({ mensaje: '\u2007\u202F\uFEFF hola \t\n\r\f\x0B' });
+    enviar();
+    await esperarFin();
+    expect(cuerpoEnviado(fetchSimulado).reason).toBe('hola');
+
+    rellenar({ mensaje: '  línea 1\n\nlínea 2  ' });
+    enviar();
+    await esperarFin();
+    expect(cuerpoEnviado(fetchSimulado, 1).reason).toBe('línea 1\n\nlínea 2');
+  });
+});
+
+describe('access-request-form.js · envío con las reglas del auth-service', () => {
+  it('pegar «+51 987 654 321» envía 987654321', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    rellenar();
+    escribir('telefono', '+51 987 654 321');
+
+    enviar();
+    await esperarFin();
+
+    expect(cuerpoEnviado(fetchSimulado).phoneNumber).toBe('987654321');
+  });
+
+  it('un celular que no empieza por 9 (123456789) no se envía y el campo dice por qué', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    rellenar();
+    escribir('telefono', '123456789');
+
+    enviar();
+
+    expect(fetchSimulado).not.toHaveBeenCalled();
+    expect(campo('telefono').validationMessage).toBe(AVISOS.celular[ES]);
+    expect(boton().disabled).toBe(false);
+  });
+
+  it('«Maria@Empresa.COM » viaja en minúsculas y el aviso nombra ese correo', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    rellenar({ correo: 'Maria@Empresa.COM ' });
+
+    enviar();
+    await esperarFin();
+
+    expect(cuerpoEnviado(fetchSimulado).email).toBe('maria@empresa.com');
+    expect(aviso().textContent).toBe(AVISO_OK);
+  });
+
+  it('con Intro sin salir del campo también se normaliza antes de que valide el navegador (un NBSP pegado)', async () => {
+    const fetchSimulado = simularFetch(respuesta(201, {}));
+    await abrirPagina();
+    // Puesto sin 'blur': el navegador lo daría por malo (el NBSP no es un espacio para él).
+    rellenar({ nombre: ' María   Torres ', correo: ' Maria@Empresa.COM' });
+
+    enviar();
+    await esperarFin();
+
+    expect(fetchSimulado).toHaveBeenCalledTimes(1);
+    expect(cuerpoEnviado(fetchSimulado)).toMatchObject({ fullName: 'María Torres', email: 'maria@empresa.com' });
+  });
+
+  it.each([['a@b'], ['123'], ['x'.repeat(501)]])(
+    'requestSubmit() con un dato que solo rechazan estas reglas (%#) se frena sin el envío nativo',
+    async (dato) => {
+      const fetchSimulado = simularFetch(respuesta(201, {}));
+      await abrirPagina(() => boton().remove());
+      rellenar(dato === 'a@b' ? { correo: dato } : dato === '123' ? { nombre: dato } : { mensaje: dato });
+      const envios = [];
+      form().addEventListener('submit', (evento) => envios.push(evento));
+      // Frenarlo no basta: hay que explicarlo, abriendo el globo del campo (reportValidity del formulario).
+      const explicado = vi.spyOn(form(), 'reportValidity');
+
+      form().requestSubmit();
+
+      expect(envios).toHaveLength(1);
+      expect(envios[0].defaultPrevented).toBe(true);
+      expect(explicado).toHaveBeenCalledTimes(1);
+      expect(fetchSimulado).not.toHaveBeenCalled();
+      expect(form().checkValidity()).toBe(false);
+    },
+  );
+});
+
+describe('access-request-form.js · el 400 del servicio con fieldErrors', () => {
+  const CELULAR_SERVIDOR = 'El celular debe tener 9 dígitos y empezar por 9, por ejemplo 987654321.';
+  const CORREO_SERVIDOR = 'Escribe un correo válido, por ejemplo nombre@empresa.com.';
+
+  it('lo explica sin el nombre técnico del campo, lo marca en el campo y lleva el foco allí', async () => {
+    simularFetch(error400({ field: 'phoneNumber', message: CELULAR_SERVIDOR }));
+    await abrirPagina();
+    rellenar({ telefono: '987654321' });
+
+    enviar();
+    await esperarFin();
+
+    expect(aviso().textContent).toBe(CELULAR_SERVIDOR);
+    expect(aviso().textContent).not.toContain('phoneNumber');
+    expect(aviso().className).toBe('form-status error');
+    expect(avisoDelCampo('telefono')).toBe(CELULAR_SERVIDOR);
+    expect(document.activeElement).toBe(campo('telefono'));
+    expect(campo('telefono').value).toBe('987654321');
+  });
+
+  it('abre el globo del campo rechazado (reportValidity: el navegador lanza «invalid» en ese campo y solo en él)', async () => {
+    simularFetch(error400({ field: 'phoneNumber', message: CELULAR_SERVIDOR }));
+    await abrirPagina();
+    rellenar({ telefono: '987654321' });
+    // 'invalid' no burbujea: se escucha en la fase de captura.
+    const invalidos = [];
+    form().addEventListener('invalid', (evento) => invalidos.push(evento.target.name), true);
+
+    enviar();
+    await esperarFin();
+
+    expect(invalidos).toEqual(['telefono']);
+  });
+
+  it('con el mismo dato no se vuelve a enviar (fallaría igual); al cambiarlo, sí', async () => {
+    const fetchSimulado = simularFetch(async () => error400({ field: 'phoneNumber', message: CELULAR_SERVIDOR }));
+    await abrirPagina();
+    rellenar({ telefono: '987654321' });
+    enviar();
+    await esperarFin();
+
+    enviar();
+    expect(fetchSimulado).toHaveBeenCalledTimes(1);
+    expect(avisoDelCampo('telefono')).toBe(CELULAR_SERVIDOR);
+
+    escribir('telefono', '912345678');
+    expect(avisoDelCampo('telefono')).toBe('');
+    fetchSimulado.mockImplementation(async () => respuesta(201, {}));
+    enviar();
+    await esperarFin();
+    expect(fetchSimulado).toHaveBeenCalledTimes(2);
+    expect(aviso().textContent).toBe(AVISO_OK);
+  });
+
+  it('con varios, marca cada campo y explica el primero del formulario (no el primero que llegó)', async () => {
+    simularFetch(error400({ field: 'phoneNumber', message: CELULAR_SERVIDOR }, { field: 'email', message: CORREO_SERVIDOR }));
+    await abrirPagina();
+    rellenar({ telefono: '987654321' });
+
+    enviar();
+    await esperarFin();
+
+    expect(aviso().textContent).toBe(CORREO_SERVIDOR);
+    expect(avisoDelCampo('correo')).toBe(CORREO_SERVIDOR);
+    expect(avisoDelCampo('telefono')).toBe(CELULAR_SERVIDOR);
+    expect(avisoDelCampo('nombre')).toBe('');
+    expect(document.activeElement).toBe(campo('correo'));
+  });
+
+  it('si el campo no es de esta página, explica su mensaje sin el nombre técnico y no marca ninguno', async () => {
+    simularFetch(error400({ field: 'planReferenceComplete', message: 'Indica el plan y su versión juntos.' }));
+    await abrirPagina();
+    rellenar();
+
+    enviar();
+    await esperarFin();
+
+    expect(aviso().textContent).toBe('Indica el plan y su versión juntos.');
+    expect(['nombre', 'correo', 'telefono', 'mensaje'].map(avisoDelCampo)).toEqual(['', '', '', '']);
+  });
+
+  it('un campo rechazado sin texto se marca con «Revisa este dato.» y el aviso queda el general', async () => {
+    simularFetch(respuesta(400, { code: 'VALIDATION_ERROR', message: 'Datos no válidos.', fieldErrors: [{ field: 'fullName' }] }));
+    await abrirPagina();
+    rellenar();
+
+    enviar();
+    await esperarFin();
+
+    expect(avisoDelCampo('nombre')).toBe('Revisa este dato.');
+    expect(aviso().textContent).toBe('Datos no válidos.');
+  });
+
+  it.each([
+    ['el backend de hoy (VALIDATION_ERROR sin fieldErrors)', { code: 'VALIDATION_ERROR', message: 'email: must be a well-formed email address' }],
+    ['otro código con una lista', { code: 'RATE_LIMITED', message: 'Demasiadas solicitudes.', fieldErrors: [{ field: 'email', message: 'x' }] }],
+    ['una lista vacía', { code: 'VALIDATION_ERROR', message: 'La solicitud tiene datos no válidos.', fieldErrors: [] }],
+    ['un error sin texto de un campo ajeno', { code: 'VALIDATION_ERROR', message: 'requestType: no válido', fieldErrors: [{ field: 'requestType' }] }],
+  ])('con %s se muestra el mensaje general, como antes', async (_caso, cuerpo) => {
+    simularFetch(respuesta(400, cuerpo));
+    await abrirPagina();
+    rellenar();
+
+    enviar();
+    await esperarFin();
+
+    expect(aviso().textContent).toBe(cuerpo.message);
+    expect(avisoDelCampo('correo')).toBe('');
+  });
+
+  it('en inglés: aviso propio y «Please check this field.» en el campo; al volver a español, el texto del servicio', async () => {
+    const motor = await instalarMotorDeIdioma('en');
+    simularFetch(error400({ field: 'phoneNumber', message: CELULAR_SERVIDOR }));
+    await abrirPagina();
+    rellenar({ telefono: '987654321' });
+
+    enviar();
+    await esperarFin();
+
+    expect(aviso().textContent).toBe("We couldn't send your request. Please check your details and try again.");
+    expect(avisoDelCampo('telefono')).toBe('Please check this field.');
+
+    motor.cambiar('es');
+    expect(aviso().textContent).toBe(CELULAR_SERVIDOR);
+    expect(avisoDelCampo('telefono')).toBe(CELULAR_SERVIDOR);
+  });
+});
+
+describe('access-request-form.js · los avisos de los campos en inglés', () => {
+  it.each([
+    ['nombre', '', 'nombreFalta'],
+    ['nombre', 'ab', 'nombreCorto'],
+    ['nombre', 'a'.repeat(151), 'nombreLargo'],
+    ['nombre', '123', 'nombreSinLetras'],
+    ['correo', '', 'correoFalta'],
+    ['correo', `${'a'.repeat(109)}@empresa.com`, 'correoLargo'],
+    ['correo', 'a@b', 'correo'],
+    ['telefono', '123456789', 'celular'],
+    ['mensaje', 'x'.repeat(501), 'mensajeLargo'],
+  ])('%s %j → el aviso %s en inglés (su clave está en el diccionario)', async (nombre, valor, aviso) => {
+    await instalarMotorDeIdioma('en');
+    await abrirPagina();
+    campo(nombre).value = valor;
+    salir(nombre);
+
+    expect(avisoDelCampo(nombre)).toBe(AVISOS[aviso][EN]);
+  });
+
+  it('al cambiar de idioma, el aviso de un campo ya revisado se repinta; los no revisados siguen sin aviso', async () => {
+    const motor = await instalarMotorDeIdioma('es');
+    await abrirPagina();
+    escribir('nombre', '123');
+    expect(avisoDelCampo('nombre')).toBe(AVISOS.nombreSinLetras[ES]);
+
+    motor.cambiar('en');
+    expect(avisoDelCampo('nombre')).toBe(AVISOS.nombreSinLetras[EN]);
+    expect(avisoDelCampo('correo')).toBe('');
+
+    motor.cambiar('es');
+    expect(avisoDelCampo('nombre')).toBe(AVISOS.nombreSinLetras[ES]);
+  });
+});
+
+describe('access-request-form.js · privacidad', () => {
+  it.each([[{ emailHasUser: true }], [{ emailHasUser: false }], [{}]])(
+    'la respuesta (%j) nunca cambia lo que se ve: el formulario no revela si un correo ya tiene usuario',
+    async (cuerpo) => {
+      const fetchSimulado = simularFetch(respuesta(200, { code: 'ACCESS_REQUEST_RECEIVED', message: 'Solicitud recibida.', ...cuerpo }));
+      await abrirPagina();
+      rellenar();
+
+      enviar();
+      await esperarFin();
+
+      expect(aviso().textContent).toBe(AVISO_OK);
+      expect(aviso().className).toBe('form-status ok');
+      // Una sola petición, al servicio, y nada que pregunte por usuarios.
+      expect(fetchSimulado.mock.calls.map(([url]) => url)).toEqual([API_URL]);
+      expect(Object.keys(cuerpoEnviado(fetchSimulado)).sort()).toEqual(['email', 'fullName', 'phoneNumber', 'reason', 'requestType']);
+    },
+  );
 });
 
 describe('access-request-form.js · errores', () => {
