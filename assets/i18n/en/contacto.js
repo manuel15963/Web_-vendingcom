@@ -45,7 +45,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'contacto.steps.s3': 'If you like it, you subscribe from inside',
 
   'contacto.send.sending': 'Sending…',
-  'contacto.send.ok': "Done! We've sent demo access to {correo}. Check your spam folder too.",
+  'contacto.send.ok': "Done! We've sent demo access to {correo}. If you don't see it, check your spam folder too. If you already requested it recently, there's no need to do it again: you won't get another email.",
   'contacto.send.rejected': "We couldn't send your request. Please check your details and try again.",
   'contacto.send.offline': "We couldn't reach the system. Please try again in a few minutes.",
 
