@@ -14,7 +14,12 @@ const PAGINA = 'pages/contacto/index.html';
 const DICCIONARIO_EN = 'assets/i18n/en/contacto.js';
 const API_URL = 'https://vendingcom-auth-service-529455822408.us-west1.run.app/api/v1/auth/access-requests';
 
-const AVISO_OK = 'Listo. Te enviamos el acceso a la demostración a maria@empresa.com; revisa también el spam.';
+const AVISO_OK =
+  'Listo. Te enviamos el acceso a la demostración a maria@empresa.com; si no lo ves, búscalo también en la carpeta de spam. ' +
+  'Si ya lo habías pedido hace poco, no hace falta repetirlo: no te llegará otro correo.';
+const AVISO_OK_EN =
+  "Done! We've sent demo access to maria@empresa.com. If you don't see it, check your spam folder too. " +
+  "If you already requested it recently, there's no need to do it again: you won't get another email.";
 const AVISO_SIN_CONEXION = 'No pudimos conectar con el sistema. Intenta de nuevo en unos minutos.';
 const AVISO_RECHAZO_GENERICO = 'No se pudo enviar la solicitud.';
 const BOTON_ORIGINAL = 'Enviarme el acceso a la demostración <span aria-hidden="true">→</span>';
@@ -866,6 +871,45 @@ describe('access-request-form.js · privacidad', () => {
   );
 });
 
+describe('access-request-form.js · solicitud repetida', () => {
+  /* El auth-service contesta el mismo 200 ACCESS_REQUEST_RECEIVED a la repetida (mismo correo y tipo
+     dentro de su ventana) y entonces no reenvía el correo: el aviso no puede prometer uno nuevo, y
+     tiene que ser el mismo para la primera y la repetida (no delata nada). */
+  it('la primera y la repetida ven el mismo aviso, que avisa de que no llegará otro correo', async () => {
+    const recibida = () => respuesta(200, { code: 'ACCESS_REQUEST_RECEIVED', message: 'Solicitud recibida.' });
+    const fetchSimulado = simularFetch(recibida());
+    await abrirPagina();
+
+    rellenar();
+    enviar();
+    await esperarFin();
+    const primera = aviso().textContent;
+
+    fetchSimulado.mockResolvedValueOnce(recibida());
+    rellenar();
+    enviar();
+    await esperarFin();
+
+    expect(fetchSimulado).toHaveBeenCalledTimes(2);
+    expect(aviso().textContent).toBe(primera);
+    expect(primera).toBe(AVISO_OK);
+    expect(primera).toContain('no te llegará otro correo');
+  });
+
+  it('en inglés dice lo mismo', async () => {
+    await instalarMotorDeIdioma('en');
+    simularFetch(respuesta(200, { code: 'ACCESS_REQUEST_RECEIVED' }));
+    await abrirPagina();
+
+    rellenar();
+    enviar();
+    await esperarFin();
+
+    expect(aviso().textContent).toBe(AVISO_OK_EN);
+    expect(aviso().textContent).toContain("you won't get another email");
+  });
+});
+
 describe('access-request-form.js · errores', () => {
   it('si el servicio rechaza la solicitud (4xx) muestra su mensaje y conserva lo escrito', async () => {
     simularFetch(respuesta(409, { message: 'Ya existe una solicitud pendiente para este correo.' }));
@@ -949,7 +993,7 @@ describe('access-request-form.js · idioma', () => {
     expect(boton().textContent).toBe('Sending…');
     control.responder(respuesta(201, {}));
     await esperarFin();
-    expect(aviso().textContent).toBe("Done! We've sent demo access to maria@empresa.com. Check your spam folder too.");
+    expect(aviso().textContent).toBe(AVISO_OK_EN);
 
     // El servicio responde en español: en inglés se muestra el aviso propio.
     rellenar();
@@ -974,7 +1018,7 @@ describe('access-request-form.js · idioma', () => {
     expect(aviso().textContent).toBe(AVISO_OK);
 
     motor.cambiar('en');
-    expect(aviso().textContent).toBe("Done! We've sent demo access to maria@empresa.com. Check your spam folder too.");
+    expect(aviso().textContent).toBe(AVISO_OK_EN);
     expect(aviso().className).toBe('form-status ok');
     expect(aviso().hidden).toBe(false);
 

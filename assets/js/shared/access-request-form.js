@@ -390,12 +390,14 @@
   }
 
   /* Enviado: el formulario se vacía y el aviso nombra el correo. Es el mismo para cualquier correo:
-     nunca dice si ya tiene usuario. */
+     nunca dice si ya tiene usuario. Tampoco promete un correo NUEVO: el auth-service contesta el
+     mismo 200 a la solicitud repetida (mismo correo y tipo en su ventana de unos minutos) y entonces
+     no lo reenvía; el aviso lo dice para todos, sin delatar a nadie (como /solicitar-acceso de la app). */
   function sent(correo) {
     form.reset();
     show('ok', {
       key: 'contacto.send.ok',
-      es: 'Listo. Te enviamos el acceso a la demostración a {correo}; revisa también el spam.',
+      es: 'Listo. Te enviamos el acceso a la demostración a {correo}; si no lo ves, búscalo también en la carpeta de spam. Si ya lo habías pedido hace poco, no hace falta repetirlo: no te llegará otro correo.',
       params: { correo: correo }
     });
   }
