@@ -780,3 +780,119 @@
   background: #0d1b30;
   color: #f1f5f9;
 }
+
+/* ---------- Botón hamburguesa (solo visible en móvil) ---------- */
+.roles-stage .btn-menu {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--rl-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.roles-stage .btn-menu:hover {
+  border-color: var(--rl-accent);
+  color: #fff;
+}
+
+.roles-stage .btn-menu:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .roles-stage .btn-menu {
+    display: inline-flex;
+  }
+
+  .roles-stage .roles-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .roles-stage .roles-nav.abierto {
+    display: block;
+  }
+}
+
+/* ---------- Mensajes de error y estados del formulario ---------- */
+.roles-stage .error-msg {
+  display: block;
+  margin-top: 6px;
+  color: var(--rl-danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.roles-stage .error-msg:empty {
+  display: none;
+}
+
+.roles-stage .campo.invalido input,
+.roles-stage .campo.invalido select,
+.roles-stage .campo.invalido textarea {
+  border-color: var(--rl-danger);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
+  animation: none;
+}
+
+.roles-stage .campo.valido input,
+.roles-stage .campo.valido select,
+.roles-stage .campo.valido textarea {
+  border-color: rgba(74, 222, 128, 0.55);
+}
+
+/* Descripción dinámica del rol elegido */
+.roles-stage .desc-rol {
+  margin: 8px 0 0;
+  color: var(--rl-muted);
+  font-size: 14px;
+}
+
+.roles-stage .desc-rol:empty {
+  display: none;
+}
+
+/* Tarjeta resaltada al elegir su rol en la lista */
+.roles-stage .tarjeta-rol.seleccionada {
+  border-color: var(--rl-accent);
+  box-shadow: 0 0 0 1px var(--rl-accent), 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* ---------- Modal (<dialog>) ---------- */
+.roles-stage .modal {
+  width: calc(100% - 40px);
+  max-width: 420px;
+  padding: 25px;
+  border: 1px solid var(--rl-hairline);
+  border-radius: 14px;
+  background: var(--rl-surface);
+  color: var(--rl-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.roles-stage .modal::backdrop {
+  background: rgba(2, 8, 20, 0.72);
+}
+
+.roles-stage .modal h2 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.roles-stage .modal p {
+  margin: 0 0 20px;
+  color: var(--rl-text-2);
+}
