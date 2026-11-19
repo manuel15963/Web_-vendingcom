@@ -1,0 +1,152 @@
+# Revisión visual de cada Pull Request hacia develop o main que cambia el sitio.
+#   · Cambios del sitio: tools/cambios-del-sitio.mjs mira qué archivos toca el PR. Si no toca nada
+#     que se publique (ni cómo se publica o se mide), las capturas y Lighthouse se saltan, y un job
+#     saltado cuenta como aprobado: un PR de Dependabot o de pruebas no gasta 5 minutos aquí.
+#   · Capturas (solo hacia develop: el PR develop → main trae lo que ya se comparó al entrar en
+#     develop): Chrome fotografía todas las páginas en escritorio, tablet y móvil, en la rama base
+#     y con el PR aplicado, y las compara píxel a píxel (tools/capturas.mjs). Informa, no falla:
+#     el resumen del job dice qué páginas cambian y el artefacto «capturas» trae las imágenes y las
+#     diferencias en rojo. Así se ve antes de mergear si un cambio se filtra a páginas que el PR no
+#     tocaba (como el CSS global de un módulo que cambió todo el sitio).
+#   · Lighthouse: accesibilidad, buenas prácticas y SEO deben seguir en 100; si alguna baja, falla
+#     (tools/lighthouse.mjs). El rendimiento solo se informa. «Cambios del sitio» y Lighthouse son
+#     checks obligatorios para mergear en develop y en main.
+# Las dos versiones se sirven como las publica Render: la carpeta que arma tools/publicar.mjs,
+# con tools/servidor-local.py, que pone las mismas cabeceras (también la CSP: si bloquea algo,
+# Lighthouse lo ve en la consola y falla). Nada de esto toca el deploy.
+name: Revisión visual
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cambios:
+    name: Cambios del sitio
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sitio: ${{ steps.cambios.outputs.sitio }}
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Mirar qué archivos cambia el PR
+        id: cambios
+        # Los commits, por variable de entorno (nunca pegados en el script).
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tools/cambios-del-sitio.mjs "$BASE" "$HEAD"
+
+  capturas:
+    name: Capturas comparadas con la rama base
+    needs: cambios
+    if: needs.cambios.outputs.sitio == 'true' && github.base_ref == 'develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --ignore-scripts
+
+      - name: Rama base en una carpeta aparte
+        # El nombre de la rama, por variable de entorno (nunca pegado en el script).
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git worktree add --detach "$RUNNER_TEMP/base" "origin/$BASE"
+
+      - name: Armar lo que se publica, en las dos versiones
+        # Si la rama base aún no tiene tools/publicar.mjs, se sirve entera, como la publicaba Render.
+        run: |
+          node tools/publicar.mjs
+          if [ -f "$RUNNER_TEMP/base/tools/publicar.mjs" ]; then
+            (cd "$RUNNER_TEMP/base" && node tools/publicar.mjs)
+            echo "SITIO_BASE=$RUNNER_TEMP/base/publico" >> "$GITHUB_ENV"
+          else
+            echo "SITIO_BASE=$RUNNER_TEMP/base" >> "$GITHUB_ENV"
+          fi
+
+      - name: Servir las dos versiones
+        run: |
+          nohup python3 tools/servidor-local.py publico 8790 > /dev/null 2>&1 &
+          nohup python3 tools/servidor-local.py "$SITIO_BASE" 8792 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8790/ > /dev/null && curl -sf http://127.0.0.1:8792/ > /dev/null && exit 0
+            sleep 1
+          done
+          echo "::error::Los servidores locales no respondieron"; exit 1
+
+      - name: Fotografiar y comparar
+        run: node tools/capturas.mjs --antes http://127.0.0.1:8792 --despues http://127.0.0.1:8790 --salida capturas
+
+      - name: Guardar las capturas
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: capturas
+          path: capturas/
+          if-no-files-found: warn
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse (accesibilidad, buenas prácticas y SEO en 100)
+    needs: cambios
+    if: needs.cambios.outputs.sitio == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Servir lo que se publica
+        run: |
+          node tools/publicar.mjs
+          nohup python3 tools/servidor-local.py publico 8790 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8790/ > /dev/null && exit 0; sleep 1; done
+          echo "::error::El servidor local no respondió"; exit 1
+
+      - name: Lighthouse
+        run: node tools/lighthouse.mjs --url http://127.0.0.1:8790 --salida lighthouse
+
+      - name: Guardar los informes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: lighthouse/
+          if-no-files-found: warn
+          retention-days: 14

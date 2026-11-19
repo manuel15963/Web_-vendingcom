@@ -39,7 +39,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'common.footer.roles': 'Roles and permissions',
   'common.footer.project': 'Project',
   'common.footer.developedBy': 'Developed by',
-  'common.footer.stage': 'APF1 · HTML + CSS layout',
+  'common.footer.stage': 'APF2 · Professional, responsive design',
 
   'common.demo.ribbonTitle': 'Demo environment',
   'common.demo.ribbonText': 'Sample data · Not connected to production · No action saves changes',

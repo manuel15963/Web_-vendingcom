@@ -6,13 +6,13 @@
    su clase raíz sin pelear especificidad. */
 
 @import url("core/tokens.css?v=15");
-@import url("core/base.css?v=15");
-@import url("components/header.css?v=15");
+@import url("core/base.css?v=19");
+@import url("components/header.css?v=16");
 @import url("components/footer.css?v=16");
 @import url("components/buttons.css?v=15");
 @import url("components/content.css?v=15");
 @import url("components/glass.css?v=15");
-@import url("components/forms.css?v=15");
+@import url("components/forms.css?v=16");
 @import url("components/sky.css?v=15");
 @import url("pages/home.css?v=15");
 @import url("pages/solutions.css?v=15");
@@ -21,7 +21,7 @@
 @import url("pages/app-dashboard.css?v=16");
 @import url("pages/cliente.css?v=15");
 @import url("pages/clientes-listado.css?v=1");
-@import url("pages/apartadoRoles.css?v=16");
+@import url("pages/apartadoRoles.css?v=18");
 @import url("pages/rutas.css?v=15");
 @import url("pages/contact.css?v=16");
 @import url("pages/access.css?v=15");

@@ -1,4 +1,4 @@
-/* Caché del navegador (render.yaml): JS, CSS y diccionarios se guardan un año («immutable»).
+/* Caché del navegador (render.yaml): JS, CSS, diccionarios y fuentes se guardan un año («immutable»).
    Eso solo es seguro si cada referencia a ellos lleva ?v=NN (al cambiar el archivo se sube y
    cambia la URL) y si cada archivo se pide siempre con la MISMA versión (si no, se descarga dos
    veces y dos módulos con distinta URL son dos copias distintas). Y, sobre todo, si al cambiar
@@ -6,15 +6,16 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RAIZ, arbolDeMain, archivos, existe, importsCss, importsJs, leer, referenciasHtml } from './apoyo-sitio.js';
+import { RAIZ, arbolDeMain, archivos, existe, importsCss, importsJs, leer, referenciasHtml, urlsCss } from './apoyo-sitio.js';
 
-const VERSIONADOS = /^assets\/(?:js|css|i18n)\//;
+const VERSIONADOS = /^assets\/(?:js|css|i18n|fonts)\//;
 
-/** Todas las referencias del sitio a JS, CSS y diccionarios propios, con quién las hace. */
+/** Todas las referencias del sitio a JS, CSS, diccionarios y fuentes propios, con quién las hace. */
 function referenciasVersionadas(raiz = RAIZ) {
   const todas = [
     ...archivos('.html', '', raiz).flatMap((html) => referenciasHtml(html, raiz).map((r) => ({ ...r, desde: html }))),
     ...archivos('.css', 'assets/css', raiz).flatMap((css) => importsCss(css, raiz).map((r) => ({ ...r, desde: css }))),
+    ...archivos('.css', 'assets/css', raiz).flatMap((css) => urlsCss(css, raiz).map((r) => ({ ...r, desde: css }))),
     ...archivos('.js', 'assets/js', raiz).flatMap((js) => importsJs(js, raiz).map((r) => ({ ...r, desde: js }))),
   ];
   return todas.filter((r) => VERSIONADOS.test(r.ruta));
@@ -51,20 +52,18 @@ function reglasDeCache() {
 }
 
 describe('caché del navegador', () => {
-  it('render.yaml guarda un año los JS, CSS y diccionarios, y poco tiempo fuentes e imágenes', () => {
+  it('render.yaml guarda un año los JS, CSS, diccionarios y fuentes, y poco tiempo las imágenes', () => {
     const reglas = reglasDeCache();
-    for (const ruta of ['/assets/js/*', '/assets/css/*', '/assets/i18n/*']) {
+    for (const ruta of ['/assets/js/*', '/assets/css/*', '/assets/i18n/*', '/assets/fonts/*']) {
       expect(reglas[ruta]).toBe('public, max-age=31536000, immutable');
     }
-    expect(reglas['/assets/fonts/*']).toMatch(/^public, max-age=\d+$/);
     expect(reglas['/assets/images/*']).toMatch(/^public, max-age=\d+/);
-    expect(reglas['/assets/fonts/*']).not.toContain('immutable');
     expect(reglas['/assets/images/*']).not.toContain('immutable');
     // Las páginas se revalidan siempre: ninguna regla de caché para todo el sitio.
     expect(reglas['/*']).toBeUndefined();
   });
 
-  it('cada JS, CSS y diccionario se pide con ?v=NN', () => {
+  it('cada JS, CSS, diccionario y fuente se pide con ?v=NN', () => {
     const sinVersion = referenciasVersionadas()
       .filter((r) => r.version === null)
       .map((r) => `${r.desde} → ${r.valor}`);
@@ -91,8 +90,8 @@ describe('caché del navegador', () => {
   });
 
   it.skipIf(!MAIN)('un archivo que cambió respecto de main se pide con otra versión', () => {
-    // Si falla: sube el ?v= del archivo en todas sus referencias (y, si es un @import, también
-    // el de main.css en todas las páginas, porque main.css cambia).
+    // Si falla: sube el ?v= del archivo en todas sus referencias (y, si es una hoja de main.css,
+    // vuelve a generar sitio.css con node tools/generar-css.mjs y sube su ?v= en las páginas).
     expect(cambiadosSinSubirVersion(RAIZ, MAIN)).toEqual([]);
   });
 
@@ -109,9 +108,11 @@ describe('caché del navegador', () => {
     }
   });
 
-  it('la prueba ve lo que tiene que ver (páginas, @import y módulos)', () => {
+  it('la prueba ve lo que tiene que ver (páginas, @import, url() del CSS y módulos)', () => {
     const refs = referenciasVersionadas();
-    expect(refs.some((r) => r.desde.endsWith('.html') && r.ruta === 'assets/css/main.css')).toBe(true);
+    expect(refs.some((r) => r.desde.endsWith('.html') && r.ruta === 'assets/css/sitio.css')).toBe(true);
+    expect(refs.some((r) => r.desde.endsWith('.html') && r.ruta === 'assets/fonts/inter-variable.woff2')).toBe(true);
+    expect(refs.some((r) => r.desde === 'assets/css/sitio.css' && r.ruta === 'assets/fonts/inter-variable.woff2')).toBe(true);
     expect(refs.some((r) => r.desde === 'assets/css/main.css' && r.ruta.startsWith('assets/css/core/'))).toBe(true);
     expect(refs.some((r) => r.desde === 'assets/js/features/acceso.js' && r.ruta === 'assets/js/features/aurora-sky.js')).toBe(true);
   });

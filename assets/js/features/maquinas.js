@@ -281,6 +281,18 @@
     pintarAviso();
   });
 
+  /* Al volver con «Atrás» el navegador puede restaurar esta página tal como quedó (caché de ida y
+     vuelta) sin volver a ejecutar este archivo: se releen las máquinas por si el formulario creó o
+     editó alguna, y la ficha sigue en la misma máquina (con sus datos nuevos). Como el Panel. */
+  window.addEventListener('pageshow', function (evento) {
+    if (!evento.persisted) { return; }
+    var codigoFicha = enFicha ? enFicha.codigo : null;
+    maquinas = datos.leer();
+    enFicha = maquinas.find(function (maquina) { return maquina.codigo === codigoFicha; }) || maquinas[0];
+    pintar();
+    pintarFicha();
+  });
+
   pintar();
   pintarFicha();
   pintarAviso();

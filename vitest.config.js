@@ -1,5 +1,5 @@
 /* Pruebas de la landing (Vitest + jsdom) y su cobertura para SonarQube Cloud.
-   Solo para desarrollo y CI: el sitio se sigue publicando tal cual, sin build. */
+   Solo para desarrollo y CI: el sitio no se compila; Render solo copia la web con tools/publicar.mjs. */
 import { defineConfig } from 'vitest/config';
 
 /** La marca de caché que el sitio pone a sus módulos: './aurora-sky.js?v=14'. */

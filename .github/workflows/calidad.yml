@@ -1,15 +1,21 @@
-# Calidad de la landing: pruebas (Vitest + jsdom), cobertura mínima y SonarQube Cloud.
-#   · En todas las ramas del flujo: pruebas + cobertura (mínimo 80 %; 90 % si va a main).
+# Calidad de la landing: flujo de ramas, pruebas (Vitest + jsdom), cobertura mínima y SonarQube Cloud.
+#   · Cuándo corre: en cada PR hacia develop o main, en cada push a main (lo que se publica) y a
+#     mano (Actions › Calidad › Run workflow) para probar una rama sin abrir PR. No en cada push a
+#     una rama: el PR ya la prueba, y al homologar las ramas con main se repetiría el mismo commit.
+#   · En un PR, primero el flujo de ramas: feature/* (o Dependabot) → develop → main.
+#   · Pruebas + cobertura (mínimo 80 %; 90 % si va a main).
 #   · Solo en push a main o en un PR hacia main: análisis de SonarQube Cloud, esperando su
 #     quality gate. Si el repositorio no tiene el secreto SONAR_TOKEN, el paso se salta.
-# El sitio se sigue publicando tal cual (Render, sin build): nada de esto interviene en el deploy.
+# Es un check obligatorio para mergear en develop y en main. Nada de esto interviene en el deploy:
+# Render solo copia la web con tools/publicar.mjs, sin compilar.
 name: Calidad
 
 on:
   push:
-    branches: [main, develop, 'feature/**']
+    branches: [main]
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,22 +28,47 @@ jobs:
   pruebas:
     name: Pruebas, cobertura y SonarQube Cloud
     runs-on: ubuntu-latest
+    # Corre en ~1 min; si se cuelga, no gasta los minutos del mes (por defecto serían 6 horas).
+    timeout-minutes: 15
     env:
       # Solo dice si el secreto existe; el token en sí va únicamente en el paso de Sonar.
       HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
+      - name: Comprobar que el PR respeta el flujo
+        if: github.event_name == 'pull_request'
+        # Los nombres de rama llegan como variables de entorno, nunca pegados en el script: el de
+        # la rama de origen lo elige quien abre el PR y podría traer comillas o comandos.
+        env:
+          ORIGEN: ${{ github.head_ref }}
+          DESTINO: ${{ github.base_ref }}
+        run: |
+          echo "PR: $ORIGEN -> $DESTINO"
+
+          if [ "$DESTINO" = "main" ] && [ "$ORIGEN" != "develop" ]; then
+            echo "::error::Un PR hacia 'main' solo puede venir de 'develop' (llego de '$ORIGEN')."
+            echo "Primero integra tu rama en develop y luego abre el PR develop -> main."
+            exit 1
+          fi
+
+          if [ "$DESTINO" = "develop" ] && [ "${ORIGEN#feature/}" = "$ORIGEN" ] && [ "${ORIGEN#dependabot/}" = "$ORIGEN" ]; then
+            echo "::error::Un PR hacia 'develop' debe venir de una rama 'feature/*' o de Dependabot (llego de '$ORIGEN')."
+            exit 1
+          fi
+
+          echo "Flujo correcto."
+
       - name: Descargar el código
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Historia completa: Sonar la usa para el código nuevo y la autoría de cada línea.
           fetch-depth: 0
           persist-credentials: false
 
       - name: Preparar Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          # vitest 5 y jsdom 30 piden Node ^22.22 || ^24.15 || >= 26 (Node 20 ya no tiene soporte).
-          node-version: '24'
+          # La misma versión que usa Render para publicar (.node-version).
+          node-version-file: .node-version
           cache: npm
 
       - name: Instalar dependencias
@@ -91,7 +122,7 @@ jobs:
 
       - name: Guardar el informe de cobertura
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cobertura
           path: coverage/

@@ -2,10 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="Sistema web interactivo para gestionar máquinas expendedoras, inventario, rutas y recaudaciones." data-i18n-attr="content:index.meta.description">
+    <meta name="description" content="Sistema web para gestionar máquinas expendedoras: inventario, rutas y visitas de campo, recaudaciones y reportes en un solo lugar. Pruébalo con la demostración." data-i18n-attr="content:index.meta.description">
     <meta name="theme-color" content="#030914">
     <meta property="og:title" content="VENDINGCOM | Gestión inteligente de vending" data-i18n-attr="content:index.meta.ogTitle">
     <meta property="og:description" content="Centraliza máquinas, inventario, rutas y recaudaciones en una sola plataforma." data-i18n-attr="content:index.meta.ogDescription">
@@ -95,17 +95,22 @@
       ]
     }
     </script>
-    <script src="assets/js/core/lang-boot.js?v=14"></script>
+    <script src="assets/js/core/lang-boot.js?v=15"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
-    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/main.css?v=21">
-    <script src="assets/i18n/en/common.js?v=17" defer></script>
-    <script src="assets/i18n/en/index.js?v=14" defer></script>
+    <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/sitio.css?v=4">
+    <script src="assets/i18n/en/common.js?v=18" defer></script>
+    <script src="assets/i18n/en/index.js?v=15" defer></script>
     <script src="assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero: un solo canvas WebGL (aria-hidden), que se detiene fuera de
          la vista. Sin WebGL, sin JavaScript o con file://, queda el respaldo CSS del hero. -->
     <script type="module" src="assets/js/shared/site-sky.js?v=16"></script>
+    <!-- Los bloques de cada sección entran con un fundido al desplazarse (sin JS o con «reducir
+         movimiento», todo se ve desde el principio). -->
+    <script type="module" src="assets/js/shared/animacion.js?v=1"></script>
   </head>
   <body class="home-page">
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Saltar al contenido</a>
@@ -113,7 +118,7 @@
     <header class="site-header">
       <div class="container nav-shell">
         <a class="brand" href="index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria">
-          <picture><source srcset="assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture>
+          <picture><source srcset="assets/images/brand/vendingcom-logo-180.webp 1x, assets/images/brand/vendingcom-logo-360.webp 2x, assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture>
         </a>
         <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria">
           <ul class="nav-list">
@@ -419,7 +424,7 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <a class="brand brand-footer" href="index.html"><picture><source srcset="assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
+          <a class="brand brand-footer" href="index.html"><picture><source srcset="assets/images/brand/vendingcom-logo-180.webp 1x, assets/images/brand/vendingcom-logo-360.webp 2x, assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
           <p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p>
         </div>
         <div>
@@ -431,7 +436,7 @@
           <p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p>
         </div>
       </div>
-      <div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="pages/privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div>
+      <div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="pages/privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF2 · Diseño profesional y responsivo</span></div>
     </footer>
   </body>
 </html>

@@ -2,7 +2,7 @@
 
 ## Enfoque
 
-El sitio utiliza una arquitectura estática por capas, proporcional al alcance del APF1, y **espeja la organización del aplicativo real VENDINGCOM** (Angular + Ionic), que estructura su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el más extendido en front-ends modernos: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
+El sitio utiliza una arquitectura estática por capas, proporcional al alcance de los avances del Taller (APF1 y APF2), y **espeja la organización del aplicativo real VENDINGCOM** (Angular + Ionic), que estructura su código en `core/` (infraestructura transversal), `shared/` (componentes reutilizables) y `features/` (28 dominios verticales, uno por módulo). Este patrón *feature-first* (core–shared–features) es el más extendido en front-ends modernos: cada funcionalidad vive en su propia carpeta y lo transversal se concentra en un solo lugar.
 
 ## Estructura
 
@@ -10,7 +10,11 @@ El sitio utiliza una arquitectura estática por capas, proporcional al alcance d
 Web_-vendingcom/
 ├── index.html                    # Shell de entrada (espejo de home/ en la app)
 ├── 404.html                      # Página de error: Render la sirve en cualquier ruta que no exista (rutas absolutas, noindex)
-├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 11 URL canónicas
+├── favicon.ico                   # Icono de la raíz (16, 32 y 48 px) para quien lo pide sin mirar el <link rel="icon">
+├── site.webmanifest              # Instalable en el celular: nombre, colores e iconos (lo enlazan todas las páginas)
+├── .node-version                 # La versión de Node (24) que usan el CI y Render al publicar
+├── robots.txt · sitemap.xml      # SEO: qué se indexa y las 12 URL canónicas, cada una con su <lastmod>
+├── .well-known/security.txt      # A quién avisar de un fallo de seguridad (RFC 9116); vence cada año
 ├── pages/                        # Una carpeta por feature (espejo de features/<x>/pages/)
 │   ├── soluciones/
 │   │   └── index.html            # Catálogo de módulos y capacidades
@@ -32,7 +36,8 @@ Web_-vendingcom/
 │       └── roles.html            # Administración de roles y permisos (espejo de features/roles)
 ├── assets/                       # Recursos presentacionales
 │   ├── css/
-│   │   ├── main.css              # Único punto de entrada: manifiesto de capas (espejo de app.routes.ts)
+│   │   ├── main.css              # Manifiesto de capas (espejo de app.routes.ts): el orden de las hojas; fuente de sitio.css
+│   │   ├── sitio.css             # GENERADO por tools/generar-css.mjs: main.css y sus hojas en un solo archivo; es lo que cargan las páginas
 │   │   ├── core/                 # Capa transversal (espejo de core/ en la app)
 │   │   │   ├── tokens.css        # Design system: colores y medidas de VENDINGCOM
 │   │   │   ├── base.css          # Normalización, tipografía y controles base
@@ -65,8 +70,8 @@ Web_-vendingcom/
 │   │   │   └── i18n.js           # Motor de idioma ES | EN (= core/i18n · Transloco)
 │   │   ├── shared/               # Transversal (= shared/ de la app)
 │   │   │   ├── site-sky.js       # Módulo: el cielo del login en el hero de cualquier página ([data-sky]) + observeVisible
-│   │   │   ├── access-request-form.js  # Envío del formulario de la demostración
-│   │   │   └── animacion.js      # Reservado para el siguiente avance; vacío en APF1
+│   │   │   ├── access-request-form.js  # Reglas del auth-service (V1–V3) y envío del formulario de la demostración
+│   │   │   └── animacion.js      # Módulo (APF2): los bloques de cada sección entran con un fundido al desplazarse
 │   │   └── features/             # Un archivo por feature que lo necesite
 │   │       ├── acceso-boot.js    # Arranque síncrono de Acceso: marco abierto hasta que nace el cielo
 │   │       ├── acceso.js         # Módulo: conecta el cielo con la página: zonas de calma, corchetes, celebración (pausa con observeVisible de site-sky.js) y «Abrir login oficial»: pantalla de carga en la misma pestaña + despertar del auth-service
@@ -77,6 +82,9 @@ Web_-vendingcom/
 │   │       ├── nueva-maquina.js  # Crear y editar máquinas en la pestaña; vuelve al listado con ?creada= / ?editada=
 │   │       ├── clientes-listado.js # Directorio de clientes: indicadores, buscador (Ctrl/⌘ + K), filtro, orden, ficha y aviso (solo lectura, en memoria)
 │   │       └── rutas.js          # Buscador, filtro y alta/edición/baja de rutas (sessionStorage)
+│   ├── fonts/
+│   │   ├── inter-variable.woff2  # Inter, de Google Fonts, alojada en el sitio y recortada a lo que escribe (34 KB; se pide con ?v=)
+│   │   └── OFL.txt               # Su licencia (SIL Open Font License 1.1)
 │   ├── i18n/
 │   │   └── en/                   # Diccionarios en inglés (el español es el propio HTML)
 │   │       ├── common.js         # Cabecera, navegación, selector, pie y avisos de la demo
@@ -84,10 +92,13 @@ Web_-vendingcom/
 │   │                             #   maquinas, nueva-maquina, rutas, clientes, roles, error404, privacidad
 │   └── images/
 │       ├── brand/
-│       │   ├── vendingcom-logo.webp  # Logo que se sirve (24 KB), en <picture> con el PNG de respaldo
+│       │   ├── vendingcom-logo-180.webp # Logo para pantallas 1x (6 KB)
+│       │   ├── vendingcom-logo-360.webp # Logo para pantallas 2x (16 KB)
+│       │   ├── vendingcom-logo.webp  # Logo para pantallas 3x (24 KB); los tres en el srcset de un <picture> con el PNG de respaldo
 │       │   ├── vendingcom-logo.png   # Respaldo del logo (128 KB)
 │       │   ├── favicon-32.png        # Favicon: el círculo del logo a 32 px
-│       │   └── apple-touch-icon.png  # Icono de iPhone: el mismo círculo a 180 px
+│       │   ├── apple-touch-icon.png  # Icono de iPhone: el mismo círculo a 180 px
+│       │   └── icono-192.png · icono-512.png # Iconos del manifiesto: el del aplicativo (el de 512 también «maskable»)
 │       ├── og/
 │       │   └── vendingcom-og.jpg     # Imagen al compartir (1200 × 630): la portada con su cielo
 │       └── icons/
@@ -95,10 +106,26 @@ Web_-vendingcom/
 │           ├── inventory.svg
 │           └── activity.svg
 ├── tools/
-│   └── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
+│   ├── publicar.mjs              # Arma publico/, lo ÚNICO que publica Render: la web, sin el resto del repositorio
+│   ├── generar-aurora-sky.mjs    # Regenera assets/js/features/aurora-sky.js desde vendingcom-app (con su esbuild; la web no tiene build)
+│   ├── generar-css.mjs           # Regenera assets/css/sitio.css desde main.css y sus hojas (node tools/generar-css.mjs)
+│   ├── recortar-fuente.py        # Recorta la fuente a los caracteres del sitio (python3, con fontTools)
+│   ├── fuentes/
+│   │   └── inter-opsz14.woff2    # Origen del recorte: la Inter completa de Google Fonts (4.001) con opsz 14
+│   ├── servidor-local.py         # Sirve el sitio como Render (404, POST vacío y todas las cabeceras de render.yaml); lo usan el CI y quien lo prueba en local
+│   ├── capturas.mjs              # CI: fotografía todas las páginas en 3 anchos y las compara con la rama base
+│   ├── lighthouse.mjs            # CI: exige 100 en accesibilidad, buenas prácticas y SEO
+│   ├── cambios-del-sitio.mjs     # CI: ¿el PR cambia lo que se publica? Si no, capturas y Lighthouse se saltan
+│   └── vigilar-produccion.mjs    # CI: el sitio en vivo es igual al repositorio (archivos, cabeceras, 404, security.txt)
+├── .github/
+│   ├── dependabot.yml            # Versiones nuevas de las acciones y de npm: un PR al mes hacia develop
+│   └── workflows/                # Acciones fijadas por commit (GitHub lo exige), con tiempo máximo por job
+│       ├── calidad.yml           # Flujo de ramas, pruebas, cobertura mínima y SonarQube Cloud: en los PR, en main y a mano
+│       ├── visual.yml            # Capturas comparadas y Lighthouse en cada PR que cambia el sitio
+│       └── produccion.yml        # Vigilancia de producción: tras cada push a main y cada lunes
 └── docs/
     ├── ARQUITECTURA.md           # Decisiones y reglas del proyecto
-    ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación): tokens y componentes
+    ├── tema.html · tema.js       # Muestrario del tema (fuera de la navegación y no se publica): tokens y componentes
     └── legacy/                   # Archivo inicial conservado por trazabilidad
 ```
 
@@ -124,6 +151,7 @@ feature/<nombre>  ──PR 1──▶  develop  ──PR 2──▶  main
 3. **PR 2** — `develop` → `main`. Se publica lo ya integrado y probado.
 4. Nunca se hace `push` directo a `develop` ni a `main`.
 5. Cada integrante trabaja en su propia rama `feature/*` para no pisarse: las ramas se integran en `develop`, no entre ellas.
+6. Para mergear, `develop` y `main` exigen en verde **«Pruebas, cobertura y SonarQube Cloud»** (que también comprueba este flujo), **«Cambios del sitio»** y **«Lighthouse»**. Un push a una rama `feature/*` no dispara el CI (lo prueba su PR); para probarla antes: *Actions › Calidad › Run workflow* y elegir la rama.
 
 ### Comandos habituales
 
@@ -148,13 +176,14 @@ Se usa el patrón **core–shared–features** (separación de responsabilidades
 | `index.html` | `home/` | Shell de entrada y presentación. |
 | `pages/<feature>/index.html` | `features/<x>/pages/` | Cada página es un dominio vertical con carpeta propia. |
 | `assets/css/main.css` | `app.routes.ts` | Manifiesto único: declara las capas y su orden de carga. |
+| `assets/css/sitio.css` | el `styles.css` que genera `ng build` | Las hojas de `main.css` en un solo archivo (`tools/generar-css.mjs`): lo que cargan las páginas. |
 | `assets/css/core/` | `core/` | Infraestructura transversal: tokens (design system), base y responsive. |
 | `assets/css/components/` | `shared/ui` | Componentes visuales compartidos: cabecera, pie, botones, vidrio, campos, tablas, cielo. |
 | `assets/css/pages/` | `.scss` de cada feature | Estilos aislados por página; ninguna hoja importa estilos de otra. |
 | `assets/images/brand/` · `icons/` | branding vs iconos compartidos | Identidad de marca separada de la iconografía reutilizable. |
 | `assets/js/core/` | `core/i18n` (Transloco) | Motor de idioma y su arranque, comunes a todas las páginas. |
 | `assets/i18n/en/` | `i18n/en.json` de cada feature | Diccionarios en inglés: uno común y uno por página. |
-| `assets/js/shared/` | `shared/directives/` | Comportamiento reutilizable (envío del formulario de solicitud). |
+| `assets/js/shared/` | `shared/directives/` | Comportamiento reutilizable: envío del formulario de solicitud, cielo del hero y aparición al desplazarse. |
 
 **Regla del espejo:** toda página nueva del sitio declara primero en la tabla de abajo a qué feature real corresponde, y trae su propia hoja en `assets/css/pages/` sin mezclar estilos de otra página — igual que un feature de la app no importa componentes de otro feature.
 
@@ -196,7 +225,7 @@ Todo el sitio usa la noche del **login del aplicativo** (`vendingcom-app · feat
 
 Las hojas de página se cargan **después** de los componentes: una página afina un componente con su clase raíz (`.mi-pagina .vc-glass { … }`) sin pelear especificidad.
 
-**Raíces de página** (todo lo de una hoja de página va bajo la suya; `main.css` carga todas las hojas en todas las páginas, así que una regla suelta se filtraría a las demás):
+**Raíces de página** (todo lo de una hoja de página va bajo la suya; `sitio.css` lleva todas las hojas a todas las páginas, así que una regla suelta se filtraría a las demás):
 
 | Hoja | Raíz | Notas |
 | --- | --- | --- |
@@ -325,26 +354,39 @@ Las réplicas de los compañeros (`cliente.css`, `clientes-listado.css`, `aparta
 
 ## Caché, página 404, vista previa al compartir y logo
 
-- **Caché del navegador** (`render.yaml`): los JS, CSS y diccionarios se guardan un año (`immutable`); las fuentes, 30 días; las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS y diccionario se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css` e `import` de los módulos; si es un `@import`, también sube `main.css`). Lo comprueba `tests/sitio/cache.test.js`, que además compara con `main`: **si un JS, CSS o diccionario cambió y se sigue pidiendo con la misma versión, el CI falla** (sin esa subida, quien ya lo tenía seguiría con el viejo hasta un año). El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*. Una fuente que cambie debe cambiar de nombre de archivo.
+- **Caché del navegador** (`render.yaml`): los JS, CSS, diccionarios y fuentes se guardan un año (`immutable`); las imágenes, 1 día; las páginas HTML se revalidan siempre (cada despliegue se ve al instante). Es seguro porque **todo JS, CSS, diccionario y fuente se pide con `?v=NN` y con la misma versión en todo el sitio**: al cambiar un archivo se sube su `?v=` en todas sus referencias (HTML, `@import` de `main.css`, `url()` del CSS e `import` de los módulos). Lo comprueba `tests/sitio/cache.test.js`, que además compara con `main`: **si un archivo cambió y se sigue pidiendo con la misma versión, el CI falla** (sin esa subida, quien ya lo tenía seguiría con el viejo hasta un año). El sitio en Render se creó desde el panel, así que estas cabeceras, como las de seguridad, se copian en *Render › (el sitio) › Settings › Headers*.
+- **Una sola hoja de estilos** (`sitio.css`): `main.css` sigue siendo el manifiesto y cada hoja se escribe en su archivo, pero las páginas cargan `sitio.css`, que es lo mismo en una sola petición. Con `main.css` el navegador pedía primero `main.css` y, al leerlo, sus 23 `@import`, todo antes de poder pintar. `tools/generar-css.mjs` pega las hojas en el orden de `main.css`, corrige sus `url()` y quita comentarios y sangría (sin reordenar ni reescribir reglas). **Al cambiar una hoja:** se sube su `?v=` en `main.css`, se ejecuta `node tools/generar-css.mjs` y se sube `sitio.css?v=` en las páginas. `tests/tools/generar-css.test.js` falla si `sitio.css` no está al día; comparado píxel a píxel, las 14 páginas se ven exactamente igual que con `main.css`.
+- **Fuente recortada** (`tools/recortar-fuente.py`): Inter trae solo el ASCII, el español completo, la puntuación habitual y los símbolos del sitio que Inter tiene (151 caracteres; la Inter completa de Google Fonts tiene 2.849), sin cambiar la forma de ninguna letra: con el tamaño óptico de texto (opsz 14) la Inter completa es idéntica, letra por letra y en todos los pesos, a la que se servía. Conserva el eje de peso, las features que aplica el navegador y `tnum` (la única que pide el CSS). **Si el sitio escribe un carácter nuevo** que la fuente no tiene, `tests/sitio/fuente.test.js` falla y dice cuál: se añade a `CARACTERES` en el script, se vuelve a recortar y se sube el `?v=` de la fuente (en `base.css` y en el `preload` de las páginas). Las flechas, ✓ ✗ y ⌘ ya son de Inter (antes, de la fuente del sistema, con otro grosor). Los que Inter no tiene (☎ ✉ ✨ 👍…) se dibujan con una fuente del sistema; la prueba los lista en `SIN_GLIFO`.
+- **Transición entre páginas** (`@view-transition` en `core/base.css`): al pasar de una página del sitio a otra, el navegador funde la vieja con la nueva (Chrome y Edge 126+, Safari 18.2+; los demás navegan como siempre) y la cabecera se queda quieta (`view-transition-name: cabecera`). Sin fundido con «reducir movimiento». Si una página en inglés se mostrara antes de su traducción, `lang-boot.js` se salta el fundido.
+- **Instalable** (`site.webmanifest`): Chrome y Android instalan el sitio con su nombre, el color de la noche y el icono del aplicativo (192 y 512 px). Lo comprueba `tests/sitio/manifest.test.js`.
+- **Revisión visual en cada PR** (`.github/workflows/visual.yml`): `tools/capturas.mjs` fotografía todas las páginas que se publican (sin `docs/`) en 3 anchos con la rama base y con el PR, servidas como en Render, y las compara (sin animaciones ni WebGL; el suavizado de bordes no cuenta). Las diferencias solo se informan: el resumen del job dice qué cambia y el artefacto trae las diferencias en rojo. Si la herramienta no puede fotografiar o comparar una página, el job sí falla.
+- **CI que no derrocha minutos** (el repositorio es privado: cada job se cobra del cupo mensual, redondeado al minuto): cada job tiene `timeout-minutes` (sin él, uno colgado gastaría hasta 6 horas); Calidad corre en los PR, en `main` y a mano, no en cada push a una rama (al homologar las ramas se repetiría 6 veces el mismo commit); el flujo de ramas es un paso de Calidad y no un job aparte; y la revisión visual se salta cuando el PR no cambia el sitio (`tools/cambios-del-sitio.mjs`; un job saltado cuenta como aprobado). Node sale de `.node-version` en los workflows y en Render. Lo comprueba `tests/sitio/workflows.test.js`.
+- **Workflows sin inyección de scripts** (`tests/sitio/workflows.test.js`): ningún `${{ … }}` va pegado dentro de un `run:`. Los valores que elige quien abre el PR (como el nombre de su rama) llegan por `env:` y el script los lee como `"$VARIABLE"`; pegados, unas comillas o un `;` en el nombre se ejecutarían como comandos (la prueba corre el script del flujo de ramas con nombres así). Cada acción se fija por **commit**, con su versión en un comentario (`actions/checkout@3d3c42e… # v7.0.1`): una etiqueta como `v7` puede moverse a otro código, un commit no. Además, el repositorio lo exige (*Settings › Actions › Require actions to be pinned to a full-length commit SHA*): un workflow con una acción sin fijar no arranca. Las versiones nuevas las propone **Dependabot** (`.github/dependabot.yml`): un PR al mes hacia `develop` para las acciones y otro para npm, solo con versiones de al menos 14 días. `tools/lighthouse.mjs` sí falla si accesibilidad, buenas prácticas o SEO bajan de 100.
 - **Página 404** (`404.html`): Render la sirve sola, con estado 404, en cualquier ruta que no exista y a cualquier profundidad. Por eso todas sus rutas son **absolutas** (`/assets/…`, `/pages/…`), lleva `noindex` y no va al sitemap. Usa el cielo del hero, los atajos en una tarjeta de vidrio y su diccionario `en/error404.js`. Lo comprueba `tests/sitio/error404.test.js`.
-- **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
-- **Logo**: siempre `<picture>` con `vendingcom-logo.webp` y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png` y el icono de iPhone, `apple-touch-icon.png`. Lo comprueba `tests/sitio/logo.test.js`.
+- **Vista previa al compartir y SEO**: cada página lleva `link rel="canonical"`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` de 1200 × 630…) y `twitter:card` grande; `sitemap.xml` lista las mismas URL y `robots.txt` apunta a él. La descripción de cada página (la que Google muestra bajo el título) mide **110–160 caracteres**, en español y en inglés: más corta, Google la rellena con trozos de la página; más larga, la corta. Cada URL del sitemap lleva su `<lastmod>`: **al cambiar una página se pone la fecha de ese día**; la prueba la compara con el último commit que tocó el archivo. **Una página nueva** copia ese bloque de otra, cambia su URL y entra en el sitemap; lo comprueba `tests/sitio/seo.test.js`. La dirección pública es `https://web-vendingcom.onrender.com`: si cambia, cambia en esas etiquetas, en el sitemap, en `robots.txt` y en `tests/sitio/apoyo-sitio.js`.
+- **Logo**: siempre `<picture>` con el WebP en tres densidades (`srcset` con `vendingcom-logo-180.webp 1x`, `-360.webp 2x` y `vendingcom-logo.webp 3x`: cada pantalla baja el que necesita) y el PNG de respaldo, y `width="577" height="162"` (la página no salta al cargarlo). El favicon es `favicon-32.png`, el icono de iPhone, `apple-touch-icon.png`, y `/favicon.ico` responde en la raíz. Lo comprueba `tests/sitio/logo.test.js`.
+
+## Qué se publica y con qué cabeceras
+
+- **Solo la web** (`tools/publicar.mjs`): Render ejecuta `node tools/publicar.mjs` (Build Command) y publica la carpeta `publico/` (Publish Directory), que lleva las páginas, `assets/`, y lo que piden el navegador y los buscadores en la raíz (404, favicon, robots, sitemap, manifiesto y `.well-known/`). Antes publicaba el repositorio entero: cualquiera podía abrir `/package.json`, `/tests/…`, `/tools/…`, `/.github/…` o `/node_modules/…`. **Si una página nueva necesita un archivo de otra carpeta**, se añade a `PUBLICADOS`: `tests/tools/publicar.test.js` arma la carpeta y comprueba que ninguna página, hoja, módulo, icono del manifiesto ni URL del sitemap pide algo que se haya quedado fuera.
+- **Cabeceras** (`render.yaml`, copiadas en el panel de Render): además de la caché, la CSP sin nada en línea, `X-Frame-Options`, `nosniff` y `Referrer-Policy`, **`Permissions-Policy`** apaga cámara, micrófono, ubicación, pagos y USB (el sitio no los usa: tampoco un script que se colara), **`Cross-Origin-Opener-Policy: same-origin`** aísla la ventana, y el manifiesto sale como `application/manifest+json`. `tools/servidor-local.py` sirve el sitio con **todas** esas cabeceras, así que en el CI Chrome aplica la misma CSP que en producción: si bloqueara algo, lo diría en la consola y Lighthouse fallaría. Lo comprueban `tests/sitio/seguridad.test.js` y `tests/tools/servidor-local.test.js`.
+- **security.txt** (`.well-known/security.txt`, RFC 9116): a quién avisar de un fallo de seguridad. Vence a los 12 meses: **cuando la prueba avise, se renueva `Expires`**.
+- **Vigilancia de producción** (`.github/workflows/produccion.yml` con `tools/vigilar-produccion.mjs`): tras cada push a `main` (esperando hasta 10 min a que Render despliegue), cada lunes a las 8:00 y a mano, comprueba en vivo que cada archivo publicado es idéntico al del repositorio, que las cabeceras son las de `render.yaml` (el panel puede quedar distinto: se copian a mano), que lo de desarrollo da 404 (Render sigue sirviendo archivos de despliegues anteriores: se limpian con *Manual Deploy › Clear build cache & deploy*) y que a `security.txt` le quedan 30 días o más. Si algo falla, GitHub avisa por correo.
+- **HTML y CSS válidos** (`tests/sitio/validez.test.js`, en `npm test`): `html-validate` revisa cada página con las reglas del estándar y las de accesibilidad, y `css-tree` compara cada declaración de cada hoja con la gramática de su propiedad (una propiedad mal escrita o un valor que no le corresponde, que el navegador ignoraría en silencio). Vale también para los módulos de los compañeros.
 
 ## Privacidad y datos estructurados
 
 - **Política de privacidad** (`pages/privacidad/`): la exige la Ley N.° 29733 porque el formulario de Contacto recoge datos personales. Se enlaza desde el pie de todas las páginas (`common.footer.privacy`) y desde la casilla de consentimiento (se abre en otra pestaña para no perder lo escrito). Nombra cada dato que envía el formulario, los proveedores y dónde están (Google Cloud `us-west1`, Supabase en AWS `us-west-2`, Gmail y Render), el correo para ejercer los derechos y que no hay cookies. **Si el formulario pide un dato nuevo, o cambia un proveedor, primero se actualiza la política** (y su fecha): lo comprueba `tests/sitio/privacidad.test.js`.
 - **Datos estructurados** (JSON-LD de schema.org, en el `<head>`): la portada describe la organización, el sitio y sus preguntas frecuentes (las mismas, letra por letra, que se ven); cada página interior, su ruta de navegación (`BreadcrumbList`), con las mismas URL que su canonical y el sitemap. No son JavaScript: la CSP no los bloquea. Lo comprueba `tests/sitio/datos-estructurados.test.js`. Una página nueva añade su bloque de migas.
 
-## Reglas del APF1
+## Reglas del sitio (desde el APF1)
 
-- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el listado y el formulario de Máquinas (`assets/js/features/maquinas*.js` y `nueva-maquina.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
-- El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script solo intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
-- `assets/js/shared/animacion.js` se conserva vacío y no está enlazado en ninguna página.
+- El HTML y el CSS sostienen todo el sitio por sí solos, en español. El JavaScript es **mejora progresiva**: el idioma (`assets/js/core/`), la aparición de las secciones al desplazarse (`assets/js/shared/animacion.js`: sin él, o con «reducir movimiento», todo se ve desde el principio), el envío de la solicitud de acceso (`assets/js/shared/access-request-form.js`), el módulo de rutas (`assets/js/features/rutas.js`), el directorio de clientes (`assets/js/features/clientes-listado.js`), el listado y el formulario de Máquinas (`assets/js/features/maquinas*.js` y `nueva-maquina.js`), el cielo de aurora de la página Acceso y su pantalla de carga al abrir el login (`assets/js/features/acceso*.js` + `aurora-sky.js`, WebGL; sin él queda el fondo CSS y el enlace del login navega solo) y el cielo del hero de las demás páginas (`assets/js/shared/site-sky.js`, mismo motor). Sin JavaScript la página se ve completa en español y el selector de idioma no se muestra.
+- El formulario conserva su validación nativa de HTML y sigue siendo válido sin JavaScript; el script añade las reglas del auth-service (ver *Solicitud de acceso*) e intercepta el envío. Si el navegador no lo ejecuta, el formulario no queda roto.
 - La navegación es mediante enlaces HTML relativos, siempre con `index.html` explícito (compatible con apertura directa vía `file://`).
-- Todas las páginas enlazan la hoja de estilos como `main.css?v=18` (la misma versión en todas), y **cada `@import` dentro de `main.css` lleva su propio `?v=`**: la versión del `<link>` no invalida los archivos importados, así que sin esto un navegador con caché seguiría usando capas antiguas.
+- Todas las páginas enlazan la misma hoja, `sitio.css?v=NN` (generada desde `main.css`; ver *Una sola hoja de estilos*). **Cada `@import` dentro de `main.css` sigue llevando su propio `?v=`**, para que `main.css` también funcione suelto con la caché al día.
 - El formulario usa validaciones nativas de HTML.
 - Todas las páginas comparten header, navegación, identidad visual y footer.
-- La estructura está preparada para incorporar JavaScript en un siguiente avance sin reorganizar el proyecto (`assets/js/shared/` espeja `shared/directives/` de la app).
 - Los selectores `.faq-section`, `.preview-dashboard`, `.preview-machines` y `.preview-workflow` de `index.html` son anclas semánticas sin estilos propios (variantes previstas para un avance posterior).
 
 ## Idioma (ES | EN)
@@ -357,7 +399,7 @@ El sitio se lee en español o en inglés con el selector **ES | EN** de la cabec
 <head>
   lang-boot.js   (síncrono)  lee 'vendingcom_landing_lang', pone <html lang> y, si es 'en',
                              oculta el contenido (html.i18n-pending) — tope de 700 ms
-  main.css
+  sitio.css
   en/common.js   (defer) ┐
   en/<pagina>.js (defer) ├─ diccionarios: window.VC_I18N_EN
   core/i18n.js   (defer) ┘  motor: aplica el idioma, engancha el selector y muestra la página
@@ -368,7 +410,7 @@ El sitio se lee en español o en inglés con el selector **ES | EN** de la cabec
 - **Sin parpadeo:** al cargar en inglés el contenido espera oculto (`html.i18n-pending body { visibility: hidden }`, en `core/base.css`) hasta que el motor aplica la traducción; se muestra cuando ya corrieron los scripts de página con `defer`. Si algo falla, a los 700 ms se muestra igual (en español, con `<html lang="es">` para que el lector de pantalla no lo lea con voz inglesa): nunca queda en blanco. Si `i18n.js` no llega a correr (no cargó o lo bloquearon), al terminar la carga la página se muestra ya en español y el selector se oculta (no haría nada); el selector sí ocupa su sitio desde la primera pintura, para que la navegación no salte cuando el motor llega tarde.
 - **Persistencia:** la elección se guarda en `localStorage` (`vendingcom_landing_lang`) y vale para todas las páginas, al recargar y en las demás pestañas abiertas.
 - **Fundido:** el cambio usa `document.startViewTransition` si el navegador lo tiene; si no, o si la persona pide menos movimiento (`prefers-reduced-motion`), el cambio es directo y la pastilla no se desliza.
-- **CSP:** todo son scripts propios (`script-src 'self'`), sin código en línea ni `onclick`: el motor engancha los clics.
+- **CSP:** todo son scripts propios (`script-src 'self'`), sin código en línea ni `onclick`: el motor engancha los clics. Tampoco hay estilos en línea (`style-src 'self'`, sin `'unsafe-inline'`): ni `style="…"` en el HTML ni en el que arman los scripts, que cambian estilos con `element.style` (la CSP lo permite).
 
 ### Cómo se marca un texto
 
@@ -381,7 +423,7 @@ El sitio se lee en español o en inglés con el selector **ES | EN** de la cabec
 - **Claves:** `<pagina>.<seccion>.<clave>` (p. ej. `index.hero.title`); las comunes, `common.*`. Si falta una clave, se queda el español.
 - **Textos que genera JavaScript** (avisos del formulario, filas y ventana de rutas): `window.vcT('clave', 'Texto en español con {dato}', { dato: valor })` devuelve el texto en el idioma activo. El script escucha `document.addEventListener('vc:langchange', …)` (detalle `{ lang }`) para repintar lo que ya mostró.
 - **API global:** `vcLang()` → `'es' | 'en'`; `vcT(clave, textoEs, params)`; `vcSetLang(lang)`; `vcApplyI18n(raiz)` vuelve a aplicar el idioma a un trozo de página.
-- **Avisos de validación de los formularios:** el navegador escribe los suyos («Completa este campo») en el idioma del navegador, no en el de la página. Con la página en inglés, el motor les cambia el texto por los de `common.validation.*` (`setCustomValidity` al fallar el campo; mientras se escribe se rehace en inglés y se quita cuando el campo ya es válido, al volver a enviar y al cambiar de idioma). En español no se toca nada: quedan los del navegador. La validación sigue siendo la nativa de HTML, en todos los formularios y sin código por página.
+- **Avisos de validación de los formularios:** el navegador escribe los suyos («Completa este campo») en el idioma del navegador, no en el de la página. Con la página en inglés, el motor les cambia el texto por los de `common.validation.*` (`setCustomValidity` al fallar el campo; mientras se escribe se rehace en inglés y se quita cuando el campo ya es válido, al volver a enviar y al cambiar de idioma). En español no se toca nada: quedan los del navegador. La validación sigue siendo la nativa de HTML, en todos los formularios y sin código por página, salvo Contacto: allí `access-request-form.js` pone sus propios avisos (las reglas del auth-service, en el idioma de la página) y el motor los respeta (solo cambia los que puso él).
 - **Los datos no se traducen**, igual que en el aplicativo: nombres de clientes, ubicaciones, rutas, almacenes y personas de la demostración se quedan como están; se traduce la interfaz (etiquetas, estados de catálogo, fechas, avisos). En rutas el estado se guarda en español (`Activo`) y solo se traduce la etiqueta que se ve.
 - **Terminología:** la misma del aplicativo en inglés (Dashboard, Customers, Collections, Operations, Sign in…).
 
@@ -416,6 +458,24 @@ Los estilos están en `components/header.css` (la cabecera es siempre la oscura 
 | Imágenes o multimedia | Logo oficial VENDINGCOM en header y footer, con texto alternativo. |
 | Formulario sin JavaScript | `pages/contacto/index.html`, con nombre, correo, mensaje y validación nativa HTML. El envío al aplicativo se añadió después como mejora progresiva, sin quitar esa validación. |
 | CSS básico | Colores en `core/tokens.css`, tipografía y controles en `core/base.css`, espaciado y adaptación en las capas de página y `core/responsive.css`. |
+
+## Matriz de cumplimiento APF2
+
+Enfoque del APF2: **diseño profesional + responsividad (CSS avanzado)**. Las cifras se cuentan en las hojas de `assets/css/` (sin `sitio.css`, que las repite).
+
+| Requisito del entregable | Implementación en el proyecto |
+| --- | --- |
+| Paleta de colores profesional | Tema «Noche del Pacífico», la del login del aplicativo: 89 variables en `core/tokens.css` (noche `#030914`, azul `#1F86FF`, turquesa `#39D6CF`, lima `#8CC63F`), con contraste medido (ver *Tema*). Muestrario vivo: `docs/tema.html`. |
+| Tipografías externas (Google Fonts) | **Inter, de Google Fonts** (licencia OFL, `assets/fonts/OFL.txt`), alojada en el sitio en lugar de enlazada a `fonts.googleapis.com`: la CSP solo admite fuentes propias, no se envía a Google la IP de cada visitante y se precarga. Un solo archivo variable con todos los pesos (400–900), recortado a los caracteres que escribe el sitio (34 KB en lugar de 48; lo vigila `tests/sitio/fuente.test.js`). |
+| Iconos (Font Awesome o similar) | Iconos **SVG propios** (52 en las páginas, más `assets/images/icons/`), sin Font Awesome ni CDN: la CSP solo admite recursos del sitio. Las flechas, ✓ ✗ y ⌘ del texto, con la propia Inter. |
+| Adaptación a desktop, tablet y móvil | 94 reglas `@media` con cortes de 350 a 1180 px. Las 13 páginas, comprobadas en Chrome a 1440, 820 y 390 px, sin desplazamiento horizontal. |
+| Flexbox | `display: flex` en 110 reglas (cabecera, botones, tarjetas, filas de la demo). |
+| Grid Layout | `display: grid` en 93 reglas, con 112 plantillas de filas y columnas (rejillas de tarjetas, héroes, réplicas). |
+| Transiciones (hover, botones) | 89 transiciones y 101 estilos `:hover` (botones, tarjetas, enlaces, selector ES \| EN). |
+| Animaciones básicas | 42 animaciones `@keyframes` (corchetes de luz, cielo, carga del login), el cielo animado del encabezado la **aparición de las secciones al desplazarse** (`assets/js/shared/animacion.js`) y el **fundido entre páginas** (`@view-transition`). Todas respetan «reducir movimiento». |
+| Imágenes adaptativas | El logo en `<picture>` con WebP en tres densidades (1x, 2x y 3x) y PNG de respaldo, con `width`/`height`; medidas fluidas con `clamp()` en 71 reglas; `max-width: 100%` en las imágenes. |
+| Distribución equilibrada | Contenedor con ancho máximo (`.container`), rejillas Grid y espaciado de los tokens en todas las páginas. |
+| Rendimiento (además) | Una sola hoja de estilos (`sitio.css`) en lugar de 24 peticiones encadenadas. Lighthouse (móvil): accesibilidad, buenas prácticas y SEO 100 en todas las páginas medidas; en local, el rendimiento pasó de 77–80 a 89–92 y las peticiones por página de ~36 a ~14 con la hoja única. |
 
 ## Demostración del aplicativo
 
@@ -486,19 +546,45 @@ Los iconos e ilustración provienen del propio aplicativo (`assets/dashboard/`),
 
 ## Solicitud de acceso
 
-El formulario de `pages/contacto/index.html` envía la solicitud al aplicativo:
+El formulario de `pages/contacto/index.html` pide **la demostración** (`requestType` 3) al aplicativo:
 
 ```text
-formulario  ──POST──▶  /api/v1/auth/access-requests  (auth-service, Cloud Run)
-                              │
-                              ├──▶ correo al solicitante: "en revisión"
-                              └──▶ bandeja del administrador en el aplicativo
-                                        │
-                                        └──▶ aprobar → crear usuario → correo con
-                                             el código para definir su contraseña
+formulario  ──POST (JSON)──▶  /api/v1/auth/access-requests  (auth-service, Cloud Run)
+                                     │
+                                     └──▶ correo al instante con el enlace a la demostración
+                                               │
+                                               └──▶ el aplicativo real con datos de prueba, sin cuenta
+                                                         │
+                                                         └──▶ «Contratar» desde dentro: elige un plan y
+                                                              la solicitud llega a la bandeja del dueño
+                                                              de la plataforma, que revisa y crea la cuenta
 ```
 
-Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `correo` → `email`, y el motivo junto al mensaje forman `reason`.
+Los campos se traducen al contrato del servicio: `nombre` → `fullName`, `correo` → `email`, `telefono` → `phoneNumber` y el mensaje → `reason`. La web solo pide la demostración: contratar se decide dentro, con el producto visto (`assets/js/shared/access-request-form.js`). Contacto y la tarjeta «Solicita autorización» de Acceso cuentan este mismo flujo.
+
+**Validación: las mismas reglas que el auth-service y el aplicativo.** El auth-service rechaza con un 400 lo que no las cumple, así que la web las comprueba antes de enviar, con los mismos literales: `access-request-form.js` lleva una copia literal de `access-request-rules.ts` del aplicativo (que repite las de `ReglasSolicitudAcceso` del backend) y las pruebas usan la misma tabla de casos que los otros dos (`tests/shared/access-request-form.test.js`).
+
+| Campo (contrato) | Normalización | Regla | Sin JavaScript |
+| --- | --- | --- | --- |
+| Nombre (`fullName`) | Al salir del campo y al enviar: sin espacios en los extremos y cada racha interior → uno | 3 a 150 caracteres y al menos una letra; obligatorio | `minlength="3"`, `maxlength="150"`, `required` |
+| Correo (`email`) | Al salir del campo y al enviar: sin espacios en los extremos y en minúsculas | `^[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$` y hasta 120; obligatorio | `type="email"`, `required` (sin `pattern`: con el flag `v` de los navegadores la clase `[a-z0-9_%+-]` es inválida y el atributo se ignoraría; además distingue mayúsculas; sin `maxlength`: ver abajo) |
+| Celular (`phoneNumber`) | Al escribir o pegar: el campo solo admite dígitos y como mucho 9; pegar o teclear «+51 987 654 321», «0051…», «987-654-321» o «(987) 654.321» deja `987654321` | 9 dígitos que empiezan por 9; opcional | `pattern="9[0-9]{8}"`, `maxlength="20"`, `inputmode="numeric"` |
+| Mensaje (`reason`) | Al enviar: sin espacios en los extremos | Hasta 500; opcional | — (sin `maxlength`: ver abajo) |
+
+- Los espacios son una clase **explícita** (los ASCII más NBSP, espacio de cifra, NNBSP y BOM, que llegan al pegar), nunca `\s` ni `trim()`: no significan lo mismo en Java y en JavaScript. Las pruebas lo fijan con los casos del aplicativo (los invisibles en los extremos) y con U+3000, que `trim()` y `\s` sí tocan y Java no: un correo que empieza por U+3000 no vale y dos U+3000 entre «Ana» y «Torres» no se colapsan.
+- **El correo y el mensaje no llevan `maxlength`:** el navegador recorta **en silencio** lo que se pega. Medido en Chrome: un correo de 123 caracteres «…@empresa.com.pe» quedaba en «…@empresa.com», **otro correo válido** al que se mandaría el acceso, y un mensaje de 614 perdía el final sin aviso. Sin el atributo, lo pegado se queda entero y la regla explica el máximo (120 y 500) con su aviso. Sin JavaScript el formulario no se envía (`<noscript>`), así que el atributo no protegía ningún envío. El celular sí lo lleva (20): lo que pasa de ahí queda bloqueado con su aviso, no se convierte en otro número válido.
+- **`type="email"` añade las reglas del navegador** a la del servicio, y no coinciden del todo (se acepta así, a propósito): es **más estricto** con dominios que no existen en DNS (una etiqueta que empieza o acaba en guion, o de más de 63 caracteres, como `maria@-empresa.com`): el navegador lo marca con **su** aviso (en inglés, el de `common.validation.email`), no con el nuestro, y no se llega a enviar; y es **más permisivo** con los dominios con tildes o eñes: Chrome guarda `maria@ñandú.pe` como `maria@xn--and-6ma2c.pe` (punycode), que la regla y el servicio aceptan y que se puede entregar, aunque el aviso de «enviado» lo nombra así. Ninguno de los dos casos produce un 400.
+- Cada campo fija su aviso con `setCustomValidity` (los textos del aplicativo, en español en el script y en inglés en `contacto.validation.*` de `assets/i18n/en/contacto.js`): el navegador enseña **ese** texto en su globo y marca el campo (`:user-invalid`). Como el evento `submit` solo llega con el formulario ya válido, la validez se fija antes: al escribir, al salir del campo y al pulsar el botón (también con Intro). Al cambiar de idioma se repintan.
+- Se envía lo normalizado; el teléfono y el mensaje vacíos viajan como `""` (el servicio los guarda como no enviados).
+- **400 con detalle por campo** (`VALIDATION_ERROR`, el auth-service nuevo): además de `message` («phoneNumber: El celular…»), trae `fieldErrors: [{ field, message }]`. Cada error de un campo de la página se pone en ese campo (su globo; el foco va al primero en el orden del formulario) y el aviso lo explica sin el nombre técnico. Con el mismo dato el envío se frena (fallaría igual); al cambiar el campo, se quita. En inglés el campo dice «Please check this field.» y el aviso es el propio (el servicio responde en español). Sin `fieldErrors` (el backend anterior, u otro código) se muestra `message` como siempre.
+- **Privacidad:** la página nunca dice si un correo ya tiene usuario: el aviso de «enviado» es el mismo para cualquier correo y no se lee nada de la respuesta (el auth-service tampoco consulta los usuarios en este envío).
+- **Orden de despliegue:** esta web (más estricta que el backend anterior y compatible con él) sale antes que el auth-service nuevo; al revés, la web en producción daría 400 a quien escriba un fijo o un correo que la regla nueva no admite.
+
+**Formularios sin datos en la dirección** (`tests/sitio/formularios.test.js`): un formulario por GET pone lo escrito en la URL (historial y registros del servidor), y Render contesta a un POST con una página vacía. Por eso el de Contacto va por POST (sin JavaScript no puede enviarse, y un `<noscript>` lo dice); los de la demostración (Clientes, Roles, Nueva máquina, Rutas, muestrario) no llevan `name` en sus campos: el navegador valida igual y la confirmación se ve, pero lo escrito no sale de la página; y el buscador de Máquinas sí va por GET (`role="search"`), porque buscar un código no es un dato personal.
+
+**Diálogos accesibles:** las ventanas que un script abre (Rutas, la ficha de Clientes, la carga del login en Acceso) llevan `aria-modal="true"` y, mientras están abiertas, dejan **inerte** el resto de la página (atributo `inert`): ni el Tab ni el lector de pantalla salen de ellas; al cerrarlas el foco vuelve a donde estaba. Las réplicas estáticas de un formulario modal (`clientes/cliente.html`, `demo/nueva-maquina.html`) son contenido normal: un `<section>` con su título (`aria-labelledby`), no diálogos.
+
+**Trampa para robots** en Contacto: un campo (`.vc-trampa`) que una persona no ve, no alcanza con el teclado (`tabindex="-1"`) ni oye con un lector de pantalla (`aria-hidden`). Un robot que rellena todo lo rellena: entonces el formulario contesta «enviado» y no manda nada. No sustituye al límite del auth-service (por correo y por conexión), lo complementa, y no es un dato personal: nunca se envía.
 
 **Requisito de despliegue:** el origen donde se publique este sitio debe estar en la variable `CORS_ALLOWED_ORIGINS` del auth-service. Sin eso el navegador bloquea el envío, aunque el formulario esté bien.
 

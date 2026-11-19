@@ -610,3 +610,70 @@ describe('rutas.js · idioma', () => {
     expect(filas().map((f) => f[5])).toEqual(['Active', 'Active', 'Paused']);
   });
 });
+
+describe('rutas.js · el foco no sale de la ventana', () => {
+  const inertes = () => Array.from(document.querySelectorAll('[inert]'));
+
+  it('al abrir, todo lo de fuera queda inerte (cabecera, buscador, tabla) y la ventana no; al cerrar, nada', async () => {
+    await abrirPagina();
+    $('#nuevaRuta').focus();
+    $('#nuevaRuta').click();
+
+    expect(inertes().length).toBeGreaterThan(0);
+    expect(inertes().some((elemento) => elemento.contains(modal()))).toBe(false);
+    for (const fuera of ['.site-header', '.site-footer', '#busqueda', '#tablaRutas']) {
+      expect($(fuera).closest('[inert]'), fuera).not.toBeNull();
+    }
+
+    pulsarTecla('Escape');
+    expect(inertes()).toEqual([]);
+    expect(document.activeElement).toBe($('#nuevaRuta'));
+  });
+
+  it('lo que ya estaba inerte antes de abrir sigue inerte al cerrar', async () => {
+    await abrirPagina();
+    $('.site-footer').setAttribute('inert', '');
+
+    $('#nuevaRuta').click();
+    $('.modal-head [data-cerrar]').click();
+
+    expect(inertes()).toEqual([$('.site-footer')]);
+  });
+
+  it('tras guardar una edición, el foco vuelve al «Editar» de esa ruta en la tabla repintada', async () => {
+    await abrirPagina();
+    botonDeFila('editar', 'RT-002').focus();
+    botonDeFila('editar', 'RT-002').click();
+    rellenar({ nombre: 'Ruta Centro Lima' });
+
+    pulsarGuardar();
+
+    expect(ventanaAbierta()).toBe(false);
+    expect(document.activeElement).toBe(botonDeFila('editar', 'RT-002'));
+  });
+
+  it('si la ruta guardada ya no se ve (por la búsqueda), el foco va a «Añadir ruta»', async () => {
+    await abrirPagina();
+    buscar('Norte');
+    botonDeFila('editar', 'RT-001').focus();
+    botonDeFila('editar', 'RT-001').click();
+    rellenar({ nombre: 'Ruta Oeste' });
+
+    pulsarGuardar();
+
+    expect(codigos()).toEqual([]);
+    expect(document.activeElement).toBe($('#nuevaRuta'));
+  });
+
+  it('si la tabla se repinta con la ventana abierta y se cierra sin guardar, el foco va a «Añadir ruta»', async () => {
+    const motor = await instalarMotorDeIdioma();
+    await abrirPagina();
+    botonDeFila('editar', 'RT-003').focus();
+    botonDeFila('editar', 'RT-003').click();
+
+    motor.cambiar('en');
+    pulsarTecla('Escape');
+
+    expect(document.activeElement).toBe($('#nuevaRuta'));
+  });
+});

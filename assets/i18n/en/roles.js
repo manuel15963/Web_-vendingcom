@@ -1,7 +1,7 @@
 /* Diccionario inglés de pages/apartadoRoles/roles.html (features/admin del aplicativo). */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'roles.meta.title': 'Roles · Demo | VENDINGCOM',
-  'roles.meta.description': 'Visual demo of VENDINGCOM roles and permissions management.',
+  'roles.meta.description': 'Mockup of VENDINGCOM roles and permissions management: what each user can see and do as an Administrator, Supervisor or Operator.',
 
   'roles.context.title': 'Roles and permissions',
   'roles.context.text': 'In VENDINGCOM, roles define what each user can see and do: Administrator, Supervisor and Operator. This mockup reproduces the role administration screen without connecting to the system.',
@@ -44,6 +44,20 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'roles.perm.operations': 'Record operations',
 
   'roles.table.yes': 'Yes',
+
+  'roles.user.title': 'Add a new user',
+  'roles.user.subtitle': 'Fill in the details to register a user and assign them a role.',
+  'roles.user.permsIntro': 'The user will get the permissions of the role you choose:',
+  'roles.user.permAdmin': 'Administrator: manages users, views the audit log and records operations',
+  'roles.user.permSup': 'Supervisor: views the audit log and records operations',
+  'roles.user.permOpe': 'Operator: records operations',
+  'roles.user.name': 'Full name',
+  'roles.user.namePlaceholder': 'e.g. María Pérez',
+  'roles.user.email': "User's email",
+  'roles.user.role': 'Assigned role',
+  'roles.user.choose': 'Select a role',
+  'roles.user.submit': 'Register user',
+  'roles.user.confirmation': "Validation complete. This mockup doesn't create real users.",
 
   'roles.form.title': 'Add a new role',
   'roles.form.subtitle': 'Fill in the details to request a new role.',

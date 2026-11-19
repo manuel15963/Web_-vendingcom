@@ -476,3 +476,30 @@ describe('clientes-listado.js · idioma', () => {
     },
   );
 });
+
+describe('clientes-listado.js · el foco no sale de la ficha', () => {
+  const inertes = () => Array.from(document.querySelectorAll('[inert]'));
+
+  it('con la ficha abierta, todo lo de fuera queda inerte (cabecera, buscador, lista) y la ficha no; al cerrar, nada', async () => {
+    await abrirPagina();
+    botonDe('ver', 'Corporación Andina S.A.C.').click();
+
+    expect(inertes().some((elemento) => elemento.contains($('#clVelo')))).toBe(false);
+    for (const fuera of ['.site-header', '.site-footer', '#clBusqueda', '#clFilas']) {
+      expect($(fuera).closest('[inert]'), fuera).not.toBeNull();
+    }
+
+    $('.cl-ficha-cerrar').click();
+    expect(inertes()).toEqual([]);
+  });
+
+  it('lo que ya estaba inerte antes de abrir sigue inerte al cerrar', async () => {
+    await abrirPagina();
+    $('.site-footer').setAttribute('inert', '');
+
+    botonDe('ver', 'Corporación Andina S.A.C.').click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    expect(inertes()).toEqual([$('.site-footer')]);
+  });
+});

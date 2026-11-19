@@ -5,16 +5,21 @@
    Los componentes (botones, vidrio, campos, tablas…) viven en components/.
    ================================================================ */
 
-/* Tipografía propia (fuente local auto-alojada, no depende de un CDN externo).
-   Inter variable: un solo archivo cubre todos los pesos que usa el sistema
-   (400–900, incluidos los intermedios como 650 o 720). Se sirve desde el propio
-   sitio, así que cumple la política de seguridad (font-src 'self'). */
+/* Tipografía: Inter, de Google Fonts (https://fonts.google.com/specimen/Inter), de Rasmus
+   Andersson y The Inter Project Authors, con licencia SIL Open Font License 1.1 (OFL; el texto
+   va junto a la fuente, en assets/fonts/OFL.txt).
+   Alojada localmente, no enlazada a fonts.googleapis.com:
+   - seguridad: la política del sitio solo permite fuentes propias (font-src 'self');
+   - privacidad: enlazarla enviaría a Google la IP de cada visitante;
+   - rendimiento: se precarga (<link rel="preload">) y no espera a otro servidor.
+   Inter variable: un solo archivo cubre todos los pesos que usa el sistema (400–900, incluidos
+   los intermedios como 650 o 720). */
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../../fonts/inter-variable.woff2") format("woff2");
+  src: url("../../fonts/inter-variable.woff2?v=3") format("woff2");
 }
 
 * {
@@ -313,6 +318,33 @@ html.i18n-pending body {
   animation-duration: 220ms;
 }
 
+/* Al pasar de una página del sitio a otra, el navegador también funde la vieja con la nueva (View
+   Transitions entre documentos: Chrome y Edge 126+, Safari 18.2+; los demás navegan como siempre).
+   La cabecera, igual en todas, no se funde: se queda quieta (view-transition-name en header.css).
+   En inglés, mientras el texto espera su traducción, lang-boot.js se salta el fundido. */
+@view-transition {
+  navigation: auto;
+}
+
+/* ---- Aparición al desplazarse (assets/js/shared/animacion.js) ----
+   Solo bajo html.vc-animar, que pone el módulo: sin JavaScript, sin IntersectionObserver o con
+   «reducir movimiento» nada se esconde. Se mueve con translate (no transform) para no pisar el
+   hover de las tarjetas; al terminar, el módulo quita las clases y el bloque vuelve a lo suyo.
+   --vc-retraso escalona los bloques de un mismo contenedor. */
+html.vc-animar .vc-revelar {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--vc-retraso, 0ms);
+}
+
+html.vc-animar .vc-revelar.vc-revelado {
+  opacity: 1;
+  translate: none;
+}
+
 /* Menos transparencia (macOS/iOS «Reducir transparencia»): sin velos de aurora de fondo. */
 @media (prefers-reduced-transparency: reduce) {
   body::before {
@@ -331,5 +363,17 @@ html.i18n-pending body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Sin fundido al cambiar de página. */
+  @view-transition {
+    navigation: none;
+  }
+
+  /* Si se activa con la página abierta, lo que faltaba aparecer aparece ya, sin moverse. */
+  html.vc-animar .vc-revelar {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }

@@ -2,11 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vendingcom-auth-service-529455822408.us-west1.run.app; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#030914">
-    <meta name="description" content="Demostración del módulo de gestión y estado de máquinas de VENDINGCOM." data-i18n-attr="content:maquinas.meta.description">
+    <meta name="description" content="Maqueta del módulo de máquinas de VENDINGCOM: busca, filtra por estado, abre la ficha de cada máquina expendedora y regístrala o edítala con datos de prueba." data-i18n-attr="content:maquinas.meta.description">
     <title data-i18n="maquinas.meta.title">Máquinas · Demostración | VENDINGCOM</title>
     <link rel="canonical" href="https://web-vendingcom.onrender.com/pages/demo/maquinas.html">
     <!-- Vista previa al compartir (WhatsApp, LinkedIn, X…): Open Graph y tarjeta grande. -->
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_PE">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Máquinas · Demostración | VENDINGCOM" data-i18n-attr="content:maquinas.meta.title">
-    <meta property="og:description" content="Demostración del módulo de gestión y estado de máquinas de VENDINGCOM." data-i18n-attr="content:maquinas.meta.description">
+    <meta property="og:description" content="Maqueta del módulo de máquinas de VENDINGCOM: busca, filtra por estado, abre la ficha de cada máquina expendedora y regístrala o edítala con datos de prueba." data-i18n-attr="content:maquinas.meta.description">
     <meta property="og:url" content="https://web-vendingcom.onrender.com/pages/demo/maquinas.html">
     <meta property="og:image" content="https://web-vendingcom.onrender.com/assets/images/og/vendingcom-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -49,13 +49,15 @@
       ]
     }
     </script>
-    <script src="../../assets/js/core/lang-boot.js?v=14"></script>
+    <script src="../../assets/js/core/lang-boot.js?v=15"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
-    <link rel="preload" href="../../assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/main.css?v=21">
-    <script src="../../assets/i18n/en/common.js?v=17" defer></script>
-    <script src="../../assets/i18n/en/maquinas.js?v=15" defer></script>
+    <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="preload" href="../../assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/sitio.css?v=4">
+    <script src="../../assets/i18n/en/common.js?v=18" defer></script>
+    <script src="../../assets/i18n/en/maquinas.js?v=16" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -65,7 +67,7 @@
 
     <header class="site-header">
       <div class="container nav-shell">
-        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
+        <a class="brand" href="../../index.html" aria-label="VENDINGCOM, página principal" data-i18n-attr="aria-label:common.brand.aria"><picture><source srcset="../../assets/images/brand/vendingcom-logo-180.webp 1x, ../../assets/images/brand/vendingcom-logo-360.webp 2x, ../../assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a>
         <nav aria-label="Navegación principal" data-i18n-attr="aria-label:common.nav.aria"><ul class="nav-list"><li><a class="nav-link" href="../../index.html" data-i18n="common.nav.home">Inicio</a></li><li><a class="nav-link" href="../soluciones/index.html" data-i18n="common.nav.solutions">Soluciones</a></li><li><a class="nav-link active" href="index.html" aria-current="page" data-i18n="common.nav.demo">Demostración</a></li><li><a class="nav-link" href="../contacto/index.html" data-i18n="common.nav.contact">Contacto</a></li>
             <li><a class="nav-link" href="../acceso/index.html" data-i18n="common.nav.access">Acceso</a></li></ul></nav>
         <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.aria"><button type="button" class="lang-option" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button><span class="lang-thumb" aria-hidden="true"></span></div>
@@ -100,7 +102,7 @@
 
             <div class="vc-app-content">
               <div class="vc-machine-page">
-                <form action="maquinas.html" method="get">
+                <form action="maquinas.html" method="get" role="search">
                   <div class="vc-search-bar">
                     <span class="vc-search-icon" aria-hidden="true"></span>
                     <label class="vc-sr-only" for="buscar" data-i18n="maquinas.search.label">Buscar por código, serie o modelo</label>
@@ -120,7 +122,7 @@
 
                 <p class="vc-list-notice" id="avisoMaquinas" role="status"></p>
 
-                <div class="vc-machine-cards" aria-label="Máquinas de demostración" data-i18n-attr="aria-label:maquinas.cards.aria">
+                <div class="vc-machine-cards" role="group" aria-label="Máquinas de demostración" data-i18n-attr="aria-label:maquinas.cards.aria">
                   <article class="vc-machine-card">
                     <span class="vc-avatar">SM</span>
                     <div class="vc-machine-info"><strong>Snack Master 3000</strong><div><small>VEND-000001 · Snacks</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill high" data-i18n="maquinas.card.m1Fill">82% llena</span></div></div>
@@ -128,12 +130,12 @@
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">CV</span>
-                    <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small data-i18n="maquinas.card.m2Subtitle">VEND-000008 · Combinada</small><span class="vc-status" data-i18n="maquinas.status.maintenance">En mantenimiento</span><span class="vc-fill low" data-i18n="maquinas.card.m2Fill">31% llena · 2 agotadas</span><span class="vc-maint-alert overdue" title="Mantenimiento vencido" aria-label="Mantenimiento vencido" data-i18n-attr="title:maquinas.card.maintOverdue; aria-label:maquinas.card.maintOverdue">!</span></div></div>
+                    <div class="vc-machine-info"><strong>Combo Vend Pro</strong><div><small data-i18n="maquinas.card.m2Subtitle">VEND-000008 · Combinada</small><span class="vc-status" data-i18n="maquinas.status.maintenance">En mantenimiento</span><span class="vc-fill low" data-i18n="maquinas.card.m2Fill">31% llena · 2 agotadas</span><span role="img" class="vc-maint-alert overdue" title="Mantenimiento vencido" aria-label="Mantenimiento vencido" data-i18n-attr="title:maquinas.card.maintOverdue; aria-label:maquinas.card.maintOverdue">!</span></div></div>
                     <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Combo Vend Pro" data-i18n-attr="aria-label:maquinas.card.m2Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">
                     <span class="vc-avatar">FS</span>
-                    <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small data-i18n="maquinas.card.m3Subtitle">VEND-000014 · Bebidas frías</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill mid" data-i18n="maquinas.card.m3Fill">68% llena</span><span class="vc-maint-alert soon" title="Mantenimiento próximo" aria-label="Mantenimiento próximo" data-i18n-attr="title:maquinas.card.maintSoon; aria-label:maquinas.card.maintSoon">◷</span></div></div>
+                    <div class="vc-machine-info"><strong>Fresh Select 24</strong><div><small data-i18n="maquinas.card.m3Subtitle">VEND-000014 · Bebidas frías</small><span class="vc-status active" data-i18n="maquinas.status.active">Activa</span><span class="vc-fill mid" data-i18n="maquinas.card.m3Fill">68% llena</span><span role="img" class="vc-maint-alert soon" title="Mantenimiento próximo" aria-label="Mantenimiento próximo" data-i18n-attr="title:maquinas.card.maintSoon; aria-label:maquinas.card.maintSoon">◷</span></div></div>
                     <div class="vc-row-actions"><a class="vc-icon-button view" href="#ficha-maquina" aria-label="Ver ficha de Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3View"><span class="vc-eye-icon" aria-hidden="true"></span></a><a class="vc-icon-button edit" href="nueva-maquina.html" aria-label="Editar Fresh Select 24" data-i18n-attr="aria-label:maquinas.card.m3Edit">✎</a></div>
                   </article>
                   <article class="vc-machine-card">
@@ -160,8 +162,8 @@
       <section class="container access-gate vc-glass vc-glass--accent"><span class="vc-corners" aria-hidden="true"></span><div><span class="mini-label" data-i18n="maquinas.gate.label">Fin de la vista pública</span><h2 data-i18n="maquinas.gate.title">Continúa con acceso autorizado.</h2><p data-i18n="maquinas.gate.text">Solicita una demostración completa para explorar inventario, mantenimiento, rutas y reportes.</p></div><a class="button" href="../contacto/index.html#formulario" data-i18n="common.cta.requestAccess">Solicitar acceso</a></section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo.webp" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/index.html" data-i18n="common.footer.customers">Clientes</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF1 · Maquetación HTML + CSS</span></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo-180.webp 1x, ../../assets/images/brand/vendingcom-logo-360.webp 2x, ../../assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/index.html" data-i18n="common.footer.customers">Clientes</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF2 · Diseño profesional y responsivo</span></div></footer>
     <script src="../../assets/js/features/maquinas-datos.js?v=1" defer></script>
-    <script src="../../assets/js/features/maquinas.js?v=1" defer></script>
+    <script src="../../assets/js/features/maquinas.js?v=2" defer></script>
   </body>
 </html>

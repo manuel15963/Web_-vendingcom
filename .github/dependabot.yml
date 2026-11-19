@@ -1,0 +1,32 @@
+# Dependabot: propone, con un PR hacia develop, las versiones nuevas de las acciones de GitHub que
+# usan los workflows (fijadas por commit: tests/sitio/workflows.test.js) y de las dependencias de
+# desarrollo de npm. Una vez al mes, todo en un solo PR por tipo, y solo versiones con al menos
+# 14 días publicadas (cooldown): un paquete comprometido suele descubrirse antes de ese plazo.
+# El flujo de ramas (un paso de calidad.yml) admite sus ramas dependabot/… hacia develop.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      acciones:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      desarrollo:
+        patterns: ['*']
+    commit-message:
+      prefix: chore

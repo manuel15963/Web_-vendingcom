@@ -2,7 +2,7 @@
    enlace dentro se traducen como lista: un texto por cada nodo de texto, en orden. */
 window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'privacidad.meta.title': 'Privacy policy | VENDINGCOM',
-  'privacidad.meta.description': 'What personal data VENDINGCOM collects, what it is used for, where it is stored and how to exercise your rights.',
+  'privacidad.meta.description': "What personal data VENDINGCOM collects, what it is used for, where it is stored and how to exercise your rights under Peru's data protection law (Law 29733).",
 
   'privacidad.hero.eyebrow': 'Personal data protection',
   'privacidad.hero.title': 'Privacy policy',

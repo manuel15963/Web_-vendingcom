@@ -2,7 +2,7 @@
    etiquetas Open Graph (WhatsApp, LinkedIn…) con la imagen de 1200 × 630 y la tarjeta grande de
    X; el sitemap lista exactamente esas URL y robots.txt apunta a él. */
 import { describe, expect, it } from 'vitest';
-import { BASE, archivos, clavesDe, diccionarioDe, documento, existe, leer, medidas, peso, resolver } from './apoyo-sitio.js';
+import { BASE, archivos, clavesDe, diccionarioDe, documento, existe, fechaDelUltimoCambio, leer, medidas, peso, resolver } from './apoyo-sitio.js';
 
 /** Las páginas públicas y su URL canónica (la misma que en sitemap.xml). */
 const PAGINAS = {
@@ -69,18 +69,43 @@ describe('vista previa al compartir y SEO', () => {
     expect(peso(ruta)).toBeLessThan(300 * 1024);
   });
 
-  it('sitemap.xml lista exactamente las URL canónicas', () => {
-    const urls = [...leer('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(urls).toEqual(Object.values(PAGINAS).map((camino) => BASE + camino));
+  it.each(Object.keys(PAGINAS))('%s: su descripción para Google mide 110–160 caracteres, también en inglés', (ruta) => {
+    // Más corta, Google rellena el resultado con trozos de la página; más larga, la corta.
+    const etiqueta = documento(ruta).querySelector('meta[name="description"]');
+    const clave = etiqueta.getAttribute('data-i18n-attr').replace(/^content:/, '');
+    for (const texto of [etiqueta.getAttribute('content'), diccionarioDe(ruta)[clave]]) {
+      expect(texto.length, texto).toBeGreaterThanOrEqual(110);
+      expect(texto.length, texto).toBeLessThanOrEqual(160);
+    }
   });
 
-  it('robots.txt deja indexar el sitio, no las carpetas de desarrollo, y apunta al sitemap', () => {
+  const entradas = [...leer('sitemap.xml').matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)].map((m) => ({
+    url: m[1],
+    lastmod: m[2],
+  }));
+
+  it('sitemap.xml lista exactamente las URL canónicas, cada una con su <lastmod>', () => {
+    expect(entradas.map((e) => e.url)).toEqual(Object.values(PAGINAS).map((camino) => BASE + camino));
+    expect([...leer('sitemap.xml').matchAll(/<loc>/g)]).toHaveLength(entradas.length);
+  });
+
+  it.each(Object.entries(PAGINAS))('%s: su <lastmod> no es anterior a su último cambio ni del futuro', (ruta, camino) => {
+    const { lastmod } = entradas.find((e) => e.url === BASE + camino);
+    expect(lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    // Un día de margen: la fecha se escribe en hora de Lima y el CI corre en UTC.
+    expect(new Date(lastmod).getTime()).toBeLessThanOrEqual(Date.now() + 24 * 3600 * 1000);
+    const cambio = fechaDelUltimoCambio(ruta);
+    if (cambio) {
+      expect(lastmod >= cambio, `${ruta} cambió el ${cambio}: pon <lastmod>${cambio}</lastmod> (o la fecha de hoy) en sitemap.xml`).toBe(true);
+    }
+  });
+
+  it('robots.txt deja indexar todo lo publicado y apunta al sitemap', () => {
     const robots = leer('robots.txt');
     expect(robots).toMatch(/^User-agent: \*$/m);
     expect(robots).toMatch(/^Allow: \/$/m);
-    for (const carpeta of ['/tests/', '/tools/', '/docs/']) {
-      expect(robots).toContain(`Disallow: ${carpeta}`);
-    }
+    // Las carpetas de desarrollo ya no se publican (tools/publicar.mjs): nombrarlas solo las anuncia.
+    expect(robots).not.toMatch(/^Disallow:/m);
     expect(robots).toMatch(new RegExp(`^Sitemap: ${BASE}/sitemap\\.xml$`, 'm'));
   });
 });

@@ -1,2 +1,9 @@
 node_modules/
 coverage/
+capturas/
+lighthouse/
+# La carpeta que arma tools/publicar.mjs para Render.
+publico/
+# Archivos del sistema operativo y del editor.
+.DS_Store
+.idea/
