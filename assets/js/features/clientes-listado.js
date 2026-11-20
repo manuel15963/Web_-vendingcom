@@ -2,7 +2,8 @@
    indicadores, el buscador (Ctrl/⌘ + K), el filtro por estado, el orden por nombre y la ficha
    de cada cliente. Diseño de Ronald Puma (APF2), integrado al sitio con su tema, su idioma y
    sus pruebas.
-   Solo lectura: los clientes son de ejemplo y viven en memoria; nada sale del navegador.
+   APF3, Ronald Puma: altas, edición y ficha con contactos, direcciones y documentos de prueba.
+   Los cambios viven en memoria y se descartan al salir de la página.
    Sin innerHTML: cada fila se arma con nodos y textContent, así un dato nunca se interpreta
    como HTML.
    Idioma: los textos que pinta este archivo pasan por vcT (assets/js/core/i18n.js) y se
@@ -23,7 +24,8 @@
   var TIPOS = {
     empresa: ['clientes.type.company', 'Empresa'],
     persona: ['clientes.type.person', 'Persona'],
-    institucion: ['clientes.type.institution', 'Institución']
+    institucion: ['clientes.type.institution', 'Institución'],
+    otro: ['clientes.type.other', 'Otro']
   };
   var ESTADOS = { activo: 'Activo', inactivo: 'Inactivo' };
   var AVISO_MS = 2700;
@@ -42,14 +44,13 @@
 
   var filtro = 'todos';
   var ascendente = true;
-  var enFicha = null;
   var temporizador = null;
 
   /* Texto en el idioma elegido; sin el motor de idioma, el español de siempre. Aquí cada marca
      {nombre} llega siempre con su dato (son datos de ejemplo fijos, sin campos vacíos). */
   function t(clave, textoEs, params) {
     if (window.vcT) { return window.vcT(clave, textoEs, params); }
-    return textoEs.replace(/\{(\w+)\}/g, function (marca, nombre) { return params[nombre]; });
+    return params ? textoEs.replace(/\{(\w+)\}/g, function (marca, nombre) { return params[nombre]; }) : textoEs;
   }
 
   function tipo(cliente) {
@@ -194,25 +195,170 @@
     pintar();
   }
 
-  /* ---------- Ficha del cliente ---------- */
+  var enFicha = null;
+  /* Ficha y edición en memoria. El directorio vuelve a sus datos de ejemplo al salir. */
+  var camposCliente = [
+    ['nombre', 'clientes.modal.businessName', 'Razón social', 'text', true],
+    ['tipo', 'clientes.modal.type', 'Tipo de cliente', 'select', true, TIPOS],
+    ['comercial', 'clientes.modal.tradeName', 'Nombre comercial', 'text'],
+    ['correo', 'clientes.modal.email', 'Correo principal', 'email'],
+    ['telefono', 'clientes.modal.phone', 'Teléfono principal', 'tel'],
+    ['sitio', 'clientes.modal.website', 'Sitio web', 'url']
+  ];
+
+  var secciones = {
+    contactos: {
+      agregar: ['clientes.list.contact.add', 'Agregar contacto'],
+      editar: ['clientes.list.contact.edit', 'Editar contacto'],
+      vacio: ['clientes.list.contact.empty', 'Todavía no hay contactos.'],
+      campos: [
+        ['nombre', 'clientes.list.contact.name', 'Nombre completo', 'text', true],
+        ['cargo', 'clientes.list.contact.role', 'Cargo / área', 'text'],
+        ['correo', 'clientes.list.emailLabel', 'Correo electrónico', 'email'],
+        ['telefono', 'clientes.modal.phone', 'Teléfono principal', 'tel']
+      ]
+    },
+    direcciones: {
+      agregar: ['clientes.list.address.add', 'Agregar dirección'],
+      editar: ['clientes.list.address.edit', 'Editar dirección'],
+      vacio: ['clientes.list.address.empty', 'Todavía no hay direcciones.'],
+      campos: [
+        ['nombre', 'clientes.list.address.street', 'Dirección completa', 'text', true],
+        ['etiqueta', 'clientes.list.address.label', 'Tipo / etiqueta', 'text'],
+        ['ciudad', 'clientes.list.address.city', 'Ciudad', 'text'],
+        ['pais', 'clientes.list.address.country', 'País', 'text'],
+        ['referencia', 'clientes.list.address.reference', 'Referencia', 'text']
+      ]
+    },
+    documentos: {
+      agregar: ['clientes.list.document.add', 'Agregar documento'],
+      editar: ['clientes.list.document.edit', 'Editar documento'],
+      vacio: ['clientes.list.document.empty', 'Todavía no hay documentos.'],
+      campos: [
+        ['nombre', 'clientes.list.document.type', 'Tipo de documento', 'select', true, {
+          dni: ['clientes.list.document.dni', 'DNI'],
+          ruc: ['clientes.list.document.ruc', 'RUC'],
+          contrato: ['clientes.list.document.contract', 'Contrato'],
+          ficha: ['clientes.list.document.form', 'Ficha / formulario'],
+          otro: ['clientes.type.other', 'Otro']
+        }],
+        ['numero', 'clientes.list.document.number', 'Número', 'text'],
+        ['enlace', 'clientes.list.document.link', 'Enlace', 'url'],
+        ['archivo', 'clientes.list.document.file', 'Archivo de prueba (hasta 1,5 MB en memoria)', 'file']
+      ]
+    }
+  };
+
+  var ficha = $('clFicha');
+  var editor = $('clEditor');
+  var campos = $('clCampos');
+  var formulario = $('clEditorForm');
+  var nuevo = $('clNuevo');
+  var grupos = ficha.querySelectorAll('[data-seccion]');
+  var seccion = 'datos';
+  var edicion = null;
+  var volver = null;
+  var siguienteId = CLIENTES.length + 1;
+  var LIMITE_ARCHIVO = 1.5 * 1024 * 1024;
+
+  function entradas() {
+    return enFicha[seccion] || [];
+  }
+
+  function accion(texto, ejecutar, claseExtra) {
+    var boton = nodo('button', 'cl-btn cl-btn-secundario' + (claseExtra || ''), texto);
+    boton.type = 'button';
+    boton.addEventListener('click', ejecutar);
+    return boton;
+  }
+
+  function descargar(archivo) {
+    var enlace = document.createElement('a');
+    var url = URL.createObjectURL(archivo);
+    enlace.href = url;
+    enlace.download = archivo.name;
+    enlace.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function pintarEntrada(entrada, config) {
+    var tarjeta = nodo('article', 'cl-entrada');
+    var titulo = config.campos[0];
+    var nombre = titulo[5] ? t.apply(null, titulo[5][entrada.nombre]) : entrada.nombre;
+    tarjeta.appendChild(nodo('strong', '', nombre));
+    if (seccion === 'documentos') {
+      var partes = [entrada.numero, entrada.nombreArchivo].filter(Boolean);
+      tarjeta.appendChild(nodo('p', '', partes.join(' · ')));
+      if (entrada.archivo) {
+        tarjeta.appendChild(accion(t('clientes.list.document.download', 'Descargar archivo'), function () {
+          descargar(entrada.archivo);
+        }));
+      }
+      if (entrada.enlace) {
+        var enlace = nodo('a', 'cl-enlace', t('clientes.list.document.open', 'Abrir enlace'));
+        enlace.href = entrada.enlace;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener noreferrer';
+        tarjeta.appendChild(enlace);
+      }
+    } else {
+      var valores = config.campos.slice(1).map(function (campo) { return entrada[campo[0]]; });
+      tarjeta.appendChild(nodo('p', '', valores.filter(Boolean).join(' · ')));
+    }
+    var botones = nodo('div', 'cl-grupos');
+    botones.appendChild(accion(t('clientes.list.editTitle', 'Editar'), function () {
+      abrirEditor(entrada, config);
+    }));
+    botones.appendChild(accion(t('clientes.list.remove', 'Eliminar'), function () {
+      if (!window.confirm(t('clientes.list.entry.confirm', '¿Eliminar este elemento de la demostración?'))) { return; }
+      enFicha[seccion] = entradas().filter(function (item) { return item !== entrada; });
+      pintarSeccion();
+      $('clAgregarEntrada').focus();
+      $('clAvisoFicha').textContent = t('clientes.list.removed', 'Elemento eliminado.');
+    }, ' cl-eliminar'));
+    tarjeta.appendChild(botones);
+    return tarjeta;
+  }
+
+  function pintarSeccion() {
+    grupos.forEach(function (boton) {
+      boton.setAttribute('aria-pressed', String(boton.dataset.seccion === seccion));
+    });
+    $('clDatos').hidden = seccion !== 'datos';
+    $('clEntradas').hidden = seccion === 'datos';
+    if (seccion === 'datos') { return; }
+
+    var config = secciones[seccion];
+    var lista = $('clEntradasLista');
+    $('clAgregarEntrada').textContent = t.apply(null, config.agregar);
+    lista.replaceChildren();
+    if (entradas().length === 0) {
+      lista.appendChild(nodo('p', 'cl-ficha-nota', t.apply(null, config.vacio)));
+    }
+    entradas().forEach(function (entrada) { lista.appendChild(pintarEntrada(entrada, config)); });
+  }
+
   function pintarFicha() {
     var avatar = $('clFichaAvatar');
     avatar.className = 'cl-avatar cl-avatar--grande cl-tono-' + enFicha.tono;
     avatar.textContent = iniciales(enFicha.nombre);
     $('clFichaNombre').textContent = enFicha.nombre;
     $('clFichaTipo').textContent = tipo(enFicha);
-    $('clFichaCorreo').textContent = enFicha.correo;
+    $('clFichaCorreo').textContent = enFicha.correo || '—';
+    $('clFichaComercial').textContent = enFicha.comercial || '—';
+    $('clFichaTelefono').textContent = enFicha.telefono || '—';
+    $('clFichaSitio').textContent = enFicha.sitio || '—';
     pintarEstado($('clFichaEstado'), enFicha);
+    pintarSeccion();
   }
 
-  /* Mientras la ficha está abierta, el resto de la página queda inerte (atributo inert): ni el Tab
-     ni el lector de pantalla salen de ella. Al cerrarla todo vuelve como estaba. */
+  /* Mientras está abierto el diálogo, el resto de la página queda inerte. */
   var inertes = [];
 
   function aislar() {
-    for (var nodo = velo; nodo !== document.body; nodo = nodo.parentElement) {
-      Array.prototype.forEach.call(nodo.parentElement.children, function (hermano) {
-        if (hermano !== nodo && !hermano.hasAttribute('inert')) {
+    for (var elemento = velo; elemento !== document.body; elemento = elemento.parentElement) {
+      Array.prototype.forEach.call(elemento.parentElement.children, function (hermano) {
+        if (hermano !== elemento && !hermano.hasAttribute('inert')) {
           hermano.setAttribute('inert', '');
           inertes.push(hermano);
         }
@@ -220,27 +366,165 @@
     }
   }
 
-  function liberar() {
+  function mostrarVelo() {
+    if (velo.hidden) {
+      velo.hidden = false;
+      aislar();
+    }
+  }
+
+  function abrirFicha(cliente, boton) {
+    volver = { id: cliente.id, accion: boton.dataset.accion };
+    enFicha = cliente;
+    seccion = 'datos';
+    $('clAvisoFicha').textContent = '';
+    mostrarFicha();
+  }
+
+  function mostrarFicha() {
+    editor.hidden = true;
+    ficha.hidden = false;
+    pintarFicha();
+    mostrarVelo();
+    ficha.querySelector('.cl-ficha-cerrar').focus();
+  }
+
+  function cerrarVelo() {
+    var origen = volver && filas.querySelector('[data-accion="' + volver.accion + '"][data-id="' + volver.id + '"]');
+    enFicha = null;
+    edicion = null;
+    velo.hidden = true;
+    campos.replaceChildren();
     inertes.forEach(function (elemento) { elemento.removeAttribute('inert'); });
     inertes = [];
+    (origen || nuevo).focus();
+    volver = null;
   }
 
-  function abrirFicha(cliente) {
-    enFicha = cliente;
-    pintarFicha();
-    velo.hidden = false;
-    aislar();
-    velo.querySelector('.cl-ficha-cerrar').focus();
+  function cerrarPantalla() {
+    if (edicion && enFicha) {
+      var entrada = edicion.config;
+      edicion = null;
+      campos.replaceChildren();
+      mostrarFicha();
+      (entrada ? $('clAgregarEntrada') : $('clEditarFicha')).focus();
+    } else {
+      cerrarVelo();
+    }
   }
 
-  /* Al cerrar, el foco vuelve al botón «Ver ficha» de ese cliente (si sigue en la lista). */
-  function cerrarFicha() {
-    if (!enFicha) { return; }
-    var origen = filas.querySelector('[data-accion="ver"][data-id="' + enFicha.id + '"]');
-    enFicha = null;
-    velo.hidden = true;
-    liberar();
-    if (origen) { origen.focus(); }
+  function crearCampo(definicion, datos) {
+    var [clave, traduccion, etiqueta, tipoCampo, requerido, opciones] = definicion;
+    var id = 'clCampo-' + clave;
+    var grupo = nodo('div', 'cl-campo');
+    var label = nodo('label', '', t(traduccion, etiqueta) + (requerido ? ' *' : ''));
+    label.htmlFor = id;
+    var campo = document.createElement(opciones ? 'select' : 'input');
+    campo.id = id;
+    campo.required = Boolean(requerido);
+    if (opciones) {
+      campo.appendChild(new Option(t('clientes.modal.typePlaceholder', 'Seleccione el tipo'), ''));
+      Object.keys(opciones).forEach(function (valor) {
+        campo.appendChild(new Option(t.apply(null, opciones[valor]), valor));
+      });
+    } else {
+      campo.type = tipoCampo;
+      if (tipoCampo !== 'file') { campo.maxLength = tipoCampo === 'url' ? 500 : 160; }
+    }
+    if (tipoCampo !== 'file') { campo.value = datos[clave] || ''; }
+    campo.addEventListener('input', function () { campo.setCustomValidity(''); });
+    grupo.append(label, campo);
+    if (tipoCampo === 'file' && datos.nombreArchivo) {
+      grupo.appendChild(nodo('small', '', datos.nombreArchivo));
+    }
+    return grupo;
+  }
+
+  function abrirEditor(registro, config) {
+    var definiciones = config ? config.campos : camposCliente;
+    var titulo = config ? (registro ? config.editar : config.agregar) : (registro
+      ? ['clientes.list.editCustomer', 'Editar cliente']
+      : ['clientes.list.add', 'Nuevo cliente']);
+    edicion = { registro: registro, config: config, campos: definiciones };
+    $('clEditorTitulo').textContent = t.apply(null, titulo);
+    campos.replaceChildren();
+    definiciones.forEach(function (definicion) { campos.appendChild(crearCampo(definicion, registro || {})); });
+    ficha.hidden = true;
+    editor.hidden = false;
+    mostrarVelo();
+    campos.querySelector('input, select').focus();
+  }
+
+  function datosFormulario(definiciones) {
+    var datos = {};
+    for (var [clave, , , tipoCampo, requerido] of definiciones) {
+      var campo = $('clCampo-' + clave);
+      if (tipoCampo === 'file') { continue; }
+      var valor = campo.value.trim();
+      if (requerido && !valor) {
+        campo.setCustomValidity(t('clientes.list.required', 'Completa este campo.'));
+      } else if (tipoCampo === 'url' && valor && !/^https?:\/\//i.test(valor)) {
+        campo.setCustomValidity(t('clientes.list.webUrl', 'Escribe una dirección que empiece con https:// o http://.'));
+      }
+      if (!campo.reportValidity()) { return null; }
+      datos[clave] = valor;
+    }
+    return datos;
+  }
+
+  function guardar(evento) {
+    evento.preventDefault();
+    var datos = datosFormulario(edicion.campos);
+    if (!datos) { return; }
+    var registro = edicion.registro;
+    if (edicion.config) {
+      guardarEntrada(registro, datos);
+      return;
+    }
+
+    if (registro) {
+      Object.assign(registro, datos);
+      pintar();
+    } else {
+      var id = siguienteId++;
+      CLIENTES.push(Object.assign({ id: id, estado: 'activo', tono: 1 + (id - 1) % 5 }, datos));
+      busqueda.value = '';
+      elegirFiltro('todos');
+    }
+    cerrarPantalla();
+    var mensaje = t('clientes.list.saved', 'Cambios guardados en esta demostración.');
+    if (enFicha) { $('clAvisoFicha').textContent = mensaje; }
+    else { avisar(mensaje); }
+  }
+
+  function guardarEntrada(registro, datos) {
+    var avisoArchivo = '';
+    if (seccion === 'documentos') {
+      var archivo = $('clCampo-archivo').files[0];
+      if (archivo) {
+        datos.nombreArchivo = archivo.name;
+        datos.archivo = archivo.size <= LIMITE_ARCHIVO ? archivo : null;
+        if (!datos.archivo) {
+          avisoArchivo = t('clientes.list.document.tooLarge', 'Archivo mayor de 1,5 MB. Se conservó su nombre como referencia.');
+        }
+      }
+    }
+
+    if (registro) {
+      Object.assign(registro, datos);
+    } else {
+      enFicha[seccion] = entradas().concat(datos);
+    }
+    cerrarPantalla();
+    $('clAvisoFicha').textContent = avisoArchivo || t('clientes.list.saved', 'Cambios guardados en esta demostración.');
+  }
+
+  function borrarCliente() {
+    if (!window.confirm(t('clientes.list.confirmRemove', '¿Eliminar a {nombre} de la demostración?', { nombre: enFicha.nombre }))) { return; }
+    CLIENTES.splice(CLIENTES.indexOf(enFicha), 1);
+    pintar();
+    cerrarVelo();
+    avisar(t('clientes.list.removed', 'Elemento eliminado.'));
   }
 
   function avisar(texto) {
@@ -273,23 +557,41 @@
     if (!boton) { return; }
     var cliente = CLIENTES.find(function (c) { return String(c.id) === boton.dataset.id; });
     if (boton.dataset.accion === 'ver') {
-      abrirFicha(cliente);
+      abrirFicha(cliente, boton);
     } else {
-      avisar(t('clientes.list.editToast',
-        'Editar a {nombre} es solo demostrativo: para registrar un cliente usa «Nuevo cliente».',
-        { nombre: cliente.nombre }));
+      volver = { id: cliente.id, accion: boton.dataset.accion };
+      abrirEditor(cliente);
     }
   });
 
+  nuevo.addEventListener('click', function (evento) {
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) { return; }
+    evento.preventDefault();
+    abrirEditor();
+  });
+
+  grupos.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      seccion = boton.dataset.seccion;
+      $('clAvisoFicha').textContent = '';
+      pintarSeccion();
+    });
+  });
+
+  $('clEditarFicha').addEventListener('click', function () { abrirEditor(enFicha); });
+  $('clEliminarFicha').addEventListener('click', borrarCliente);
+  $('clAgregarEntrada').addEventListener('click', function () { abrirEditor(null, secciones[seccion]); });
+  formulario.addEventListener('submit', guardar);
+
   velo.addEventListener('click', function (evento) {
-    if (evento.target === velo || evento.target.closest('[data-cerrar-ficha]')) { cerrarFicha(); }
+    if (evento.target === velo || evento.target.closest('[data-cerrar-ficha]')) { cerrarPantalla(); }
   });
 
   /* Escape cierra la ficha; Ctrl + K (⌘ + K en Mac) lleva al buscador si la ficha no está abierta. */
   document.addEventListener('keydown', function (evento) {
-    if (evento.key === 'Escape') {
-      cerrarFicha();
-    } else if ((evento.ctrlKey || evento.metaKey) && /^k$/i.test(evento.key) && !enFicha) {
+    if (evento.key === 'Escape' && !velo.hidden) {
+      cerrarPantalla();
+    } else if ((evento.ctrlKey || evento.metaKey) && /^k$/i.test(evento.key) && velo.hidden) {
       evento.preventDefault();
       busqueda.focus();
       busqueda.select();
@@ -299,7 +601,7 @@
   /* Cambio de idioma: se repintan la lista y, si está abierta, la ficha. */
   document.addEventListener('vc:langchange', function () {
     pintar();
-    if (enFicha) { pintarFicha(); }
+    if (enFicha && !edicion) { pintarFicha(); }
   });
 
   $('clAtajo').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';

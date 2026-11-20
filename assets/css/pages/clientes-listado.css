@@ -647,8 +647,8 @@
 
 .clientes-listado-stage .cl-ficha {
   position: relative;
-  width: min(100%, 420px);
-  max-height: 90vh;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
   padding: 30px 28px 26px;
   border-radius: 18px;
@@ -764,6 +764,90 @@
 
 .clientes-listado-stage .cl-ficha-ok {
   width: 100%;
+}
+
+.clientes-listado-stage .cl-ficha[hidden] {
+  display: none;
+}
+
+.clientes-listado-stage .cl-grupos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.clientes-listado-stage .cl-grupos button[aria-pressed="true"] {
+  border-color: var(--cl-accent);
+  color: var(--cl-accent);
+}
+
+.clientes-listado-stage .cl-eliminar {
+  color: #fecaca;
+}
+
+.clientes-listado-stage .cl-ficha .cl-entrada {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--cl-hairline);
+  border-radius: 12px;
+  background: var(--cl-field);
+  overflow-wrap: anywhere;
+}
+
+.clientes-listado-stage .cl-entrada p,
+.clientes-listado-stage .cl-campo small {
+  color: var(--cl-muted);
+  overflow-wrap: anywhere;
+}
+
+.clientes-listado-stage .cl-entrada .cl-grupos {
+  margin-bottom: 0;
+}
+
+.clientes-listado-stage .cl-enlace {
+  display: inline-block;
+  margin: 6px 4px;
+  color: var(--cl-accent);
+  text-decoration: underline;
+}
+
+.clientes-listado-stage .cl-editor h2 {
+  padding-inline: 28px;
+}
+
+.clientes-listado-stage .cl-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 178px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.clientes-listado-stage .cl-campo {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.clientes-listado-stage .cl-campo :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+  color: var(--cl-text);
+  background: var(--cl-field);
+  border: 1px solid var(--cl-hairline-strong);
+  border-radius: 8px;
+}
+
+.clientes-listado-stage .cl-campo :is(input, select):focus-visible,
+.clientes-listado-stage .cl-enlace:focus-visible {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
 }
 
 /* ---------- Aviso ---------- */

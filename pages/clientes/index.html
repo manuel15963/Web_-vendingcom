@@ -55,9 +55,9 @@
     <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
     <link rel="manifest" href="../../site.webmanifest">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/sitio.css?v=5">
+    <link rel="stylesheet" href="../../assets/css/sitio.css?v=6">
     <script src="../../assets/i18n/en/common.js?v=18" defer></script>
-    <script src="../../assets/i18n/en/clientes.js?v=16" defer></script>
+    <script src="../../assets/i18n/en/clientes.js?v=17" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -75,7 +75,7 @@
       </div>
     </header>
 
-    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="clientes.list.ribbon">Datos ficticios · Sin conexión con producción · Ninguna acción guarda cambios</span></div>
+    <div class="demo-ribbon" role="note"><strong data-i18n="common.demo.ribbonTitle">Entorno demostrativo</strong><span data-i18n="clientes.list.ribbon">Usa datos ficticios · Los cambios se pierden al recargar o salir</span></div>
 
     <main id="contenido" class="demo-app-page">
       <!-- Hero con el cielo del login (site-sky.js); la réplica flota sobre su mar. -->
@@ -85,7 +85,7 @@
             <a class="back-link" href="../demo/index.html" data-i18n="common.demo.backToPanel">← Volver al panel de demostración</a>
             <p class="eyebrow" data-i18n="common.demo.replica"><span aria-hidden="true"></span> Réplica del aplicativo original</p>
             <h1 id="titulo-clientes" data-i18n="clientes.list.title">Clientes</h1>
-            <p data-i18n="clientes.list.context">En VENDINGCOM el directorio de clientes reúne a las empresas, instituciones y personas a las que das servicio. Esta maqueta permite buscar, filtrar, ordenar y abrir la ficha de cada cliente sobre datos de prueba.</p>
+            <p data-i18n="clientes.list.context">En VENDINGCOM el directorio de clientes reúne a las empresas, instituciones y personas a las que das servicio. Practica con clientes de ejemplo: crea y edita sus fichas, contactos, direcciones y documentos.</p>
           </div>
           <span class="demo-notice" data-sky-card data-i18n="common.demo.notice">Datos ficticios · Sin conexión al sistema</span>
         </div>
@@ -113,7 +113,7 @@
             <h2><span data-i18n="clientes.list.heading">Directorio de clientes</span> <span class="cl-insignia" id="clTotalTitulo">00</span></h2>
             <p data-i18n="clientes.list.subtitle">Administra y consulta tus relaciones comerciales desde un solo lugar.</p>
           </div>
-          <a class="cl-btn cl-btn-primario" href="cliente.html"><span aria-hidden="true">+</span> <span data-i18n="clientes.list.add">Nuevo cliente</span></a>
+          <a class="cl-btn cl-btn-primario" id="clNuevo" href="cliente.html"><span aria-hidden="true">+</span> <span data-i18n="clientes.list.add">Nuevo cliente</span></a>
         </div>
 
         <div class="cl-indicadores" role="group" aria-label="Resumen de clientes" data-i18n-attr="aria-label:clientes.list.statsAria">
@@ -162,20 +162,50 @@
           <div class="cl-pie"><span id="clResultados" aria-live="polite"></span><span class="cl-nota" data-i18n="clientes.list.demoNote">Vista de demostración · Datos de ejemplo</span></div>
         </div>
 
-        <!-- Ficha del cliente: ventana modal de solo lectura. -->
+        <!-- Ficha y formularios de la demostración. -->
         <div class="cl-velo" id="clVelo" hidden>
-          <section class="cl-ficha" role="dialog" aria-modal="true" aria-labelledby="clFichaNombre">
+          <section class="cl-ficha" id="clFicha" role="dialog" aria-modal="true" aria-labelledby="clFichaNombre">
             <button type="button" class="cl-ficha-cerrar" data-cerrar-ficha aria-label="Cerrar la ficha" data-i18n-attr="aria-label:clientes.list.card.close">×</button>
             <span class="cl-avatar cl-avatar--grande" id="clFichaAvatar" aria-hidden="true"></span>
             <p class="cl-ruta cl-ruta--centro"><span aria-hidden="true"></span><span data-i18n="clientes.list.card.eyebrow">Ficha del cliente</span></p>
             <h2 id="clFichaNombre">Cliente</h2>
             <p class="cl-ficha-tipo" id="clFichaTipo"></p>
-            <dl class="cl-ficha-datos">
-              <div><dt data-i18n="clientes.list.emailLabel">Correo electrónico</dt><dd id="clFichaCorreo"></dd></div>
-              <div><dt data-i18n="clientes.list.colStatus">Estado</dt><dd><span class="cl-estado" id="clFichaEstado"></span></dd></div>
-            </dl>
-            <p class="cl-ficha-nota" data-i18n="clientes.list.card.note">Esta información es ficticia y solo sirve para probar la interfaz.</p>
+            <div class="cl-grupos" role="group" aria-label="Secciones de la ficha" data-i18n-attr="aria-label:clientes.list.card.sections">
+              <button type="button" class="cl-btn cl-btn-secundario" data-seccion="datos" aria-pressed="true" data-i18n="clientes.list.card.data">Datos</button>
+              <button type="button" class="cl-btn cl-btn-secundario" data-seccion="contactos" aria-pressed="false" data-i18n="clientes.list.card.contacts">Contactos</button>
+              <button type="button" class="cl-btn cl-btn-secundario" data-seccion="direcciones" aria-pressed="false" data-i18n="clientes.list.card.addresses">Direcciones</button>
+              <button type="button" class="cl-btn cl-btn-secundario" data-seccion="documentos" aria-pressed="false" data-i18n="clientes.list.card.documents">Documentos</button>
+            </div>
+            <div id="clDatos">
+              <dl class="cl-ficha-datos">
+                <div><dt data-i18n="clientes.list.emailLabel">Correo electrónico</dt><dd id="clFichaCorreo"></dd></div>
+                <div><dt data-i18n="clientes.list.colStatus">Estado</dt><dd><span class="cl-estado" id="clFichaEstado"></span></dd></div>
+                <div><dt data-i18n="clientes.modal.tradeName">Nombre comercial</dt><dd id="clFichaComercial"></dd></div>
+                <div><dt data-i18n="clientes.modal.phone">Teléfono principal</dt><dd id="clFichaTelefono"></dd></div>
+                <div><dt data-i18n="clientes.modal.website">Sitio web</dt><dd id="clFichaSitio"></dd></div>
+              </dl>
+              <div class="cl-grupos">
+                <button type="button" class="cl-btn cl-btn-secundario" id="clEditarFicha" data-i18n="clientes.list.editTitle">Editar</button>
+                <button type="button" class="cl-btn cl-btn-secundario cl-eliminar" id="clEliminarFicha" data-i18n="clientes.list.remove">Eliminar</button>
+              </div>
+            </div>
+            <div id="clEntradas" hidden>
+              <button type="button" class="cl-btn cl-btn-secundario" id="clAgregarEntrada"></button>
+              <div id="clEntradasLista"></div>
+            </div>
+            <p class="cl-ficha-nota" id="clAvisoFicha" role="status"></p>
             <button type="button" class="cl-btn cl-btn-primario cl-ficha-ok" data-cerrar-ficha data-i18n="clientes.list.card.ok">Entendido</button>
+          </section>
+          <section class="cl-ficha cl-editor" id="clEditor" role="dialog" aria-modal="true" aria-labelledby="clEditorTitulo" hidden>
+            <button type="button" class="cl-ficha-cerrar" data-cerrar-ficha aria-label="Cancelar" data-i18n-attr="aria-label:clientes.modal.cancel">×</button>
+            <h2 id="clEditorTitulo">Nuevo cliente</h2>
+            <form id="clEditorForm">
+              <div class="cl-campos" id="clCampos"></div>
+              <div class="cl-grupos">
+                <button type="button" class="cl-btn cl-btn-secundario" data-cerrar-ficha data-i18n="clientes.modal.cancel">Cancelar</button>
+                <button type="submit" class="cl-btn cl-btn-primario" data-i18n="clientes.list.save">Guardar</button>
+              </div>
+            </form>
           </section>
         </div>
 
@@ -187,6 +217,6 @@
 
     <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo-180.webp 1x, ../../assets/images/brand/vendingcom-logo-360.webp 2x, ../../assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="../demo/index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="../demo/maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="../demo/nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="index.html" data-i18n="common.footer.customers">Clientes</a></li><li><a href="cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="../demo/rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="../apartadoRoles/roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF2 · Diseño profesional y responsivo</span></div></footer>
 
-    <script src="../../assets/js/features/clientes-listado.js?v=2" defer></script>
+    <script src="../../assets/js/features/clientes-listado.js?v=3" defer></script>
   </body>
 </html>
