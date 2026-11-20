@@ -11,6 +11,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'roles.nav.dashboard': 'Dashboard',
   'roles.nav.users': 'Users',
   'roles.nav.audit': 'Audit',
+  'roles.nav.toggle': 'Roles menu',
 
   'roles.main.title': 'Administration',
   'roles.main.subtitle': 'Roles available for assignment and permissions.',
@@ -58,6 +59,15 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'roles.user.choose': 'Select a role',
   'roles.user.submit': 'Register user',
   'roles.user.confirmation': "Validation complete. This mockup doesn't create real users.",
+  'roles.user.demoDone': 'Demo complete',
+  'roles.user.dismiss': 'Got it',
+  'roles.user.summary': 'User: {nombre} · Role: {rol}',
+  'roles.user.errorName': 'Enter at least 3 characters for the name.',
+  'roles.user.errorEmail': 'Enter a valid email such as name@example.com.',
+  'roles.user.errorRole': 'Select a role.',
+  'roles.user.detailAdmin': 'Manages users, views the audit log and records operations.',
+  'roles.user.detailSupervisor': 'Views the audit log and records operations.',
+  'roles.user.detailOperator': 'Records operations.',
 
   'roles.form.title': 'Add a new role',
   'roles.form.subtitle': 'Fill in the details to request a new role.',

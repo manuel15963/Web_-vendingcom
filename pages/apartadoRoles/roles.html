@@ -55,9 +55,9 @@
     <!-- Instalable en el celular («Añadir a pantalla de inicio»): nombre, colores e iconos. -->
     <link rel="manifest" href="../../site.webmanifest">
     <link rel="preload" href="../../assets/fonts/inter-variable.woff2?v=3" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/sitio.css?v=4">
+    <link rel="stylesheet" href="../../assets/css/sitio.css?v=5">
     <script src="../../assets/i18n/en/common.js?v=18" defer></script>
-    <script src="../../assets/i18n/en/roles.js?v=16" defer></script>
+    <script src="../../assets/i18n/en/roles.js?v=17" defer></script>
     <script src="../../assets/js/core/i18n.js?v=14" defer></script>
     <!-- El cielo del login en el hero (un solo canvas WebGL; sin él, el respaldo CSS). -->
     <script type="module" src="../../assets/js/shared/site-sky.js?v=16"></script>
@@ -101,6 +101,7 @@
           <symbol id="ri-shield" viewBox="0 0 24 24"><path d="M12 2 20 6v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a3.5 3.5 0 0 1 7 0"/></symbol>
           <symbol id="ri-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
           <symbol id="ri-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+          <symbol id="ri-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
           <symbol id="ri-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
           <symbol id="ri-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
           <symbol id="ri-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -111,7 +112,8 @@
 
         <div class="roles-header">
           <div class="logo">Vending<span>Com</span></div>
-          <nav class="roles-nav" aria-label="Navegación del aplicativo (demostrativa)" data-i18n-attr="aria-label:common.demo.appNav">
+          <button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menuRoles" aria-label="Menú de roles" data-i18n-attr="aria-label:roles.nav.toggle"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-menu"></use></svg></button>
+          <nav class="roles-nav" id="menuRoles" aria-label="Navegación del aplicativo (demostrativa)" data-i18n-attr="aria-label:common.demo.appNav">
             <ul>
               <li><a href="../demo/index.html"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-gauge"></use></svg><span data-i18n="roles.nav.dashboard">Panel principal</span></a></li>
               <li><a href="#"><svg class="ri" aria-hidden="true" focusable="false"><use href="#ri-users"></use></svg><span data-i18n="roles.nav.users">Usuarios</span></a></li>
@@ -166,7 +168,7 @@
           <!-- Tarjetas de roles -->
           <section class="tarjetas-roles" aria-label="Roles del sistema" data-i18n-attr="aria-label:roles.cards.aria">
 
-            <div class="tarjeta-rol">
+            <div class="tarjeta-rol" data-rol="admin">
               <div class="encabezado-rol">
                 <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
                 <span class="etiqueta">ADMIN</span>
@@ -176,7 +178,7 @@
               <span class="estado-activo" data-i18n="roles.role.active">Activo</span>
             </div>
 
-            <div class="tarjeta-rol">
+            <div class="tarjeta-rol" data-rol="supervisor">
               <div class="encabezado-rol">
                 <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
                 <span class="etiqueta">SUPERVISOR</span>
@@ -186,7 +188,7 @@
               <span class="estado-activo" data-i18n="roles.role.active">Activo</span>
             </div>
 
-            <div class="tarjeta-rol">
+            <div class="tarjeta-rol" data-rol="operador">
               <div class="encabezado-rol">
                 <img class="icono-escudo" alt="" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234338ca' stroke-width='2'><path d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z'/></svg>">
                 <span class="etiqueta">OPERATOR</span>
@@ -230,25 +232,29 @@
               <li data-i18n="roles.user.permOpe">Operador: registra operaciones</li>
             </ul>
 
-            <form action="#rol-solicitado" method="get">
+            <form id="formRol" action="#rol-solicitado" method="get">
               <div class="campo">
                 <label for="nombre" data-i18n="roles.user.name">Nombre completo</label>
-                <input type="text" id="nombre" placeholder="Ej: María Pérez" data-i18n-attr="placeholder:roles.user.namePlaceholder" maxlength="80" required>
+                <input type="text" id="nombre" placeholder="Ej: María Pérez" data-i18n-attr="placeholder:roles.user.namePlaceholder" minlength="3" maxlength="80" aria-describedby="error-nombre" required>
+                <span id="error-nombre" class="error-msg" aria-live="polite"></span>
               </div>
 
               <div class="campo">
                 <label for="correo" data-i18n="roles.user.email">Correo del usuario</label>
-                <input type="email" id="correo" placeholder="correo@vendingcom.com" data-i18n-attr="placeholder:roles.form.emailPlaceholder" maxlength="120" required>
+                <input type="email" id="correo" placeholder="correo@vendingcom.com" data-i18n-attr="placeholder:roles.form.emailPlaceholder" maxlength="120" aria-describedby="error-correo" required>
+                <span id="error-correo" class="error-msg" aria-live="polite"></span>
               </div>
 
               <div class="campo">
                 <label for="rol" data-i18n="roles.user.role">Rol asignado</label>
-                <select id="rol" required>
+                <select id="rol" aria-describedby="descRol error-rol" required>
                   <option value="" data-i18n="roles.user.choose">Selecciona un rol</option>
                   <option value="admin" data-i18n="roles.role.admin">Administrador</option>
                   <option value="supervisor">Supervisor</option>
                   <option value="operador" data-i18n="roles.role.ope">Operador</option>
                 </select>
+                <p class="desc-rol" id="descRol" aria-live="polite"></p>
+                <span id="error-rol" class="error-msg" aria-live="polite"></span>
               </div>
 
               <div class="botones-form">
@@ -262,6 +268,15 @@
 
         </div>
 
+        <dialog class="modal" id="modalRol" aria-labelledby="titulo-modal-rol" aria-describedby="modalResumen">
+          <h2 id="titulo-modal-rol" data-i18n="roles.user.demoDone">Demostración completada</h2>
+          <p id="modalResumen"></p>
+          <p data-i18n="roles.user.confirmation">Validación completada. Esta maqueta no crea usuarios reales.</p>
+          <div class="botones-form">
+            <button type="button" class="btn-enviar" id="cerrarModal" data-i18n="roles.user.dismiss">Entendido</button>
+          </div>
+        </dialog>
+
         <div class="roles-footer" data-i18n="roles.main.footer">© 2026 VendingCom. Todos los derechos reservados.</div>
       </section>
 
@@ -269,5 +284,6 @@
     </main>
 
     <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="../../index.html"><picture><source srcset="../../assets/images/brand/vendingcom-logo-180.webp 1x, ../../assets/images/brand/vendingcom-logo-360.webp 2x, ../../assets/images/brand/vendingcom-logo.webp 3x" type="image/webp"><img src="../../assets/images/brand/vendingcom-logo.png" width="577" height="162" alt="VENDINGCOM"></picture></a><p data-i18n="common.footer.tagline">Sistema web interactivo para la gestión de máquinas expendedoras.</p></div><div><strong data-i18n="common.footer.demo">Demostración</strong><ul><li><a href="../demo/index.html" data-i18n="common.footer.panel">Panel general</a></li><li><a href="../demo/maquinas.html" data-i18n="common.footer.machines">Máquinas</a></li><li><a href="../demo/nueva-maquina.html" data-i18n="common.footer.newMachine">Registrar máquina</a></li><li><a href="../clientes/index.html" data-i18n="common.footer.customers">Clientes</a></li><li><a href="../clientes/cliente.html" data-i18n="common.footer.newCustomer">Registrar cliente</a></li><li><a href="../demo/rutas.html" data-i18n="common.footer.routes">Rutas</a></li><li><a href="roles.html" data-i18n="common.footer.roles">Roles y permisos</a></li><li><a href="../acceso/index.html" data-i18n="common.footer.access">Acceso al sistema</a></li></ul></div><div><strong data-i18n="common.footer.project">Proyecto</strong><p data-i18n="common.footer.developedBy">Desarrollado por<br><b>Adolfo Berrocal Sánchez</b></p></div></div><div class="container footer-bottom"><span>© 2026 VENDINGCOM</span><a href="../privacidad/index.html" data-i18n="common.footer.privacy">Política de privacidad</a><span data-i18n="common.footer.stage">APF2 · Diseño profesional y responsivo</span></div></footer>
+    <script src="../../assets/js/features/apartadoRoles.js?v=1" defer></script>
   </body>
 </html>
