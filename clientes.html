@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de clientes</title>
+<link rel="stylesheet" href="clientes.css">
+</head>
+<body><main class="wrap">
+<header class="top"><div class="heading"><h1>Clientes</h1><p>Administra tus clientes y su información comercial.</p></div><button class="btn primary" id="openCreate">＋ Crear cliente</button></header>
+<div class="stats"><div class="stat"><small>Total de clientes</small><strong id="totalCount">0</strong></div></div>
+<section class="panel"><div class="listhead"><h2>Listado de clientes</h2><input class="search" id="search" placeholder="Buscar cliente..." aria-label="Buscar cliente"></div><div class="rows" id="clientList"></div></section>
+</main>
+<!-- Modal crear/editar -->
+<div class="overlay" id="createOverlay" role="dialog" aria-modal="true" aria-labelledby="createTitle"><section class="modal"><header class="modalhead"><h2 id="createTitle">Crear cliente</h2><button class="close" data-close="createOverlay" aria-label="Cerrar">×</button></header><form id="clientForm"><div class="modalbody"><div class="formgrid">
+<div class="field full"><label for="businessName">Razón social / Nombre *</label><input id="businessName" required placeholder="Nombre del cliente"></div>
+<div class="field"><label for="clientType">Tipo de cliente *</label><select id="clientType" required><option value="">Seleccionar...</option><option>Empresa</option><option>Persona natural</option><option>Institución</option><option>Otro</option></select></div>
+<div class="field"><label for="commercial">Comercial</label><input id="commercial" placeholder="Nombre del comercial"></div>
+<div class="field"><label for="email">Correo principal</label><input id="email" type="email" placeholder="correo@empresa.com"></div>
+<div class="field"><label for="phone">Teléfono</label><input id="phone" placeholder="Teléfono"></div>
+<div class="field full"><label for="website">Sitio web</label><input id="website" type="url" placeholder="https://... (opcional)"></div>
+</div></div><footer class="modalfoot"><button type="button" class="btn secondary" data-close="createOverlay">Cancelar</button><button class="btn primary" type="submit">Guardar cliente</button></footer></form></section></div>
+<!-- modal detalle -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><section class="modal large"><header class="modalhead"><div><h2 id="detailTitle">Ficha del cliente</h2><small id="detailSubtitle" style="color:var(--muted)"></small></div><button class="close" data-close="detailOverlay" aria-label="Cerrar">×</button></header><div class="modalbody"><nav class="tabs" id="detailTabs"><button class="tab active" data-tab="data">Datos</button><button class="tab" data-tab="contacts">Contactos</button><button class="tab" data-tab="addresses">Direcciones</button><button class="tab" data-tab="documents">Documentos</button></nav><div id="detailContent"></div></div><footer class="modalfoot"><button class="btn secondary" data-close="detailOverlay">Cerrar</button></footer></section></div>
+<!-- Modal pequeño para contacto, dirección y documento -->
+<div class="overlay" id="entryOverlay" role="dialog" aria-modal="true"><section class="modal"><header class="modalhead"><h2 id="entryTitle">Agregar</h2><button class="close" data-close="entryOverlay" aria-label="Cerrar">×</button></header><form id="entryForm"><div class="modalbody" id="entryBody"></div><footer class="modalfoot"><button type="button" class="btn secondary" data-close="entryOverlay">Cancelar</button><button class="btn primary" type="submit">Guardar</button></footer></form></section></div>
+<div class="toast" id="toast"></div>
+<script src="clientes.js"></script></body></html>
