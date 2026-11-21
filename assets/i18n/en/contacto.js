@@ -53,6 +53,7 @@ window.VC_I18N_EN = Object.assign(window.VC_I18N_EN || {}, {
   'contacto.validation.fullName.minLength': 'Your name must be at least 3 characters.',
   'contacto.validation.fullName.maxLength': "Your name can't exceed 150 characters.",
   'contacto.validation.fullName.letters': 'Your name must contain letters.',
+  'contacto.validation.fullName.numbers': 'Your name cannot contain numbers.',
   'contacto.validation.email.required': 'Enter your email.',
   'contacto.validation.email.maxLength': "The email can't exceed 120 characters.",
   'contacto.validation.email.format': 'Enter a valid email, for example name@company.com.',

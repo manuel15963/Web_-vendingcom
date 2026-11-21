@@ -146,12 +146,13 @@ function avisoDelCampo(nombre) {
   return campo(nombre).validity.customError ? campo(nombre).validationMessage : '';
 }
 
-/* Los avisos de cada regla (los mismos del aplicativo), en español y en inglés. */
+/* Los avisos de cada regla en español y en inglés. */
 const AVISOS = {
   nombreFalta: ['Escribe tu nombre completo.', 'Enter your full name.'],
   nombreCorto: ['El nombre debe tener al menos 3 caracteres.', 'Your name must be at least 3 characters.'],
   nombreLargo: ['El nombre no puede superar 150 caracteres.', "Your name can't exceed 150 characters."],
   nombreSinLetras: ['El nombre debe contener letras.', 'Your name must contain letters.'],
+  nombreConNumeros: ['El nombre no puede contener números.', 'Your name cannot contain numbers.'],
   correoFalta: ['Escribe tu correo electrónico.', 'Enter your email.'],
   correoLargo: ['El correo no puede superar 120 caracteres.', "The email can't exceed 120 characters."],
   correo: ['Escribe un correo válido, por ejemplo nombre@empresa.com.', 'Enter a valid email, for example name@company.com.'],
@@ -553,6 +554,8 @@ describe('access-request-form.js · reglas del auth-service (tabla de casos comp
     ['Ñux', 'Ñux', ''],
     ['  ab  ', 'ab', AVISOS.nombreCorto[ES]],
     ['123', '123', AVISOS.nombreSinLetras[ES]],
+    ['María123', 'María123', AVISOS.nombreConNumeros[ES]],
+    ['Ana٢', 'Ana٢', AVISOS.nombreConNumeros[ES]],
     ['   ', '', AVISOS.nombreFalta[ES]],
     // Una letra es cualquier letra (\p{L}, como el backend), no solo las del alfabeto latino.
     ['中文字', '中文字', ''],
@@ -569,6 +572,25 @@ describe('access-request-form.js · reglas del auth-service (tabla de casos comp
 
     expect(campo('nombre').value).toBe(queda);
     expect(avisoDelCampo('nombre')).toBe(avisoEsperado);
+  });
+
+  it('bloquea el envío con números en el nombre y lo permite tras corregirlo', async () => {
+    const fetchSimulado = simularFetch(respuesta(200, {}));
+    await abrirPagina();
+    rellenar({ nombre: 'María123' });
+
+    boton().click();
+
+    expect(campo('nombre').validationMessage).toBe(AVISOS.nombreConNumeros[ES]);
+    expect(fetchSimulado).not.toHaveBeenCalled();
+
+    escribir('nombre', 'María Núñez');
+    boton().click();
+    await esperarFin();
+
+    expect(fetchSimulado).toHaveBeenCalledTimes(1);
+    const [, opciones] = fetchSimulado.mock.calls[0];
+    expect(JSON.parse(opciones.body).fullName).toBe('María Núñez');
   });
 
   it('un nombre de 151 letras no vale (150 como mucho)', async () => {
@@ -822,6 +844,7 @@ describe('access-request-form.js · los avisos de los campos en inglés', () => 
     ['nombre', 'ab', 'nombreCorto'],
     ['nombre', 'a'.repeat(151), 'nombreLargo'],
     ['nombre', '123', 'nombreSinLetras'],
+    ['nombre', 'María123', 'nombreConNumeros'],
     ['correo', '', 'correoFalta'],
     ['correo', `${'a'.repeat(109)}@empresa.com`, 'correoLargo'],
     ['correo', 'a@b', 'correo'],
