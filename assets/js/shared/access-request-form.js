@@ -37,9 +37,8 @@
   var API_URL = 'https://vendingcom-auth-service-529455822408.us-west1.run.app/api/v1/auth/access-requests';
 
   /* ---- Reglas de la solicitud (V1–V3) ----
-     Copia literal de src/app/features/access-requests/validation/access-request-rules.ts del aplicativo:
-     mismos literales y mismo comportamiento, con la misma tabla de casos en las pruebas. El backend es la
-     fuente de verdad; aquí se repiten para avisar antes de enviar y para normalizar lo que se escribe.
+     Basadas en access-request-rules.ts del aplicativo. El backend valida la solicitud; la web
+     comprueba los campos antes de enviar y también rechaza los números en el nombre completo.
      Paridad Java/JS: \s y trim() no significan lo mismo en los dos lenguajes, así que los espacios van en
      una clase EXPLÍCITA y nunca se usa \s ni trim(). */
 
@@ -56,6 +55,7 @@
   /* Celular peruano: 9 dígitos y empieza por 9. */
   var CELULAR = /^9\d{8}$/;
   var UNA_LETRA = /\p{L}/u;
+  var NUMERO_EN_NOMBRE = /\p{N}/u;
 
   var MIN_NOMBRE = 3;
   var MAX_NOMBRE = 150;
@@ -128,7 +128,10 @@
     if (nombre.length > MAX_NOMBRE) {
       return 'maxLength';
     }
-    return UNA_LETRA.test(nombre) ? null : 'letters';
+    if (!UNA_LETRA.test(nombre)) {
+      return 'letters';
+    }
+    return NUMERO_EN_NOMBRE.test(nombre) ? 'numbers' : null;
   }
 
   function reglaCorreo(valor) {
@@ -194,7 +197,8 @@
       required: 'Escribe tu nombre completo.',
       minLength: 'El nombre debe tener al menos 3 caracteres.',
       maxLength: 'El nombre no puede superar 150 caracteres.',
-      letters: 'El nombre debe contener letras.'
+      letters: 'El nombre debe contener letras.',
+      numbers: 'El nombre no puede contener números.'
     },
     email: {
       required: 'Escribe tu correo electrónico.',
