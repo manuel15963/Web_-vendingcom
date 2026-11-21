@@ -1,6 +1,6 @@
 /* Réplica del directorio de clientes (assets/js/features/clientes-listado.js) sobre el marcado
    REAL de pages/clientes/index.html: indicadores, buscador (sin tildes, Ctrl/⌘ + K), filtro por
-   estado, orden por nombre, ficha del cliente, aviso de «Editar» y repintado al cambiar de idioma.
+   estado, orden por nombre, ficha editable, contactos, direcciones, documentos y repintado al cambiar de idioma.
    El motor de idioma (i18n.js) se simula con window.vcT y el diccionario inglés de verdad
    (assets/i18n/en/clientes.js), con la misma regla que el motor: clave en inglés si existe, si no
    el español, y las marcas {nombre} se rellenan con los parámetros. */
@@ -359,36 +359,130 @@ describe('clientes-listado.js · ficha del cliente', () => {
   });
 });
 
-describe('clientes-listado.js · editar (solo demostrativo)', () => {
-  it('«Editar» avisa que es solo demostrativo y el aviso se va solo; otro clic reinicia la cuenta', async () => {
-    vi.useFakeTimers();
+const campo = (clave) => $('#clCampo-' + clave);
+const guardar = () => $('#clEditorForm').requestSubmit();
+const fichaDe = (nombre) => botonDe('ver', nombre).click();
+const seccion = (clave) => $('[data-seccion="' + clave + '"]').click();
+const agregar = () => $('#clAgregarEntrada').click();
+const entradas = () => [...document.querySelectorAll('#clEntradasLista .cl-entrada')];
+
+describe('clientes-listado.js · directorio editable', () => {
+  it('valida los campos obligatorios y registra un cliente con datos que se descartan al recargar', async () => {
     await abrirPagina();
+    const nuevo = $('#clNuevo');
+    expect(nuevo.getAttribute('href')).toBe('cliente.html');
+    nuevo.click();
+    expect(document.activeElement).toBe(campo('nombre'));
+    campo('nombre').value = '  ';
+    campo('tipo').value = 'empresa';
+    guardar();
+    expect($('#clEditor').hidden).toBe(false);
+    expect(campo('nombre').validity.customError).toBe(true);
 
-    botonDe('editar', 'Lucía Fernández Rojas').click();
-    expect(aviso().textContent).toBe(
-      'Editar a Lucía Fernández Rojas es solo demostrativo: para registrar un cliente usa «Nuevo cliente».',
-    );
-    expect(aviso().classList.contains('visible')).toBe(true);
+    campo('nombre').value = 'Cafetería de prueba';
+    campo('nombre').dispatchEvent(new Event('input'));
+    campo('correo').value = 'cafeteria@example.test';
+    guardar();
     expect(fichaAbierta()).toBe(false);
+    expect(aviso().textContent).toBe('Cambios guardados en esta demostración.');
+    expect(texto('#clTotal')).toBe('06');
+    buscar('cafeteria');
+    expect(nombres()).toEqual(['Cafetería de prueba']);
 
-    vi.advanceTimersByTime(2000);
-    botonDe('editar', 'Corporación Andina S.A.C.').click();
-    vi.advanceTimersByTime(2000);
-    expect(aviso().classList.contains('visible')).toBe(true);
-    expect(aviso().textContent).toContain('Corporación Andina S.A.C.');
-
-    vi.advanceTimersByTime(700);
-    expect(aviso().classList.contains('visible')).toBe(false);
+    await abrirPagina();
+    expect(nombres()).toEqual(A_Z);
   });
 
-  it('«Nuevo cliente» lleva al formulario de registro', async () => {
+  it('edita un cliente, conserva su estado y pide confirmar antes de eliminarlo', async () => {
+    const confirmar = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
     await abrirPagina();
-    expect($('.cl-cabecera a.cl-btn-primario').getAttribute('href')).toBe('cliente.html');
+    botonDe('editar', 'Inversiones Pacífico S.A.C.').click();
+    expect(campo('nombre').value).toBe('Inversiones Pacífico S.A.C.');
+    campo('nombre').value = 'Cliente editado';
+    campo('telefono').value = '555 0100';
+    guardar();
+    expect(filas().find(([nombre]) => nombre === 'Cliente editado').at(-1)).toBe('Inactivo');
+    expect(document.activeElement).toBe(botonDe('editar', 'Cliente editado'));
+
+    fichaDe('Cliente editado');
+    expect(texto('#clFichaTelefono')).toBe('555 0100');
+    $('#clEditarFicha').click();
+    campo('telefono').value = '555 0101';
+    pulsarTecla('Escape');
+    expect(texto('#clFichaTelefono')).toBe('555 0100');
+    expect($('#clFicha').hidden).toBe(false);
+
+    $('#clEliminarFicha').click();
+    expect(fichaAbierta()).toBe(true);
+    $('#clEliminarFicha').click();
+    expect(confirmar).toHaveBeenCalledTimes(2);
+    expect(fichaAbierta()).toBe(false);
+    expect(nombres()).not.toContain('Cliente editado');
+    expect(texto('#clTotal')).toBe('04');
+    expect(texto('#clInactivos')).toBe('00');
+  });
+
+  it.each([
+    ['contactos', 'Alex de prueba', 'cargo', 'Operaciones'],
+    ['direcciones', 'Avenida de prueba 101', 'ciudad', 'Lima']
+  ])('agrega, edita y elimina %s del cliente seleccionado', async (clave, nombre, otroCampo, valor) => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await abrirPagina();
+    fichaDe(A_Z[0]);
+    seccion(clave);
+    agregar();
+    campo('nombre').value = nombre;
+    guardar();
+
+    expect(entradas()).toHaveLength(1);
+    expect(entradas()[0].textContent).toContain(nombre);
+    entradas()[0].querySelector('button').click();
+    campo(otroCampo).value = valor;
+    guardar();
+    expect(entradas()[0].textContent).toContain(valor);
+    $('#clFicha .cl-ficha-cerrar').click();
+    fichaDe(A_Z[1]);
+    seccion(clave);
+    expect(entradas()).toHaveLength(0);
+
+    $('#clFicha .cl-ficha-cerrar').click();
+    fichaDe(A_Z[0]);
+    seccion(clave);
+    entradas()[0].querySelector('.cl-eliminar').click();
+    expect(entradas()).toHaveLength(0);
+  });
+
+  it('conserva el archivo de prueba al editar sus datos y deja un archivo grande como referencia', async () => {
+    await abrirPagina();
+    fichaDe(A_Z[0]);
+    seccion('documentos');
+    agregar();
+    campo('nombre').value = 'contrato';
+    campo('enlace').value = 'https://example.test/contrato';
+    Object.defineProperty(campo('archivo'), 'files', { value: [new File(['demo'], 'prueba.txt')] });
+    guardar();
+
+    expect(entradas()[0].textContent).toContain('prueba.txt');
+    expect(entradas()[0].querySelector('a').getAttribute('href')).toBe('https://example.test/contrato');
+    expect(entradas()[0].textContent).toContain('Descargar archivo');
+    entradas()[0].querySelector('.cl-grupos button').click();
+    campo('numero').value = 'DEMO-1';
+    guardar();
+    expect(entradas()[0].textContent).toContain('DEMO-1');
+    expect(entradas()[0].textContent).toContain('Descargar archivo');
+
+    entradas()[0].querySelector('.cl-grupos button').click();
+    const grande = new File([new Uint8Array(2 * 1024 * 1024)], 'referencia.txt');
+    Object.defineProperty(campo('archivo'), 'files', { value: [grande] });
+    guardar();
+    expect(entradas()[0].textContent).toContain('referencia.txt');
+    expect(entradas()[0].textContent).not.toContain('Descargar archivo');
+    expect(texto('#clAvisoFicha')).toContain('referencia');
   });
 });
 
 describe('clientes-listado.js · idioma', () => {
-  it('en inglés traduce tipos, estados, botones, resultados y aviso; busca por la etiqueta que se ve', async () => {
+  it('en inglés traduce tipos, estados, botones y resultados; busca por la etiqueta que se ve', async () => {
     vi.useFakeTimers();
     await instalarMotorDeIdioma('en');
     await abrirPagina();
@@ -416,7 +510,8 @@ describe('clientes-listado.js · idioma', () => {
     expect(texto('#clOrdenTexto')).toBe('Z-A order');
 
     botonDe('editar', 'Lucía Fernández Rojas').click();
-    expect(aviso().textContent).toBe('Editing Lucía Fernández Rojas is just for show: to register a customer, use “New customer”.');
+    expect(texto('#clEditorTitulo')).toBe('Edit customer');
+    pulsarTecla('Escape');
 
     botonDe('ver', 'Universidad del Valle E.I.R.L.').click();
     expect(ficha().slice(2)).toEqual(['Institution', 'servicios@univalle.pe', 'Active']);
