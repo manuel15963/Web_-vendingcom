@@ -157,3 +157,22 @@ modal.addEventListener("click", function (evento) {
 modal.addEventListener("close", function () {
   form.reset();
 });
+
+// Filtros: todos los roles están activos, así que "Inactivos" no muestra ninguno
+const filtros = document.querySelectorAll(".botones-filtro a");
+const tarjetasRol = document.querySelectorAll(".tarjeta-rol");
+
+filtros.forEach(function (filtro, indice) {
+  filtro.addEventListener("click", function (evento) {
+    evento.preventDefault();
+    filtros.forEach(function (f) {
+      f.classList.remove("filtro-activo");
+      f.classList.add("filtro-inactivo");
+    });
+    filtro.classList.remove("filtro-inactivo");
+    filtro.classList.add("filtro-activo");
+    tarjetasRol.forEach(function (tarjeta) {
+      tarjeta.hidden = indice === 2; // el tercero es "Inactivos"
+    });
+  });
+});
